@@ -1,5 +1,6 @@
 import XCTest
 @testable import SimCore
+@testable import SimTerminal
 
 final class LiveDashboardTests: XCTestCase {
     func snapshot(mode: ProgressMode = .tournament(count: 100), done: Int, names: [String] = ["Alpha", "Beta", "Gamma"], elapsed: Double = 60) -> ProgressSnapshot {

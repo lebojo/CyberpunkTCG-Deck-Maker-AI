@@ -1,0 +1,12 @@
+user Q01  vs  user U_RW  (1000 parties)
+
+  user Q01                           62.5%  ±3.0%  (625 victoires)
+  user U_RW                          37.5%  ±3.0%  (375 victoires)
+
+  user Q01 en jouant en premier : 57.0%   en second : 68.0%
+  durée moyenne : 13.0 tours au total (≈ 6.5 par joueur)
+  mulligans : user Q01 24.0%, user U_RW 19.5%
+  fins de partie : 7 Gigs au début du tour 69.3%, 7 Gigs en Overtime 30.7%
+  combats par partie : user Q01 attaque 8.31, bloque 0.83 (dont 0.75 sacrifices) ; user U_RW attaque 6.80, bloque 1.03 (dont 0.88 sacrifices)
+
+(49.5 s)

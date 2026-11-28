@@ -23,6 +23,8 @@ public struct EffectQuery: GameReading {
         self.subject = subject
         self.attacking = attacking
     }
+
+    public var isHumanChoice: Bool { game.humanController(owner) != nil }
 }
 
 public struct EffectContext: GameReading {

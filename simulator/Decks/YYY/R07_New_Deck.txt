@@ -1,0 +1,23 @@
+# Name: R07 New Deck
+# Source: recent
+
+# Legends
+1x 037 Kerry Eurodyne — Axe, Attitude, Audience
+1x 038 Muamar Reyes — El Capitán
+1x 039 River Ward — Detective on the Hunt
+
+# Main Deck
+3x 041 Adam Smasher — Metal Over Meat
+3x 059 Adrenaline Converter
+2x 043 Augmented Negotiators
+3x 066 Bootleg Black Sapphire Show
+3x 067 Cyberpsychosis
+3x 068 Live with the Aftermath
+2x 069 Safety Override
+3x 053 Secondhand Bombus
+3x 054 Sketchy Ripper
+3x 070 The Heist
+3x 063 The Relic — Experimental Biochip
+3x 056 Trauma Team Operatives
+3x 057 Viktor Vektor — Drop Your Illusions
+3x 064 Zetatech Faceplate

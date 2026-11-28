@@ -1,15 +1,15 @@
                         #1      #2      #3      #4      #5      moyenne
-#1 Meta1 DumDum RiverWard  -     75.4%   41.0%   56.5%   46.6%   54.9%
-#2 Meta2 Alt Hanako Jacki24.6%     -     23.9%   22.2%   21.2%   23.0%
-#3 Meta3 Goro Saburo Yori59.0%   76.0%     -     57.0%   54.6%   61.7%
-#4 Maelstrom Gear Rush 4043.5%   77.8%   43.0%     -     45.4%   52.4%
-#5 Maelstrom Gear Rush Me53.4%   78.8%   45.4%   54.6%     -     58.1%
+#1 Meta1 DumDum RiverWard  -     68.3%   33.9%   56.0%   36.4%   48.7%
+#2 Meta2 Alt Hanako Jacki31.7%     -     27.0%   29.2%   25.8%   28.4%
+#3 Meta3 Goro Saburo Yori66.1%   73.0%     -     63.0%   53.8%   64.0%
+#4 Maelstrom Gear Rush 4044.0%   70.8%   37.0%     -     41.2%   48.3%
+#5 Maelstrom Gear Rush Me63.6%   74.2%   46.2%   58.8%     -     60.7%
 
 Classement (win rate moyen contre le reste du lot) :
-  1. Meta3 Goro Saburo Yorinobu GGR  61.7%
-  2. Maelstrom Gear Rush Meredith C  58.1%
-  3. Meta1 DumDum RiverWard Royce RYY  54.9%
-  4. Maelstrom Gear Rush 40  52.4%
-  5. Meta2 Alt Hanako Jackie BBG  23.0%
+  1. Meta3 Goro Saburo Yorinobu GGR  64.0%
+  2. Maelstrom Gear Rush Meredith C  60.7%
+  3. Meta1 DumDum RiverWard Royce RYY  48.7%
+  4. Maelstrom Gear Rush 40  48.3%
+  5. Meta2 Alt Hanako Jackie BBG  28.4%
 
-(2.4 s)
+(2.6 s)

@@ -35,10 +35,11 @@ simulator/
         Search/                 recherche, déterminisation, évaluation
         Heuristics/             Strategy gloutonne, Valuation, Mulligan, Bluff, Defense
       Simulation/               Simulator, Tournament, ProgressTracker
-      Reporting/                Report (texte), MarkdownReport, LiveDashboard (rendu pur), LiveDisplay (boucle et terminal)
-    DeckSim/                    exécutable CLI (produit nommé DeckSim)
-      main.swift
-      CLI/                      Options, parsing, usage
+      Reporting/                Report (texte), MarkdownReport, LiveDashboard (rendu pur)
+      Interactive/              siège humain : SeatController, PlayerAction, GameSnapshot, InteractiveGame
+    SimRunner/                  bibliothèque partagée CLI / Simulapp : SimulationOptions, OptionParser, SimulationRunner
+    SimTerminal/                LiveDisplay (boucle, TTY, signaux) : CLI seulement, jamais lié à l'app iOS
+    DeckSim/                    exécutable CLI (produit nommé DeckSim) : main.swift seulement
     FetchCards/                 exécutable : NetDeck -> Sources/SimCore/Resources/cards.json
   Tests/SimCoreTests/           tests XCTest (si `swift test` fonctionne) : règles, cartes, parsing
 ```
@@ -131,7 +132,11 @@ Les 5 decks de référence sont dans `Regression/decks/`. Le résultat de l'anci
 - **Performances** : chaque tâche de simulation travaille sur sa propre copie du catalogue (`CardCatalog.isolatedCopy()`), pour éviter que les compteurs de références partagés entre cœurs ne ralentissent le calcul. Les profils statiques des cartes (mots-clés, événements écoutés, portées, capacités) sont calculés une fois par catalogue.
 - **`KeywordCard`** (dossier `Generic/`) marque les cartes dont le texte n'est que des mots-clés ; `VanillaCard` reste la valeur par défaut des cartes non enregistrées.
 - **Mulligan, Defense** sont dans `AI/Heuristics/` (`Mulligan.swift`, `Defense.swift`, `QuickResponses.swift`) ; `Bluff` n'est pas encore écrit (`--bluff` est accepté et sans effet).
-- **Affichage en direct** : `ProgressTracker` est une classe `Sendable` (verrou `OSAllocatedUnfairLock`) ; `LiveDashboard` (rendu pur) et `LiveDisplay` (boucle, TTY, signaux) sont deux fichiers. `Simulator.duel` et `Tournament.run` reçoivent un paramètre optionnel `progress`. En matrice, « matchs » = duels. Le gestionnaire de SIGINT/SIGTERM rétablit le curseur et quitte avec 128+signal ; les gestionnaires précédents sont rétablis à l'arrêt. L'affichage va sur stderr (TTY détecté sur stderr), sur un thread dédié.
+- **Affichage en direct** : `ProgressTracker` est une classe `Sendable` (verrou `OSAllocatedUnfairLock`) ; `LiveDashboard` (rendu pur, dans SimCore) et `LiveDisplay` (boucle, TTY, signaux, dans la cible SimTerminal) sont deux fichiers. `Simulator.duel` et `Tournament.run` reçoivent un paramètre optionnel `progress`. En matrice, « matchs » = duels. Le gestionnaire de SIGINT/SIGTERM rétablit le curseur et quitte avec 128+signal ; les gestionnaires précédents sont rétablis à l'arrêt. L'affichage va sur stderr (TTY détecté sur stderr), sur un thread dédié.
 - **Recherche** : les capacités activées sont proposées après les cartes jouables (celles de type `.mainAction`) ou après les attaques ; les identifiants de carte suivent l'ordre de `cards.json`. Les résultats restent statistiquement identiques à l'ancien moteur (qui était déjà non déterministe en mode recherche) et la recherche est environ deux fois plus rapide.
 - **Divergences de règles conservées** pour une non-régression exacte : voir la section « Divergences connues » du README.
 
+
+## Siège humain (Simulapp)
+
+`InteractiveGame.play` joue une partie où un siège est piloté par un `SeatController` (protocole `AnyObject & Sendable`, appels synchrones bloquants sur le thread de la partie) : mulligan (`keepOpeningHand`), actions de la phase principale (`chooseAction` parmi `humanActions`, tous les coups légaux : jouer chaque carte, chaque cible d'équipement, vendre, appeler chaque Légende face cachée, capacités, Go Solo, chaque attaque, finir le tour) et blocages (`chooseBlock`). Le contrôleur est rangé dans `PolicyStore.human` : toute réaffectation de `policies` (mondes déterminisés de la recherche, du MCTS, des blocages anticipés, `deepValue`) crée un nouveau `PolicyStore` sans contrôleur, et l'essai de `chooseMode` l'enlève explicitement ; les simulations de l'IA jouent donc le siège humain avec sa `Policy`, sans jamais interroger l'humain. Sans contrôleur (CLI, tests, simulations), aucun chemin ne change : les résultats à graine fixe sont identiques. Les cibles d'effets, choix de mode et réactions Quick du siège humain restent décidés par l'heuristique.

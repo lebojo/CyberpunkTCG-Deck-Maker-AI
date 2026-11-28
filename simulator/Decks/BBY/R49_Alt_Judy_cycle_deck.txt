@@ -1,0 +1,35 @@
+# Name: R49 Alt, Judy cycle deck
+# Source: recent
+
+# Legends
+1x 106 Alt Cunningham — Soulkiller Architect
+1x 108 Judy Álvarez — Braindance Maestro
+1x 001 Viktor Vektor — Sit Down and Relax
+
+# Main Deck
+3x 065 Afterparty at Lizzie's
+2x 043 Augmented Negotiators
+1x 044 Caliber — Totentanz's Top Dog
+2x 131 Chrome Reverie
+3x 112 Delamain Cab
+2x 111 Delamain — Rideshare AI
+1x 048 Jackie Welles — Ride or Die Choom
+3x 061 Kiroshi Optics
+1x 117 Lizzy Wizzy — Delicate Weapon
+3x 118 Maman Brigitte — Spirit of Death
+2x 062 Mandibular Upgrade
+2x 120 Modded Kusanagi
+1x 121 Modded Muramasa
+2x 129 NetWatch Netdriver
+2x 123 Placide — Voodoo Sentinel
+3x 125 Rita Wheeler — No Stupid Questions
+2x 053 Secondhand Bombus
+3x 054 Sketchy Ripper
+2x 055 T-Bug — Amateur Philosopher
+2x 137 Three Mouths, One Desire
+1x 056 Trauma Team Operatives
+1x 139 Trust No One
+1x 057 Viktor Vektor — Drop Your Illusions
+1x 058 Viktor Vektor — You Might Feel a Little Pinch
+1x 127 Westbrook Netrunner
+3x 064 Zetatech Faceplate

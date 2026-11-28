@@ -1,0 +1,11 @@
+Gauntlet : user S11 contre 5 decks
+
+  vs Meta2 Alt Hanako Jackie BBG        72.0%  ±3.9%  (500 parties)
+  vs C01 Hanako Control                 66.6%  ±4.1%  (500 parties)
+  vs R21 BBG Alt                        65.0%  ±4.2%  (500 parties)
+  vs Netrunner BEST (n47)               50.8%  ±4.4%  (500 parties)
+  vs C32 Mono Blue Control              87.4%  ±2.9%  (500 parties)
+
+  win rate global : 68.4%  ±1.8%
+
+(87.1 s)

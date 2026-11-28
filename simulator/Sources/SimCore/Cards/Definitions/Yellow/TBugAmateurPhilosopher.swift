@@ -4,6 +4,7 @@ struct TBugAmateurPhilosopher: GameCard {
 
     func action(_ event: GameEvent, in context: inout EffectContext) {
         guard case .defeated = event, context.isAboutItself else { return }
+        context.lookAtAllFaceDownLegends()
         guard !context.hasCalledThisTurn || !context.isMyTurn else { return }
         guard let slot = bestSlotToCall(context) else { return }
         context.callLegend(slot: slot, free: true)

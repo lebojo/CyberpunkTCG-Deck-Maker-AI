@@ -24,6 +24,10 @@ extension Game {
         return table[min(count, 7)]
     }
 
+    func holdsSevenSafely(_ holder: Int) -> Bool {
+        overtime || active == holder
+    }
+
     func evaluate(_ me: Int) -> Double {
         switch outcome {
         case .win(let player, _): return player == me ? 1_000_000 : -1_000_000
@@ -32,8 +36,8 @@ extension Game {
         }
         let rival = 1 - me
         var score = gigValue(players[me].gigs.count) - gigValue(players[rival].gigs.count)
-        if players[me].gigs.count >= 7 { score += 100_000 }
-        if players[rival].gigs.count >= 7 { score -= 100_000 }
+        if players[me].gigs.count >= 7 && holdsSevenSafely(me) { score += 100_000 }
+        if players[rival].gigs.count >= 7 && holdsSevenSafely(rival) { score -= 100_000 }
         let myBoard = players[me].field.reduce(0.0) { $0 + unitThreat(me, $1) }
         let rivalBoard = players[rival].field.reduce(0.0) { $0 + unitThreat(rival, $1) }
         score += myBoard - rivalBoard
@@ -41,11 +45,16 @@ extension Game {
         let myEddies = players[me].eddiesReady + players[me].eddiesSpent
         let rivalEddies = players[rival].eddiesReady + players[rival].eddiesSpent
         score += Double(myEddies - rivalEddies) * 7
-        let myFaceUp = players[me].legends.filter { $0.faceUp }.count + players[me].field.filter { $0.isLegend }.count
-        let rivalFaceUp = players[rival].legends.filter { $0.faceUp }.count + players[rival].field.filter { $0.isLegend }.count
-        score += Double(myFaceUp - rivalFaceUp) * 4
+        score += Double(faceUpPresence(me) - faceUpPresence(rival)) * 4
         if !policies[me].config.legacy { score += defenseBalance(me) }
         return score
+    }
+
+    func faceUpPresence(_ p: Int) -> Int {
+        var count = 0
+        for legend in players[p].legends where legend.faceUp { count += 1 }
+        for unit in players[p].field where unit.isLegend { count += 1 }
+        return count
     }
 
     mutating func determinizedWorld(for me: Int) -> Game {
@@ -63,11 +72,11 @@ extension Game {
         world.players[rival].hand = known + Array(pool.prefix(handCount - known.count))
         world.players[rival].deck = Array(pool.dropFirst(handCount - known.count))
         for side in 0..<2 {
-            let hidden = world.players[side].legends.indices.filter { !world.players[side].legends[$0].faceUp }
+            let hidden = world.players[side].legends.indices.filter { !world.players[side].legends[$0].faceUp && !(side == me && world.players[side].legends[$0].known) }
             var identities = hidden.map { world.players[side].legends[$0].cardId }
             identities.shuffle(using: &world.rng)
             for (offset, slot) in hidden.enumerated() {
-                world.players[side].legends[slot] = LegendSlot(cardId: identities[offset], faceUp: false, spent: world.players[side].legends[slot].spent, gears: world.players[side].legends[slot].gears)
+                world.players[side].legends[slot] = LegendSlot(cardId: identities[offset], faceUp: false, spent: world.players[side].legends[slot].spent, gears: world.players[side].legends[slot].gears, known: world.players[side].legends[slot].known)
             }
         }
         return world
@@ -114,7 +123,7 @@ extension Game {
         for slot in player.legends.indices where goSoloValue(p, slot: slot) != nil { actions.append(.goSolo(slot)) }
         for attacker in attackersAvailable(p) {
             let attackerPower = power(p, attacker, attacking: true)
-            if canStealGigs(p, attacker) { actions.append(.attack(attacker.uid, .gigs)) }
+            if canStealGigs(p, attacker), attackIsWorthwhile(p, attacker, power: attackerPower) { actions.append(.attack(attacker.uid, .gigs)) }
             for target in validUnitTargets(p, attacker) where attackerPower >= power(1 - p, target, attacking: false) && attackerPower > 0 {
                 actions.append(.attack(attacker.uid, .unit(target.uid)))
             }
@@ -123,6 +132,10 @@ extension Game {
         actions.append(contentsOf: distinctAbilityActions(p, timing: .endOfMainPhase))
         actions.append(contentsOf: holdingActions(p))
         return actions
+    }
+
+    func attackIsWorthwhile(_ p: Int, _ attacker: FieldUnit, power attackerPower: Int) -> Bool {
+        stealCount(forPower: attackerPower) > 0 || profile(attacker.cardId).hints.attackWithoutStealValue > 0 || attackValueBonus(p, attacker) > 0
     }
 
     func distinctAbilityActions(_ p: Int, timing: AbilityTiming) -> [SearchAction] {
@@ -203,7 +216,7 @@ extension Game {
         var weight = 1.0
         for _ in 0..<depth {
             if !future.isOver { future.playTurn() }
-            future.policies[1 - p].search = false
+            if future.policies[1 - p].search { future.policies[1 - p].search = false }
             weightedSum += future.evaluate(p) * weight
             weightTotal += weight
             if future.isOver { break }

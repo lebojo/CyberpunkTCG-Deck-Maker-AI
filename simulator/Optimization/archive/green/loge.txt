@@ -1,0 +1,6 @@
+e1	100	79.9% ±1.2%	-synapse:1 +field-op:1
+e2	100	82.3% ±1.1%	-panam-palmer-s:2 +field-op:2
+e3	100	77.3% ±1.2%	-don-t:1 +meredith:1
+e4	100	81.1% ±1.2%	-nadia:2 +valentino-guer:2
+e5	100	80.6% ±1.2%	-industrial:2 +ruthless:2
+e6	100	79.3% ±1.2%	-don-t:2 +emergency-atlus:2

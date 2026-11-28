@@ -1,0 +1,78 @@
+Gauntlet : maelstrom40 za1 contre 46 decks
+
+  vs Maelstrom Gear Rush Meredith C     85.0%  ±7.0%  (100 parties)
+  vs Meta1 DumDum RiverWard Royce RYY   95.0%  ±4.3%  (100 parties)
+  vs Meta2 Alt Hanako Jackie BBG        69.0%  ±9.1%  (100 parties)
+  vs Meta3 Goro Saburo Yorinobu GGR     77.0%  ±8.2%  (100 parties)
+  vs Green BEST (Panam Jackie Dexter aggro) 45.0%  ±9.8%  (100 parties)
+  vs Netrunner BEST (n47)               39.0%  ±9.6%  (100 parties)
+  vs C01 Hanako Control                 61.0%  ±9.6%  (100 parties)
+  vs C02 Braindancing on the Ceiling    82.0%  ±7.5%  (100 parties)
+  vs C03 Heeeere’s Johnny               76.0%  ±8.4%  (100 parties)
+  vs C04 Red/Green Tempo                82.0%  ±7.5%  (100 parties)
+  vs C05 RareTotem's YYR Deck 11.13.26 Showdown Winner 76.0%  ±8.4%  (100 parties)
+  vs C06 Panam Panam Panam              49.0%  ±9.8%  (100 parties)
+  vs C07 Chrome Dome                    87.0%  ±6.6%  (100 parties)
+  vs C08 BRAINDANCE BRUTALITY (RECONSTRUCTED) 86.0%  ±6.8%  (100 parties)
+  vs C09 Ctrl ALT Del v.9               75.0%  ±8.5%  (100 parties)
+  vs C10 Some Decks are more equal than others 85.0%  ±7.0%  (100 parties)
+  vs C11 River's Closet                 75.0%  ±8.5%  (100 parties)
+  vs C12 Triple B - Mox Runners         98.0%  ±2.7%  (100 parties)
+  vs C13 Placide Ramp YYB               78.0%  ±8.1%  (100 parties)
+  vs C14 Afterlife                      72.0%  ±8.8%  (100 parties)
+  vs C15 V and his two boyfriends       73.0%  ±8.7%  (100 parties)
+  vs C16 Chrome Armageddon Sapiens modded 64.0%  ±9.4%  (100 parties)
+  vs C17 Force Playing Sasha            48.0%  ±9.8%  (100 parties)
+  vs C18 YYY Relic                      87.0%  ±6.6%  (100 parties)
+  vs C19 BBR Braindancing               88.0%  ±6.4%  (100 parties)
+  vs C20 RGB #1                         85.0%  ±7.0%  (100 parties)
+  vs C21 m3tal_ov3r_m3at                82.0%  ±7.5%  (100 parties)
+  vs C22 Arasaka Domination - Adam Smasher 83.0%  ±7.4%  (100 parties)
+  vs C23 YYB Solos and Gear             77.0%  ±8.2%  (100 parties)
+  vs C24 TTO Turbo                      88.0%  ±6.4%  (100 parties)
+  vs C25 Rainbow TT Turbo               93.0%  ±5.0%  (100 parties)
+  vs C26 YYR-RRR                        88.0%  ±6.4%  (100 parties)
+  vs C27 The Grand Finale               73.0%  ±8.7%  (100 parties)
+  vs C28 Never fade away                59.0%  ±9.6%  (100 parties)
+  vs C29 From the ashes                 95.0%  ±4.3%  (100 parties)
+  vs C30 Relic Bomb 🟡🟡🔵                 76.0%  ±8.4%  (100 parties)
+  vs C31 X0TCG - RYY                    85.0%  ±7.0%  (100 parties)
+  vs C32 Mono Blue Control              77.0%  ±8.2%  (100 parties)
+  vs C33 RareTotem's RGB                74.0%  ±8.6%  (100 parties)
+  vs C34 RRBraindance                   77.0%  ±8.2%  (100 parties)
+  vs C35 Sasha's Promise                93.0%  ±5.0%  (100 parties)
+  vs C36 BBRaindance (Snapquester) *FIXED* 83.0%  ±7.4%  (100 parties)
+  vs C37 Queens of the Afterlife        86.0%  ±6.8%  (100 parties)
+  vs C38 Arasaka Daemon                 92.0%  ±5.3%  (100 parties)
+  vs C39 YYR - TTO                      64.0%  ±9.4%  (100 parties)
+  vs C40 Gonk to Riches                 64.0%  ±9.4%  (100 parties)
+
+  win rate global : 77.1%  ±1.2%
+
+Cartes de maelstrom40 za1 : 4600 parties, win rate 77.1%
+  Écart = WR quand la carte est piochée − WR quand elle ne l'est pas (en points). Jouée / Vendue : part des parties où la carte piochée a été jouée / vendue (au moins un exemplaire, une carte jouée n'est pas comptée vendue). Bloquée = piochée mais ni jouée ni vendue.
+
+  Carte                            Ex.  Piochée WR pioch.  WR sans  Écart   Jouée  WR jouée  Vendue  Bloquée  WR bloq.
+  Johnny Silverhand                  3    79.7%     79.7%    67.0%  +12.6   91.7%     78.9%    0.0%     8.3%     87.9%
+  Mantis Blades                      3    90.3%     78.1%    67.3%  +10.8   80.2%     78.7%   17.3%     2.5%     70.2%
+  Maelstrom Goons                    3    88.6%     78.2%    68.5%   +9.7   88.5%     76.7%    0.0%    11.5%     89.6%
+  6th Street Recruits                3    90.2%     77.9%    69.7%   +8.2   93.2%     77.1%    0.0%     6.8%     88.7%
+  Adrenaline Converter               3    86.1%     78.2%    70.3%   +7.9   89.1%     77.8%    8.9%     1.9%     89.6%
+  Detonate                           3    74.5%     78.8%    72.2%   +6.5   15.8%     78.4%   80.6%     3.6%     87.9%
+  Royce                              1    46.4%     78.7%    75.7%   +3.0   78.8%     77.4%    0.0%    21.2%     83.4%
+  Viktor Vektor                      3    78.3%     77.6%    75.2%   +2.4   79.9%     74.2%    0.0%    20.1%     91.0%
+  Satori                             3    86.2%     77.4%    75.4%   +2.0   74.0%     78.0%   22.9%     3.1%     73.0%
+  All is Lost                        2    63.8%     77.7%    76.1%   +1.6   55.6%     77.3%   41.0%     3.4%     91.1%
+  Swordwise Huscle                   3    73.0%     77.5%    76.0%   +1.5   83.1%     75.2%    0.0%    16.9%     88.7%
+  Kiroshi Optics                     2    74.3%     77.3%    76.5%   +0.8   15.9%     73.2%   80.3%     3.8%     87.0%
+  Over the Edge                      2    66.8%     77.0%    77.3%   -0.3   15.7%     76.1%   77.2%     7.1%     83.6%
+  Safety Override                    2    68.8%     76.8%    77.7%   -0.9    6.3%     67.8%   78.6%    15.1%     85.5%
+  Zetatech Faceplate                 3    82.0%     76.9%    78.0%   -1.2   71.8%     79.6%   27.0%     1.2%     62.2%
+  Gorilla Arms                       1    41.8%     75.6%    78.1%   -2.5   66.9%     74.3%   27.6%     5.5%     84.0%
+
+  Légende                              Appelée  Tour moyen  WR appelée  WR sans  Écart
+  Viktor Vektor                          99.8%         3.8       77.1%    90.9%  -13.9
+  Dexter DeShawn                         99.8%         3.8       77.0%   100.0%  -23.0
+  River Ward                             99.7%         4.7       77.0%   100.0%  -23.0
+
+(274.1 s)

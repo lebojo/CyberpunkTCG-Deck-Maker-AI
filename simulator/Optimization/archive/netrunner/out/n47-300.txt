@@ -1,0 +1,75 @@
+Gauntlet : netrunner n47 contre 44 decks
+
+  vs Maelstrom Gear Rush Meredith C     64.0%  ±5.4%  (300 parties)
+  vs Meta1 DumDum RiverWard Royce RYY   83.7%  ±4.2%  (300 parties)
+  vs Meta2 Alt Hanako Jackie BBG        59.7%  ±5.6%  (300 parties)
+  vs Meta3 Goro Saburo Yorinobu GGR     71.3%  ±5.1%  (300 parties)
+  vs C01 Hanako Control                 54.7%  ±5.6%  (300 parties)
+  vs C02 Braindancing on the Ceiling    60.0%  ±5.5%  (300 parties)
+  vs C03 Heeeere’s Johnny               67.7%  ±5.3%  (300 parties)
+  vs C04 Red/Green Tempo                59.7%  ±5.6%  (300 parties)
+  vs C05 RareTotem's YYR Deck 11.13.26 Showdown Winner 64.0%  ±5.4%  (300 parties)
+  vs C06 Panam Panam Panam              51.3%  ±5.7%  (300 parties)
+  vs C07 Chrome Dome                    72.7%  ±5.0%  (300 parties)
+  vs C08 BRAINDANCE BRUTALITY (RECONSTRUCTED) 80.0%  ±4.5%  (300 parties)
+  vs C09 Ctrl ALT Del v.9               63.7%  ±5.4%  (300 parties)
+  vs C10 Some Decks are more equal than others 74.7%  ±4.9%  (300 parties)
+  vs C11 River's Closet                 68.0%  ±5.3%  (300 parties)
+  vs C12 Triple B - Mox Runners         91.0%  ±3.2%  (300 parties)
+  vs C13 Placide Ramp YYB               77.7%  ±4.7%  (300 parties)
+  vs C14 Afterlife                      72.0%  ±5.1%  (300 parties)
+  vs C15 V and his two boyfriends       58.0%  ±5.6%  (300 parties)
+  vs C16 Chrome Armageddon Sapiens modded 47.0%  ±5.6%  (300 parties)
+  vs C17 Force Playing Sasha            53.3%  ±5.6%  (300 parties)
+  vs C18 YYY Relic                      75.0%  ±4.9%  (300 parties)
+  vs C19 BBR Braindancing               77.3%  ±4.7%  (300 parties)
+  vs C20 RGB #1                         70.0%  ±5.2%  (300 parties)
+  vs C21 m3tal_ov3r_m3at                79.3%  ±4.6%  (300 parties)
+  vs C22 Arasaka Domination - Adam Smasher 65.7%  ±5.4%  (300 parties)
+  vs C23 YYB Solos and Gear             74.7%  ±4.9%  (300 parties)
+  vs C24 TTO Turbo                      55.7%  ±5.6%  (300 parties)
+  vs C25 Rainbow TT Turbo               85.7%  ±4.0%  (300 parties)
+  vs C26 YYR-RRR                        66.3%  ±5.3%  (300 parties)
+  vs C27 The Grand Finale               67.3%  ±5.3%  (300 parties)
+  vs C28 Never fade away                63.3%  ±5.5%  (300 parties)
+  vs C29 From the ashes                 87.0%  ±3.8%  (300 parties)
+  vs C30 Relic Bomb 🟡🟡🔵                 77.7%  ±4.7%  (300 parties)
+  vs C31 X0TCG - RYY                    75.7%  ±4.9%  (300 parties)
+  vs C32 Mono Blue Control              75.3%  ±4.9%  (300 parties)
+  vs C33 RareTotem's RGB                50.3%  ±5.7%  (300 parties)
+  vs C34 RRBraindance                   68.7%  ±5.2%  (300 parties)
+  vs C35 Sasha's Promise                84.0%  ±4.1%  (300 parties)
+  vs C36 BBRaindance (Snapquester) *FIXED* 69.0%  ±5.2%  (300 parties)
+  vs C37 Queens of the Afterlife        74.0%  ±5.0%  (300 parties)
+  vs C38 Arasaka Daemon                 73.0%  ±5.0%  (300 parties)
+  vs C39 YYR - TTO                      64.3%  ±5.4%  (300 parties)
+  vs C40 Gonk to Riches                 58.3%  ±5.6%  (300 parties)
+
+  win rate global : 68.9%  ±0.8%
+
+Cartes de netrunner n47 : 13200 parties, win rate 68.9%
+  Écart = WR quand la carte est piochée − WR quand elle ne l'est pas (en points). Jouée / Vendue : part des parties où la carte piochée a été jouée / vendue (au moins un exemplaire, une carte jouée n'est pas comptée vendue). Bloquée = piochée mais ni jouée ni vendue.
+
+  Carte                            Ex.  Piochée WR pioch.  WR sans  Écart   Jouée  WR jouée  Vendue  Bloquée  WR bloq.
+  Psycho Squad                       3    81.0%     70.5%    62.0%   +8.5   87.9%     72.4%    0.0%    12.1%     56.6%
+  Placide                            3    78.3%     70.3%    64.0%   +6.3   82.5%     71.7%    0.0%    17.5%     63.7%
+  Reboot Optics                      3    80.2%     69.4%    67.0%   +2.4    4.6%     54.2%   50.0%    45.5%     70.3%
+  Les Élémens                        3    81.9%     68.8%    69.1%   -0.3   50.5%     66.4%   41.8%     7.7%     63.2%
+  Nocturne OP55 N1                   3    77.7%     68.8%    69.4%   -0.6   48.7%     60.3%   39.9%    11.4%     73.5%
+  Westbrook Netrunner                2    55.8%     68.5%    69.5%   -1.0   73.3%     67.7%    0.0%    26.7%     70.4%
+  Detonate                           2    62.2%     68.2%    70.0%   -1.8   11.9%     56.6%   80.6%     7.5%     70.6%
+  Towerfall                          3    73.3%     68.2%    70.7%   -2.5   16.0%     63.6%   70.9%    13.1%     68.6%
+  Unlikely Bond                      3    78.1%     68.3%    70.9%   -2.6    4.1%     54.8%   71.2%    24.7%     69.5%
+  Pyramid Song                       3    83.3%     68.4%    71.3%   -2.8   26.5%     69.8%   67.3%     6.3%     70.5%
+  Floor It                           3    83.5%     68.4%    71.6%   -3.3   58.2%     64.4%   27.5%    14.4%     80.4%
+  Royce                              3    86.4%     68.4%    72.2%   -3.8   75.5%     72.5%    0.0%    24.5%     55.6%
+  Maman Brigitte                     2    66.2%     67.2%    72.3%   -5.1   66.7%     68.7%    0.0%    33.3%     64.1%
+  Trust No One                       3    72.7%     67.3%    73.2%   -5.9   65.9%     68.6%   25.4%     8.7%     64.9%
+  Rogue Amendiares                   3    78.0%     66.9%    76.2%   -9.3   79.8%     66.1%    0.0%    20.2%     69.7%
+
+  Légende                              Appelée  Tour moyen  WR appelée  WR sans  Écart
+  Dexter DeShawn                         98.9%         4.6       68.7%    85.8%  -17.1
+  Wakako Okada                           98.5%         5.0       68.6%    89.4%  -20.8
+  Lucyna Kushinada                       98.3%         4.8       68.5%    90.3%  -21.8
+
+(239.7 s)

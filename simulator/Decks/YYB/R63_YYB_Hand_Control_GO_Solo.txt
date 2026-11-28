@@ -1,0 +1,29 @@
+# Name: R63 YYB Hand Control GO Solo
+# Source: recent
+
+# Legends
+1x 039 River Ward — Detective on the Hunt
+1x 012 V — Corporate Exile
+1x 040 Rogue Amendiares — Preem Solo
+
+# Main Deck
+3x 059 Adrenaline Converter
+1x 042 Alt Cunningham — Mother of Daemons
+3x 043 Augmented Negotiators
+3x 066 Bootleg Black Sapphire Show
+2x 131 Chrome Reverie
+3x 128 Dying Night — V's Pistol
+3x 060 Gorilla Arms
+2x 048 Jackie Welles — Ride or Die Choom
+2x 068 Live with the Aftermath
+2x 062 Mandibular Upgrade
+1x 123 Placide — Voodoo Sentinel
+2x 124 Psycho Squad
+2x 136 Reboot Optics
+3x 125 Rita Wheeler — No Stupid Questions
+2x 052 Rockn' Rockerboy
+2x 126 Rogue Amendiares — Queen of the Afterlife
+2x 053 Secondhand Bombus
+2x 139 Trust No One
+2x 057 Viktor Vektor — Drop Your Illusions
+3x 064 Zetatech Faceplate

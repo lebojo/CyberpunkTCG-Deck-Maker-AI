@@ -1,0 +1,27 @@
+# Name: R47 New Deck
+# Source: recent
+
+# Legends
+1x 075 Panam Palmer — Nomad Cavalry
+1x 005a V — Streetkid
+1x 004 Royce — Psycho on the Edge
+
+# Main Deck
+3x 007 Animals Wrecker
+3x 028 Appetite for Destruction
+3x 023 Arasaka Emergency Radioport
+3x 030 Carnage at the Colosseum
+3x 076 Corpo Security
+3x 024 Deadman Transmitter
+3x 031 Detonate
+3x 032 Gunpoint Diplomacy
+2x 011 Johnny Silverhand — Never Stop Fighting
+3x 025 Mantis Blades
+3x 014 Meredith Stout — Stone Cold Corpo
+2x 003 Minotaur
+3x 086 Pepe Najarro — Working Doubles
+3x 094 Riot Shield
+2x 016 Royce — Don't Call Me Simon
+3x 026 Satori — Sword of Saburo
+2x 021 Valentino Guerrera
+3x 096 Zetatech Berserk

@@ -47,6 +47,7 @@ extension Game {
             guard let target = equipTo ?? equipTarget(p, gear: id) else { return false }
             guard pay(p, cost) else { return false }
             removeFromHand(p, at: handIndex)
+            players[p].usage.played.insert(id)
             consumeCostReductions(p, id)
             if !free { consumePendingDiscounts(p, for: .gear) }
             equip(p, gear: id, to: target)
@@ -58,6 +59,7 @@ extension Game {
         }
         guard pay(p, cost) else { return false }
         removeFromHand(p, at: handIndex)
+        players[p].usage.played.insert(id)
         consumeCostReductions(p, id)
         switch kind {
         case .unit:
@@ -95,6 +97,7 @@ extension Game {
         let cost = effectiveCost(p, id)
         guard pay(p, cost) else { return false }
         removeFromHand(p, at: handIndex)
+        players[p].usage.played.insert(id)
         players[p].trash.append(id)
         consumePendingDiscounts(p, for: .program)
         players[p].flags.programsPlayed += 1
@@ -110,6 +113,8 @@ extension Game {
         players[p].flags.called = true
         players[p].legends[slot].faceUp = true
         let id = players[p].legends[slot].cardId
+        players[p].usage.called.insert(id)
+        players[p].usage.calls.append(CardUsage.Call(cardId: id, turn: turn))
         note("P\(p) calls \(name(id))")
         let event = GameEvent.calledAsLegend(slot: slot)
         send(event, to: id, owner: p, at: .legend(slot: slot), relation: .itself)
@@ -133,7 +138,7 @@ extension Game {
     }
 
     mutating func goSolo(_ p: Int, slot: Int) {
-        guard players[p].legends.indices.contains(slot) else { return }
+        guard players[p].legends.indices.contains(slot), players[p].legends[slot].faceUp else { return }
         let legend = players[p].legends[slot]
         guard let cost = goSoloCost(p, slot: slot) else { return }
         players[p].legends[slot].spent = true

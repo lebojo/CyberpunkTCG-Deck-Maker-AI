@@ -1,0 +1,152 @@
+Gauntlet : user U_DD_KA contre 120 decks
+
+  vs Maelstrom Gear Rush Meredith C     61.0%  ±9.6%  (100 parties)
+  vs Meta1 DumDum RiverWard Royce RYY   84.0%  ±7.2%  (100 parties)
+  vs Meta2 Alt Hanako Jackie BBG        58.0%  ±9.7%  (100 parties)
+  vs Meta3 Goro Saburo Yorinobu GGR     65.0%  ±9.3%  (100 parties)
+  vs Green BEST (Panam Jackie Dexter aggro) 39.0%  ±9.6%  (100 parties)
+  vs Netrunner BEST (n47)               42.0%  ±9.7%  (100 parties)
+  vs C01 Hanako Control                 60.0%  ±9.6%  (100 parties)
+  vs C02 Braindancing on the Ceiling    55.0%  ±9.8%  (100 parties)
+  vs C03 Heeeere’s Johnny               49.0%  ±9.8%  (100 parties)
+  vs C04 Red/Green Tempo                71.0%  ±8.9%  (100 parties)
+  vs C05 RareTotem's YYR Deck 11.13.26 Showdown Winner 55.0%  ±9.8%  (100 parties)
+  vs C06 Panam Panam Panam              50.0%  ±9.8%  (100 parties)
+  vs C07 Chrome Dome                    46.0%  ±9.8%  (100 parties)
+  vs C08 BRAINDANCE BRUTALITY (RECONSTRUCTED) 72.0%  ±8.8%  (100 parties)
+  vs C09 Ctrl ALT Del v.9               52.0%  ±9.8%  (100 parties)
+  vs C10 Some Decks are more equal than others 58.0%  ±9.7%  (100 parties)
+  vs C11 River's Closet                 49.0%  ±9.8%  (100 parties)
+  vs C12 Triple B - Mox Runners         88.0%  ±6.4%  (100 parties)
+  vs C13 Placide Ramp YYB               77.0%  ±8.2%  (100 parties)
+  vs C14 Afterlife                      68.0%  ±9.1%  (100 parties)
+  vs C15 V and his two boyfriends       52.0%  ±9.8%  (100 parties)
+  vs C16 Chrome Armageddon Sapiens modded 49.0%  ±9.8%  (100 parties)
+  vs C17 Force Playing Sasha            45.0%  ±9.8%  (100 parties)
+  vs C18 YYY Relic                      82.0%  ±7.5%  (100 parties)
+  vs C19 BBR Braindancing               76.0%  ±8.4%  (100 parties)
+  vs C20 RGB #1                         69.0%  ±9.1%  (100 parties)
+  vs C21 m3tal_ov3r_m3at                77.0%  ±8.2%  (100 parties)
+  vs C22 Arasaka Domination - Adam Smasher 58.0%  ±9.7%  (100 parties)
+  vs C23 YYB Solos and Gear             65.0%  ±9.3%  (100 parties)
+  vs C24 TTO Turbo                      50.0%  ±9.8%  (100 parties)
+  vs C25 Rainbow TT Turbo               70.0%  ±9.0%  (100 parties)
+  vs C26 YYR-RRR                        66.0%  ±9.3%  (100 parties)
+  vs C27 The Grand Finale               51.0%  ±9.8%  (100 parties)
+  vs C28 Never fade away                40.0%  ±9.6%  (100 parties)
+  vs C29 From the ashes                 79.0%  ±8.0%  (100 parties)
+  vs C30 Relic Bomb 🟡🟡🔵                 73.0%  ±8.7%  (100 parties)
+  vs C31 X0TCG - RYY                    70.0%  ±9.0%  (100 parties)
+  vs C32 Mono Blue Control              76.0%  ±8.4%  (100 parties)
+  vs C33 RareTotem's RGB                64.0%  ±9.4%  (100 parties)
+  vs C34 RRBraindance                   73.0%  ±8.7%  (100 parties)
+  vs C35 Sasha's Promise                86.0%  ±6.8%  (100 parties)
+  vs C36 BBRaindance (Snapquester) *FIXED* 57.0%  ±9.7%  (100 parties)
+  vs C37 Queens of the Afterlife        77.0%  ±8.2%  (100 parties)
+  vs C38 Arasaka Daemon                 62.0%  ±9.5%  (100 parties)
+  vs C39 YYR - TTO                      54.0%  ±9.8%  (100 parties)
+  vs C40 Gonk to Riches                 68.0%  ±9.1%  (100 parties)
+  vs R01 BBG Ver 1.3                    56.0%  ±9.7%  (100 parties)
+  vs R02 New Deck                       67.0%  ±9.2%  (100 parties)
+  vs R03 RRY Gear Head                  82.0%  ±7.5%  (100 parties)
+  vs R04 RGB Evelyn                     69.0%  ±9.1%  (100 parties)
+  vs R05 Medic!                         68.0%  ±9.1%  (100 parties)
+  vs R06 Sals Pals                      81.0%  ±7.7%  (100 parties)
+  vs R07 New Deck                       77.0%  ±8.2%  (100 parties)
+  vs R08 RRB Aggro Stall                81.0%  ±7.7%  (100 parties)
+  vs R09 Johnny Goes Wild               57.0%  ±9.7%  (100 parties)
+  vs R10 Mono Green                     54.0%  ±9.8%  (100 parties)
+  vs R11 m3tal_ov3r_m3at\\              79.0%  ±8.0%  (100 parties)
+  vs R12 New Deck                       77.0%  ±8.2%  (100 parties)
+  vs R13 villain_manifesto.pdf          86.0%  ±6.8%  (100 parties)
+  vs R14 YYB TEMPO ON GEARS             64.0%  ±9.4%  (100 parties)
+  vs R15 h333r3’s_j0hnny\\              64.0%  ±9.4%  (100 parties)
+  vs R16 3mp3r0r’s_n3w_gr00v3\\         61.0%  ±9.6%  (100 parties)
+  vs R17 V and his two boyfriends       53.0%  ±9.8%  (100 parties)
+  vs R18 RRG Midrange Tempo             80.0%  ±7.8%  (100 parties)
+  vs R19 New Deck                       70.0%  ±9.0%  (100 parties)
+  vs R20 Under Pressure (Like the song) 61.0%  ±9.6%  (100 parties)
+  vs R21 BBG Alt                        57.0%  ±9.7%  (100 parties)
+  vs R22 R.R.Y. ShowDown                54.0%  ±9.8%  (100 parties)
+  vs R23 New Deck                       64.0%  ±9.4%  (100 parties)
+  vs R24 New Deck                       64.0%  ±9.4%  (100 parties)
+  vs R25 Mono Yellow                    73.0%  ±8.7%  (100 parties)
+  vs R26 Arasaka Kamikazes              75.0%  ±8.5%  (100 parties)
+  vs R27 RRV                            70.0%  ±9.0%  (100 parties)
+  vs R28 Why are you Green?             55.0%  ±9.8%  (100 parties)
+  vs R29 Control                        58.0%  ±9.7%  (100 parties)
+  vs R30 BBG - Control Alt "Canc"       59.0%  ±9.6%  (100 parties)
+  vs R31 Rock A Combo                   82.0%  ±7.5%  (100 parties)
+  vs R32 RRG - Padre n Friends          69.0%  ±9.1%  (100 parties)
+  vs R33 RGB LED RAM Deck               74.0%  ±8.6%  (100 parties)
+  vs R34 Smasher 2.0                    75.0%  ±8.5%  (100 parties)
+  vs R35 Tarot Reading Tuesdays         77.0%  ±8.2%  (100 parties)
+  vs R36 s1m1c_valu3\\                  75.0%  ±8.5%  (100 parties)
+  vs R37 YYB Go Solo V + Rogue          51.0%  ±9.8%  (100 parties)
+  vs R38 R+G Assault                    50.0%  ±9.8%  (100 parties)
+  vs R39 New Deck                       75.0%  ±8.5%  (100 parties)
+  vs R40 Blocker Program Spam           71.0%  ±8.9%  (100 parties)
+  vs R41 YYR swingin fo gigs            71.0%  ±8.9%  (100 parties)
+  vs R42 YYG YOLO Value                 73.0%  ±8.7%  (100 parties)
+  vs R43 New Deck                       76.0%  ±8.4%  (100 parties)
+  vs R44 GGB Evelyn Scam                78.0%  ±8.1%  (100 parties)
+  vs R45 First Time?                    75.0%  ±8.5%  (100 parties)
+  vs R46 Riders on the Storm (V2)       56.0%  ±9.7%  (100 parties)
+  vs R47 New Deck                       68.0%  ±9.1%  (100 parties)
+  vs R48 Street Gang Hustle             70.0%  ±9.0%  (100 parties)
+  vs R49 Alt, Judy cycle deck           94.0%  ±4.7%  (100 parties)
+  vs R50 Chooms To The End 🟩🟩🟦          67.0%  ±9.2%  (100 parties)
+  vs R51 Ghost in the Shell             83.0%  ±7.4%  (100 parties)
+  vs R52 New Deck                       73.0%  ±8.7%  (100 parties)
+  vs R53 YYR Rogue Showcase             63.0%  ±9.5%  (100 parties)
+  vs R54 Pair Together 🟨🟨🟩              68.0%  ±9.1%  (100 parties)
+  vs R55 V's Last Score                 59.0%  ±9.6%  (100 parties)
+  vs R56 New Deck                       78.0%  ±8.1%  (100 parties)
+  vs R57 New Deck                       69.0%  ±9.1%  (100 parties)
+  vs R58 Gordon Maelstrom               64.0%  ±9.4%  (100 parties)
+  vs R59 YYR- I am not allowed to play with V :( 63.0%  ±9.5%  (100 parties)
+  vs R60 Gear?                          55.0%  ±9.8%  (100 parties)
+  vs R61 YYR Maelstrom Cyberpsychos     55.0%  ±9.8%  (100 parties)
+  vs R62 GGR Saka Ninjas                60.0%  ±9.6%  (100 parties)
+  vs R63 YYB Hand Control GO Solo       61.0%  ±9.6%  (100 parties)
+  vs R64 FALSE IDOL                     79.0%  ±8.0%  (100 parties)
+  vs R65 BGR                            84.0%  ±7.2%  (100 parties)
+  vs R66 Smashin' Smasher               81.0%  ±7.7%  (100 parties)
+  vs R67 Chrome Junkie                  57.0%  ±9.7%  (100 parties)
+  vs R68 Lets drive                     72.0%  ±8.8%  (100 parties)
+  vs R69 UUG                            84.0%  ±7.2%  (100 parties)
+  vs R70 BBG Corpo Tempo                69.0%  ±9.1%  (100 parties)
+  vs R71 YYG                            78.0%  ±8.1%  (100 parties)
+  vs R72 bbg hybrid                     68.0%  ±9.1%  (100 parties)
+  vs R73 YBY Edge Runner Vol. 1         82.0%  ±7.5%  (100 parties)
+  vs R74 Blue smasher                   79.0%  ±8.0%  (100 parties)
+
+  win rate global : 66.8%  ±0.8%
+
+Cartes de user U_DD_KA : 12000 parties, win rate 66.8%
+  Écart = WR quand la carte est piochée − WR quand elle ne l'est pas (en points). Jouée / Vendue : part des parties où la carte piochée a été jouée / vendue (au moins un exemplaire, une carte jouée n'est pas comptée vendue). Bloquée = piochée mais ni jouée ni vendue.
+
+  Carte                            Ex.  Piochée WR pioch.  WR sans  Écart   Jouée  WR jouée  Vendue  Bloquée  WR bloq.
+  Meredith Stout                     1    48.8%     70.0%    63.7%   +6.3   92.1%     69.0%    0.0%     7.9%     81.5%
+  Johnny Silverhand                  3    81.4%     67.9%    61.9%   +6.0   73.3%     66.1%    0.0%    26.7%     72.9%
+  Mantis Blades                      3    79.1%     68.0%    62.2%   +5.9   64.9%     70.1%   32.2%     2.9%     55.8%
+  Zetatech Faceplate                 3    83.2%     67.5%    63.5%   +3.9   51.9%     73.6%   46.2%     1.8%     60.4%
+  Maelstrom Goons                    3    87.0%     67.2%    64.0%   +3.2   82.1%     66.7%    0.0%    17.9%     69.4%
+  Rockn' Rockerboy                   3    81.0%     67.4%    64.2%   +3.2   79.5%     67.4%    0.0%    20.5%     67.3%
+  Safety Override                    3    82.5%     67.2%    65.0%   +2.2   12.1%     63.3%   82.1%     5.9%     69.6%
+  Satori                             3    70.0%     67.1%    66.1%   +0.9   60.5%     66.8%   33.1%     6.4%     65.7%
+  Adrenaline Converter               3    78.9%     66.9%    66.3%   +0.6   64.4%     67.8%   31.6%     4.0%     76.5%
+  Detonate                           3    79.4%     66.9%    66.4%   +0.5   14.6%     63.9%   81.9%     3.5%     73.6%
+  Viktor Vektor                      2    63.6%     67.0%    66.4%   +0.5   67.9%     63.3%    0.0%    32.1%     74.8%
+  All is Lost                        2    62.9%     66.8%    66.7%   +0.1   39.7%     64.7%   57.7%     2.5%     70.8%
+  6th Street Recruits                2    68.7%     66.8%    66.9%   -0.1   77.3%     67.7%    0.0%    22.7%     63.7%
+  Mandibular Upgrade                 2    69.1%     66.5%    67.4%   -0.9   64.2%     63.5%   32.9%     2.9%     69.3%
+  Augmented Negotiators              2    63.4%     66.0%    68.1%   -2.1   92.5%     65.6%    0.0%     7.5%     70.5%
+  Swordwise Huscle                   2    51.6%     65.7%    67.9%   -2.2   59.8%     63.8%    0.0%    40.2%     68.6%
+
+  Légende                              Appelée  Tour moyen  WR appelée  WR sans  Écart
+  Royce                                  98.4%         5.3       66.6%    81.6%  -15.0
+  Dum Dum                                98.7%         4.3       66.6%    83.7%  -17.1
+  Kerry Eurodyne                         98.8%         4.4       66.6%    84.9%  -18.4
+
+(237.7 s)

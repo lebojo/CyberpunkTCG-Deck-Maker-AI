@@ -1,3 +1,13 @@
+final class PolicyStore: Sendable {
+    let pair: SidePair<Policy>
+    let human: HumanSeat?
+
+    init(_ pair: SidePair<Policy>, human: HumanSeat? = nil) {
+        self.pair = pair
+        self.human = human
+    }
+}
+
 public struct Game: Sendable {
     public static let turnLimit = 60
 
@@ -8,19 +18,28 @@ public struct Game: Sendable {
     public internal(set) var turn = 0
     public internal(set) var overtime = false
     var emptyFixerStreak = 0
+    var endingTurn = false
     public internal(set) var outcome: Outcome = .ongoing
     var nextUid = 1
     var log: TraceLog?
     var tracing: Bool
     var skipReadyOnce = SidePair(false, false)
-    var policies: SidePair<Policy>
+    var policyStore: PolicyStore
+    var policies: SidePair<Policy> {
+        get { policyStore.pair }
+        set { policyStore = PolicyStore(newValue) }
+    }
     let scopesInPlay: ModifierScopes
     let listenersInPlay: EventMask
     let abilityTimingsInPlay: AbilityTimings
 
     public init(catalog: CardCatalog, decks: [DeckList], seed: UInt64, firstPlayer: Int, tracing: Bool, policies: [Policy] = [.greedy, .greedy]) {
+        self.init(catalog: catalog, decks: decks, seed: seed, firstPlayer: firstPlayer, tracing: tracing, policies: policies, human: nil)
+    }
+
+    init(catalog: CardCatalog, decks: [DeckList], seed: UInt64, firstPlayer: Int, tracing: Bool, policies: [Policy], human: HumanSeat?) {
         self.catalog = catalog
-        self.policies = SidePair(policies)
+        policyStore = PolicyStore(SidePair(policies), human: human)
         rng = SplitMix64(seed: seed)
         active = firstPlayer
         self.tracing = tracing
@@ -41,10 +60,11 @@ public struct Game: Sendable {
         }
         for p in 0..<2 {
             draw(p, 6)
-            if shouldMulligan(p) {
+            if openingMulligan(p) {
                 players[p].mulliganed = true
                 players[p].deck.append(contentsOf: players[p].hand)
                 players[p].hand = []
+                players[p].usage = CardUsage()
                 players[p].deck.shuffle(using: &rng)
                 draw(p, 6)
             }
@@ -55,7 +75,7 @@ public struct Game: Sendable {
 
     init(scenarioWith catalog: CardCatalog, legends: [[Int]], decks: [[Int]], seed: UInt64 = 1, active: Int = 0) {
         self.catalog = catalog
-        policies = SidePair(.greedy, .greedy)
+        policyStore = PolicyStore(SidePair(.greedy, .greedy))
         rng = SplitMix64(seed: seed)
         self.active = active
         tracing = false
@@ -75,7 +95,7 @@ public struct Game: Sendable {
         active = 0
         tracing = false
         log = nil
-        policies = SidePair(.greedy, .greedy)
+        policyStore = PolicyStore(SidePair(.greedy, .greedy))
         scopesInPlay = []
         listenersInPlay = []
         abilityTimingsInPlay = []
@@ -105,7 +125,9 @@ public struct Game: Sendable {
     }
 
     func note(_ message: @autoclosure () -> String) {
-        if tracing, let log { log.lines.append(message()) }
+        guard tracing, let log else { return }
+        log.lines.append(message())
+        if let human = policyStore.human { human.controller.gameDidUpdate(snapshot(for: human.side)) }
     }
 
     var traceLines: [String] { log?.lines ?? [] }

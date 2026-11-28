@@ -1,0 +1,23 @@
+# Name: netrunner n16
+
+# Legends
+1x 106 Alt Cunningham — Soulkiller Architect
+1x 108 Judy Álvarez — Braindance Maestro
+1x 005a V — Streetkid
+
+# Main Deck
+3x 131 Chrome Reverie
+2x 031 Detonate
+3x 132 Floor It
+3x 115 Jacked-In Voodoo Boy
+3x 133 Les Élémens
+3x 117 Lizzy Wizzy — Delicate Weapon
+3x 015 MT0D12 Flathead
+3x 134 Nocturne OP55 N1
+3x 124 Psycho Squad
+3x 135 Pyramid Song
+2x 126 Rogue Amendiares — Queen of the Afterlife
+3x 016 Royce — Don't Call Me Simon
+3x 138 Towerfall
+3x 139 Trust No One
+2x 127 Westbrook Netrunner

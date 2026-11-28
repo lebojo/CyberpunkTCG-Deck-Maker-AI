@@ -1,0 +1,2 @@
+KN2s 100 s42:   win rate global : 79.7%  ±0.7%
+./eval.sh: line 7: 75623 Terminated: 15          .build/release/DeckSim "$DECK" Gauntlet/*.txt Gauntlet/community/*.txt Gauntlet/recent/*.txt --gauntlet --card-stats --games "$G" --seed "$S" --workers "$W" --no-live > "$OUT" 2>&1

@@ -4,7 +4,7 @@ struct SecondhandBombus: GameCard {
     var hints: AIHints { .with { $0.prefersNoGears = true } }
 
     func playValue(in query: EffectQuery) -> Double? {
-        standardPlayValue(in: query).map { $0 - 6 }
+        standardPlayValue(in: query).map { $0 - 2 }
     }
 
     func keepValue(in query: EffectQuery) -> Double {

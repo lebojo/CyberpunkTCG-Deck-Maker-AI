@@ -1,0 +1,12 @@
+Gauntlet : user X3 contre 6 decks
+
+  vs Green BEST (Panam Jackie Dexter aggro) 56.8%  ±4.3%  (500 parties)
+  vs C06 Panam Panam Panam              50.8%  ±4.4%  (500 parties)
+  vs C17 Force Playing Sasha            62.2%  ±4.3%  (500 parties)
+  vs C16 Chrome Armageddon Sapiens modded 58.4%  ±4.3%  (500 parties)
+  vs Meta1 DumDum RiverWard Royce RYY   89.6%  ±2.7%  (500 parties)
+  vs Meta3 Goro Saburo Yorinobu GGR     77.6%  ±3.7%  (500 parties)
+
+  win rate global : 65.9%  ±1.7%
+
+(103.5 s)

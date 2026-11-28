@@ -1,0 +1,12 @@
+Best Gear (joueur)  vs  user U_RW  (1000 parties)
+
+  Best Gear (joueur)                 51.1%  ±3.1%  (511 victoires)
+  user U_RW                          48.9%  ±3.1%  (489 victoires)
+
+  Best Gear (joueur) en jouant en premier : 42.0%   en second : 60.2%
+  durée moyenne : 13.0 tours au total (≈ 6.5 par joueur)
+  mulligans : Best Gear (joueur) 23.0%, user U_RW 19.7%
+  fins de partie : 7 Gigs au début du tour 67.3%, 7 Gigs en Overtime 32.7%
+  combats par partie : Best Gear (joueur) attaque 7.10, bloque 1.03 (dont 0.88 sacrifices) ; user U_RW attaque 7.42, bloque 1.00 (dont 0.85 sacrifices)
+
+(47.0 s)

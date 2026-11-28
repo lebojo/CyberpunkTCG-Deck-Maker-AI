@@ -1,0 +1,6 @@
+c1	100	78.0% ±1.2%	-synapse:1 +swordwise:1
+c2	100	79.5% ±1.2%	-sandayu:2 +kerry-eurodyne-the:2
+c3	100	72.9% ±1.3%	-synapse:2 +japantown:2
+c4	100	78.8% ±1.2%	-panam-palmer-s:1 +swordwise:1
+c5	100	77.0% ±1.2%	-satori:1 -synapse:1 +ruthless:2
+c6	100	77.8% ±1.2%	-sandevistan:3 +kerry-eurodyne-the:3

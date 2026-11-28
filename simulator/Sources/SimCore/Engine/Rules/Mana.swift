@@ -38,6 +38,7 @@ extension Game {
 
     mutating func sellFromHand(_ p: Int, handIndex: Int) {
         let sold = removeFromHand(p, at: handIndex)
+        players[p].usage.sold.insert(sold)
         players[p].eddiesReady += 1
         players[p].flags.sold = true
         note("P\(p) sells \(name(sold))")

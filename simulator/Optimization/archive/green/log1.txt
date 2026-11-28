@@ -1,0 +1,40 @@
+ls: Gauntlet/Meta3*: No such file or directory
+Traceback (most recent call last):
+  File "/Users/jordan/Developer/CyberpunkTcgDeckMaker/simulator/Optimization/tools/deck.py", line 50, in <module>
+    _,leg,main=read(base)
+               ~~~~^^^^^^
+  File "/Users/jordan/Developer/CyberpunkTcgDeckMaker/simulator/Optimization/tools/deck.py", line 10, in read
+    for l in open(path):
+             ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: ''
+s_meta3 ILLEGAL ()
+ls: Gauntlet/community/C38*: No such file or directory
+Traceback (most recent call last):
+  File "/Users/jordan/Developer/CyberpunkTcgDeckMaker/simulator/Optimization/tools/deck.py", line 50, in <module>
+    _,leg,main=read(base)
+               ~~~~^^^^^^
+  File "/Users/jordan/Developer/CyberpunkTcgDeckMaker/simulator/Optimization/tools/deck.py", line 10, in read
+    for l in open(path):
+             ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: ''
+s_c38 ILLEGAL ()
+ls: Gauntlet/community/C22*: No such file or directory
+Traceback (most recent call last):
+  File "/Users/jordan/Developer/CyberpunkTcgDeckMaker/simulator/Optimization/tools/deck.py", line 50, in <module>
+    _,leg,main=read(base)
+               ~~~~^^^^^^
+  File "/Users/jordan/Developer/CyberpunkTcgDeckMaker/simulator/Optimization/tools/deck.py", line 10, in read
+    for l in open(path):
+             ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: ''
+s_c22 ILLEGAL ()
+ls: Gauntlet/community/C06*: No such file or directory
+Traceback (most recent call last):
+  File "/Users/jordan/Developer/CyberpunkTcgDeckMaker/simulator/Optimization/tools/deck.py", line 50, in <module>
+    _,leg,main=read(base)
+               ~~~~^^^^^^
+  File "/Users/jordan/Developer/CyberpunkTcgDeckMaker/simulator/Optimization/tools/deck.py", line 10, in read
+    for l in open(path):
+             ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: ''
+s_c06 ILLEGAL ()

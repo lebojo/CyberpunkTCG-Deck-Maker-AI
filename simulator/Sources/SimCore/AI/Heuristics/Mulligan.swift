@@ -15,6 +15,11 @@ extension Game {
         return score
     }
 
+    mutating func openingMulligan(_ p: Int) -> Bool {
+        guard let controller = humanController(p) else { return shouldMulligan(p) }
+        return !controller.keepOpeningHand(snapshot(for: p))
+    }
+
     mutating func shouldMulligan(_ p: Int) -> Bool {
         let handSize = players[p].hand.count
         let pool = players[p].hand + players[p].deck

@@ -1,0 +1,36 @@
+Gauntlet : Maelstrom Gear Rush 40 contre 4 decks
+
+  vs Maelstrom Gear Rush Meredith C     56.4%  ±4.3%  (500 parties)
+  vs Meta1 DumDum RiverWard Royce RYY   76.8%  ±3.7%  (500 parties)
+  vs Meta2 Alt Hanako Jackie BBG        62.6%  ±4.2%  (500 parties)
+  vs Meta3 Goro Saburo Yorinobu GGR     62.2%  ±4.3%  (500 parties)
+
+  win rate global : 64.5%  ±2.1%
+
+Cartes de Maelstrom Gear Rush 40 : 2000 parties, win rate 64.5%
+  Écart = WR quand la carte est piochée − WR quand elle ne l'est pas (en points). Jouée / Vendue : part des parties où la carte piochée a été jouée / vendue (au moins un exemplaire, une carte jouée n'est pas comptée vendue). Bloquée = piochée mais ni jouée ni vendue.
+
+  Carte                            Ex.  Piochée WR pioch.  WR sans  Écart   Jouée  WR jouée  Vendue  Bloquée  WR bloq.
+  Adrenaline Converter               2    68.2%     68.5%    56.0%  +12.4   72.0%     69.2%   24.4%     3.5%     81.2%
+  Mantis Blades                      3    79.8%     66.7%    55.8%  +10.9   73.8%     68.8%   24.1%     2.1%     73.5%
+  All is Lost                        2    60.7%     67.8%    59.4%   +8.4   35.7%     63.5%   60.0%     4.3%     76.9%
+  Maelstrom Goons                    3    81.9%     66.0%    57.7%   +8.3   88.0%     65.0%    0.0%    12.0%     73.0%
+  Zetatech Faceplate                 3    75.0%     66.4%    58.9%   +7.5   68.4%     69.2%   29.2%     2.4%     72.2%
+  Johnny Silverhand                  2    63.8%     67.0%    60.0%   +7.0   80.7%     65.0%    0.0%    19.3%     75.6%
+  Satori                             3    81.5%     65.7%    59.1%   +6.6   74.6%     66.5%   22.1%     3.3%     64.8%
+  Industrial Assembly                3    74.7%     66.1%    59.9%   +6.2   34.6%     64.6%   61.0%     4.4%     72.3%
+  Gorilla Arms                       2    70.0%     66.1%    60.7%   +5.5   64.9%     66.6%   30.4%     4.7%     81.8%
+  Detonate                           2    62.0%     66.5%    61.2%   +5.3   20.8%     60.9%   72.8%     6.4%     77.2%
+  6th Street Recruits                3    85.2%     65.1%    60.9%   +4.2   90.9%     65.5%    0.0%     9.1%     61.3%
+  Sketchy Ripper                     3    78.0%     64.8%    63.6%   +1.2   74.4%     63.1%    0.0%    25.6%     69.7%
+  Mandibular Upgrade                 3    78.8%     64.7%    63.6%   +1.1   53.8%     59.7%   44.3%     1.9%     83.3%
+  Swordwise Huscle                   3    82.0%     64.6%    64.3%   +0.3   82.3%     62.6%    0.0%    17.7%     73.4%
+  Screw                              1    42.1%     64.4%    64.6%   -0.2   79.1%     62.2%    0.0%    20.9%     72.7%
+  Cyberpsychosis                     2    63.1%     63.9%    65.5%   -1.6    2.9%     66.7%   83.1%    14.0%     67.2%
+
+  Légende                              Appelée  Tour moyen  WR appelée  WR sans  Écart
+  Dum Dum                                98.7%         5.1       64.5%    63.0%   +1.6
+  River Ward                             98.4%         5.0       64.4%    71.9%   -7.5
+  Royce                                  98.2%         5.0       64.2%    81.1%  -16.9
+
+(24.4 s)

@@ -10,6 +10,7 @@ public struct AIHints: Sendable {
     public var goSoloBonus: Double = 0
     public var ignoresExposure = false
     public var attackWithoutStealValue: Double = -10
+    public var blockBonus: Double = 0
 
     public init() {}
 

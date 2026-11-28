@@ -1,0 +1,36 @@
+Gauntlet : M40 L4 contre 4 decks
+
+  vs Maelstrom Gear Rush Meredith C     57.3%  ±5.6%  (300 parties)
+  vs Meta1 DumDum RiverWard Royce RYY   77.0%  ±4.8%  (300 parties)
+  vs Meta2 Alt Hanako Jackie BBG        60.0%  ±5.5%  (300 parties)
+  vs Meta3 Goro Saburo Yorinobu GGR     59.0%  ±5.6%  (300 parties)
+
+  win rate global : 63.3%  ±2.7%
+
+Cartes de M40 L4 : 1200 parties, win rate 63.3%
+  Écart = WR quand la carte est piochée − WR quand elle ne l'est pas (en points). Jouée / Vendue : part des parties où la carte piochée a été jouée / vendue (au moins un exemplaire, une carte jouée n'est pas comptée vendue). Bloquée = piochée mais ni jouée ni vendue.
+
+  Carte                            Ex.  Piochée WR pioch.  WR sans  Écart   Jouée  WR jouée  Vendue  Bloquée  WR bloq.
+  Maelstrom Goons                    3    84.2%     66.3%    47.6%  +18.7   85.6%     64.6%    0.0%    14.4%     76.0%
+  6th Street Recruits                3    84.2%     65.7%    50.5%  +15.2   88.2%     65.4%    0.0%    11.8%     68.1%
+  Johnny Silverhand                  2    66.1%     66.3%    57.5%   +8.8   78.8%     67.7%    0.0%    21.2%     61.3%
+  Mantis Blades                      3    87.9%     64.3%    56.6%   +7.7   82.8%     65.2%   14.9%     2.3%     50.0%
+  Adrenaline Converter               2    79.4%     64.3%    59.5%   +4.8   72.5%     64.0%   21.6%     5.9%     69.6%
+  Cyberpsychosis                     2    60.2%     64.9%    61.0%   +3.9    5.0%     75.0%   70.0%    25.0%     64.1%
+  Zetatech Faceplate                 3    83.8%     63.9%    60.3%   +3.6   62.5%     68.2%   33.6%     3.9%     51.3%
+  Swordwise Huscle                   3    78.8%     64.1%    60.6%   +3.4   76.7%     62.1%    0.0%    23.3%     70.5%
+  All is Lost                        2    65.3%     64.4%    61.3%   +3.1   38.4%     55.8%   57.5%     4.1%     65.6%
+  Detonate                           2    62.7%     64.5%    61.4%   +3.1   20.2%     65.8%   74.2%     5.6%     78.6%
+  Satori                             3    89.2%     63.6%    60.8%   +2.9   74.4%     63.2%   19.9%     5.7%     57.4%
+  Screw                              1    38.2%     64.4%    62.7%   +1.7   71.0%     61.5%    0.0%    29.0%     71.4%
+  Gorilla Arms                       2    67.8%     63.5%    63.0%   +0.6   61.9%     63.3%   32.1%     6.0%     73.5%
+  Industrial Assembly                3    79.2%     63.4%    63.1%   +0.4   32.7%     63.3%   62.7%     4.6%     70.5%
+  Sketchy Ripper                     3    78.4%     62.9%    64.9%   -2.0   65.5%     58.8%    0.0%    34.5%     70.8%
+  Mandibular Upgrade                 3    86.3%     61.9%    72.6%  -10.7   54.9%     57.3%   43.1%     2.0%     81.0%
+
+  Légende                              Appelée  Tour moyen  WR appelée  WR sans  Écart
+  Dum Dum                                99.4%         4.4       63.3%    71.4%   -8.1
+  Royce                                  99.0%         4.3       63.1%    83.3%  -20.2
+  Viktor Vektor                          98.9%         4.4       63.1%    84.6%  -21.5
+
+(18.2 s)

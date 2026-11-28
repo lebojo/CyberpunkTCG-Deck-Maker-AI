@@ -1,0 +1,1 @@
+.build/release/DeckSim Optimization/maelstrom40/BEST.txt Gauntlet/recent/*.tx  3353.37s user 28.76s system 232% cpu 24:15.80 total

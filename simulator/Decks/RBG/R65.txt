@@ -1,0 +1,28 @@
+# Name: R65 BGR
+# Source: recent
+
+# Legends
+1x 108 Judy Álvarez — Braindance Maestro
+1x 075 Panam Palmer — Nomad Cavalry
+1x 004 Royce — Psycho on the Edge
+
+# Main Deck
+2x 097 Corporate Surveillance
+3x 031 Detonate
+1x 132 Floor It
+3x 013 La Llorona — Ghost of the Past
+2x 079 Maelstrom Zealots
+3x 025 Mantis Blades
+3x 100 Memory Relapse
+3x 014 Meredith Stout — Stone Cold Corpo
+1x 120 Modded Kusanagi
+3x 129 NetWatch Netdriver
+2x 101 Peace Offering
+2x 123 Placide — Voodoo Sentinel
+2x 094 Riot Shield
+2x 125 Rita Wheeler — No Stupid Questions
+3x 026 Satori — Sword of Saburo
+2x 089 Saul Bright — Stormrider
+2x 102 Synapse Burnout
+3x 130 Tetratronic Rippler
+3x 096 Zetatech Berserk

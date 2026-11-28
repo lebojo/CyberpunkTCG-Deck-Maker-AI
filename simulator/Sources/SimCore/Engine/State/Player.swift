@@ -35,4 +35,14 @@ struct Player: Sendable {
     var mulliganed = false
     var wantsMinGigs = false
     var revealed: [Int] = []
+    var usage = CardUsage()
+    var combat = CombatTally()
+}
+
+public struct CombatTally: Sendable, Hashable {
+    public internal(set) var attacks = 0
+    public internal(set) var blocks = 0
+    public internal(set) var chumpBlocks = 0
+
+    public init() {}
 }

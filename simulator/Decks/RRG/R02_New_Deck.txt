@@ -1,0 +1,36 @@
+# Name: R02 New Deck
+# Source: recent
+
+# Legends
+1x 071 Goro Takemura — Vengeful Bodyguard
+1x 004 Royce — Psycho on the Edge
+1x 001 Adam Smasher — Ender of Legends
+
+# Main Deck
+1x 006 6th Street Recruits
+1x 028 Appetite for Destruction
+3x 023 Arasaka Emergency Radioport
+1x 029 Bonnie and Clyde
+1x 030 Carnage at the Colosseum
+2x 076 Corpo Security
+2x 024 Deadman Transmitter
+2x 031 Detonate
+2x 009 El Sombrerón — La Venganza Lenta
+2x 033 Industrial Assembly
+2x 012 Kerry Eurodyne — The Last Rockerboy
+2x 013 La Llorona — Ghost of the Past
+3x 025 Mantis Blades
+2x 080 MaxTac AV
+2x 014 Meredith Stout — Stone Cold Corpo
+1x 083 Nadia — Fighting Through Grief
+2x 101 Peace Offering
+2x 094 Riot Shield
+2x 017 Ruthless Lowlife
+1x 088 Sandayu Oda — Hanako's Guardian
+2x 026 Satori — Sword of Saburo
+1x 089 Saul Bright — Stormrider
+1x 035 Shattered Memories
+2x 019 Swordwise Huscle
+2x 102 Synapse Burnout
+1x 020 V — Roamer of the Badlands
+2x 104 We Gotta Live Together

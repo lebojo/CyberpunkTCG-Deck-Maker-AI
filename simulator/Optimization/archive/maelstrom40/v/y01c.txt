@@ -1,0 +1,24 @@
+# Name: maelstrom40 y01c
+
+# Legends
+1x 001 Viktor Vektor — Sit Down and Relax
+1x 039 River Ward — Detective on the Hunt
+1x 002 Dexter DeShawn — Off the Grid
+
+# Main Deck
+3x 006 6th Street Recruits
+3x 059 Adrenaline Converter
+2x 027 All is Lost
+3x 031 Detonate
+2x 060 Gorilla Arms
+2x 033 Industrial Assembly
+3x 011 Johnny Silverhand — Never Stop Fighting
+2x 061 Kiroshi Optics
+3x 049 Maelstrom Goons
+3x 025 Mantis Blades
+1x 016 Royce — Don't Call Me Simon
+3x 026 Satori — Sword of Saburo
+3x 019 Swordwise Huscle
+1x 070 The Heist
+3x 058 Viktor Vektor — You Might Feel a Little Pinch
+3x 064 Zetatech Faceplate

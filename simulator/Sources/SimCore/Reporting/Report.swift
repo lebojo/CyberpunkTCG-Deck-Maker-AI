@@ -25,7 +25,13 @@ public enum Report {
         lines.append("  durée moyenne : \(String(format: "%.1f", Double(stats.turnSum) / Double(max(1, stats.games)))) tours au total (≈ \(String(format: "%.1f", Double(stats.turnSum) / Double(max(1, stats.games)) / 2)) par joueur)")
         lines.append("  mulligans : \(a.name) \(percent(Double(stats.mulligansA) / Double(max(1, stats.games)))), \(b.name) \(percent(Double(stats.mulligansB) / Double(max(1, stats.games))))")
         lines.append("  fins de partie : " + endings(stats))
+        lines.append("  combats par partie : " + combat(a.name, stats.combatA, games: stats.games) + " ; " + combat(b.name, stats.combatB, games: stats.games))
         return lines.joined(separator: "\n")
+    }
+
+    static func combat(_ name: String, _ totals: CombatTotals, games: Int) -> String {
+        let n = Double(max(1, games))
+        return "\(name) attaque \(String(format: "%.2f", Double(totals.attacks) / n)), bloque \(String(format: "%.2f", Double(totals.blocks) / n)) (dont \(String(format: "%.2f", Double(totals.chumpBlocks) / n)) sacrifices)"
     }
 
     static func endings(_ stats: DuelStats) -> String {

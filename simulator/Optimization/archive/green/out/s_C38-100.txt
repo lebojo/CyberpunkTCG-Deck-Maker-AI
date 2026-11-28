@@ -1,0 +1,81 @@
+Gauntlet : green s_C38 contre 44 decks
+
+  vs Maelstrom Gear Rush Meredith C     46.0%  ±9.8%  (100 parties)
+  vs Meta1 DumDum RiverWard Royce RYY   67.0%  ±9.2%  (100 parties)
+  vs Meta2 Alt Hanako Jackie BBG        58.0%  ±9.7%  (100 parties)
+  vs Meta3 Goro Saburo Yorinobu GGR     47.0%  ±9.8%  (100 parties)
+  vs C01 Hanako Control                 55.0%  ±9.8%  (100 parties)
+  vs C02 Braindancing on the Ceiling    40.0%  ±9.6%  (100 parties)
+  vs C03 Heeeere’s Johnny               44.0%  ±9.7%  (100 parties)
+  vs C04 Red/Green Tempo                54.0%  ±9.8%  (100 parties)
+  vs C05 RareTotem's YYR Deck 11.13.26 Showdown Winner 33.0%  ±9.2%  (100 parties)
+  vs C06 Panam Panam Panam              39.0%  ±9.6%  (100 parties)
+  vs C07 Chrome Dome                    43.0%  ±9.7%  (100 parties)
+  vs C08 BRAINDANCE BRUTALITY (RECONSTRUCTED) 70.0%  ±9.0%  (100 parties)
+  vs C09 Ctrl ALT Del v.9               48.0%  ±9.8%  (100 parties)
+  vs C10 Some Decks are more equal than others 52.0%  ±9.8%  (100 parties)
+  vs C11 River's Closet                 42.0%  ±9.7%  (100 parties)
+  vs C12 Triple B - Mox Runners         85.0%  ±7.0%  (100 parties)
+  vs C13 Placide Ramp YYB               60.0%  ±9.6%  (100 parties)
+  vs C14 Afterlife                      52.0%  ±9.8%  (100 parties)
+  vs C15 V and his two boyfriends       42.0%  ±9.7%  (100 parties)
+  vs C16 Chrome Armageddon Sapiens modded 26.0%  ±8.6%  (100 parties)
+  vs C17 Force Playing Sasha            25.0%  ±8.5%  (100 parties)
+  vs C18 YYY Relic                      72.0%  ±8.8%  (100 parties)
+  vs C19 BBR Braindancing               74.0%  ±8.6%  (100 parties)
+  vs C20 RGB #1                         64.0%  ±9.4%  (100 parties)
+  vs C21 m3tal_ov3r_m3at                63.0%  ±9.5%  (100 parties)
+  vs C22 Arasaka Domination - Adam Smasher 48.0%  ±9.8%  (100 parties)
+  vs C23 YYB Solos and Gear             57.0%  ±9.7%  (100 parties)
+  vs C24 TTO Turbo                      42.0%  ±9.7%  (100 parties)
+  vs C25 Rainbow TT Turbo               73.0%  ±8.7%  (100 parties)
+  vs C26 YYR-RRR                        49.0%  ±9.8%  (100 parties)
+  vs C27 The Grand Finale               42.0%  ±9.7%  (100 parties)
+  vs C28 Never fade away                26.0%  ±8.6%  (100 parties)
+  vs C29 From the ashes                 61.0%  ±9.6%  (100 parties)
+  vs C30 Relic Bomb 🟡🟡🔵                 56.0%  ±9.7%  (100 parties)
+  vs C31 X0TCG - RYY                    58.0%  ±9.7%  (100 parties)
+  vs C32 Mono Blue Control              75.0%  ±8.5%  (100 parties)
+  vs C33 RareTotem's RGB                38.0%  ±9.5%  (100 parties)
+  vs C34 RRBraindance                   52.0%  ±9.8%  (100 parties)
+  vs C35 Sasha's Promise                72.0%  ±8.8%  (100 parties)
+  vs C36 BBRaindance (Snapquester) *FIXED* 63.0%  ±9.5%  (100 parties)
+  vs C37 Queens of the Afterlife        61.0%  ±9.6%  (100 parties)
+  vs C38 Arasaka Daemon                 49.0%  ±9.8%  (100 parties)
+  vs C39 YYR - TTO                      33.0%  ±9.2%  (100 parties)
+  vs C40 Gonk to Riches                 66.0%  ±9.3%  (100 parties)
+
+  win rate global : 52.8%  ±1.5%
+
+Cartes de green s_C38 : 4400 parties, win rate 52.8%
+  Écart = WR quand la carte est piochée − WR quand elle ne l'est pas (en points). Jouée / Vendue : part des parties où la carte piochée a été jouée / vendue (au moins un exemplaire, une carte jouée n'est pas comptée vendue). Bloquée = piochée mais ni jouée ni vendue.
+
+  Carte                            Ex.  Piochée WR pioch.  WR sans  Écart   Jouée  WR jouée  Vendue  Bloquée  WR bloq.
+  Field Operator                     2    50.2%     57.9%    47.6%  +10.3   86.5%     56.5%    0.0%    13.5%     66.8%
+  MaxTac AV                          2    55.9%     57.0%    47.4%   +9.6   78.6%     56.4%    0.0%    21.4%     59.0%
+  Kerry Eurodyne                     2    59.2%     56.2%    47.8%   +8.4   87.6%     57.9%    0.0%    12.4%     43.8%
+  Sandayu Oda                        2    53.7%     55.2%    49.9%   +5.3   74.6%     55.2%    0.0%    25.4%     55.4%
+  Minotaur                           2    48.2%     55.2%    50.5%   +4.7   69.5%     56.3%    0.0%    30.5%     52.8%
+  Goro Takemura                      2    53.2%     54.6%    50.7%   +4.0   86.5%     54.4%    0.0%    13.5%     56.3%
+  (Don't Fear) The Reaper            3    67.8%     53.5%    51.2%   +2.4   31.1%     49.7%   61.4%     7.5%     48.4%
+  Meredith Stout                     2    56.1%     53.8%    51.5%   +2.3   89.7%     53.6%    0.0%    10.3%     55.5%
+  Shattered Memories                 2    50.9%     53.7%    51.8%   +1.9    9.4%     47.1%   83.3%     7.3%     54.3%
+  Mantis Blades                      3    78.7%     53.0%    52.0%   +1.0   66.5%     55.8%   31.6%     1.9%     25.4%
+  Industrial Assembly                2    50.1%     53.2%    52.3%   +0.9   48.3%     50.6%   48.6%     3.1%     39.7%
+  Corporate Surveillance             3    63.7%     52.8%    52.8%   +0.0   15.1%     44.1%   80.3%     4.6%     50.8%
+  Satori                             3    60.2%     52.7%    52.9%   -0.2   63.6%     56.9%   26.6%     9.8%     36.9%
+  Over the Edge                      2    57.2%     52.4%    53.2%   -0.8    9.4%     45.8%   85.6%     5.0%     39.4%
+  6th Street Recruits                1    21.5%     51.9%    53.0%   -1.1   75.6%     52.7%    0.0%    24.4%     49.4%
+  Synapse Burnout                    3    72.8%     52.4%    53.7%   -1.2   16.2%     58.2%   77.2%     6.6%     43.1%
+  Corpo Security                     2    52.2%     51.7%    54.0%   -2.3   90.9%     50.6%    0.0%     9.1%     62.0%
+  Arasaka Emergency Radioport        2    55.0%     51.5%    54.4%   -2.9   48.4%     51.5%   45.9%     5.7%     42.4%
+  Sandevistan                        3    60.5%     51.4%    54.8%   -3.4   42.8%     53.6%   46.7%    10.5%     42.0%
+  Memory Relapse                     1    29.8%     49.5%    54.1%   -4.6   49.6%     41.2%   41.6%     8.8%     48.7%
+  Johnny Silverhand                  1    24.7%     47.4%    54.5%   -7.2   57.2%     47.8%    0.0%    42.8%     46.8%
+
+  Légende                              Appelée  Tour moyen  WR appelée  WR sans  Écart
+  Adam Smasher                           98.2%         4.4       52.6%    60.5%   -7.9
+  Saburo Arasaka                         97.7%         4.6       52.4%    68.9%  -16.5
+  Goro Takemura                          96.8%         5.2       51.8%    83.6%  -31.8
+
+(189.2 s)

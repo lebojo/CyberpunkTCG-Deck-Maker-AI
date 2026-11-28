@@ -1,0 +1,12 @@
+user P04  vs  user U_RW  (1000 parties)
+
+  user P04                           66.9%  ±2.9%  (669 victoires)
+  user U_RW                          33.1%  ±2.9%  (331 victoires)
+
+  user P04 en jouant en premier : 64.8%   en second : 69.0%
+  durée moyenne : 12.9 tours au total (≈ 6.5 par joueur)
+  mulligans : user P04 25.3%, user U_RW 19.6%
+  fins de partie : 7 Gigs au début du tour 73.2%, 7 Gigs en Overtime 26.8%
+  combats par partie : user P04 attaque 8.03, bloque 0.79 (dont 0.71 sacrifices) ; user U_RW attaque 6.53, bloque 1.01 (dont 0.88 sacrifices)
+
+(48.2 s)

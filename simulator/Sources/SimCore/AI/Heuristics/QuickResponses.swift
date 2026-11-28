@@ -10,11 +10,18 @@ extension Game {
         var side = defender
         var idleTurns = 0
         for _ in 0..<8 {
-            let acted = tryFightTrick(side: side, attacker: attacker, attackerUid: attackerUid, defenderUid: defenderUid)
+            let acted = fightTrick(side: side, attacker: attacker, attackerUid: attackerUid, defenderUid: defenderUid)
             idleTurns = acted ? 0 : idleTurns + 1
             if idleTurns >= 2 { return }
             side = 1 - side
         }
+    }
+
+    mutating func fightTrick(side: Int, attacker: Int, attackerUid: Int, defenderUid: Int) -> Bool {
+        if let controller = humanController(side) {
+            return humanFightTrick(side: side, attacker: attacker, attackerUid: attackerUid, defenderUid: defenderUid, controller: controller)
+        }
+        return tryFightTrick(side: side, attacker: attacker, attackerUid: attackerUid, defenderUid: defenderUid)
     }
 
     func fightTrickGain(_ preview: FightPreview, side: Int, attacker: Int, attackerUid: Int, defenderUid: Int, currentScore: Int) -> Int {

@@ -64,8 +64,26 @@ final class DefenseValueTests: XCTestCase {
         XCTAssertEqual(value, 10)
     }
 
-    func testWeakBlockerDoesNotCount() {
-        XCTAssertEqual(DefenseValue.of(blockers: [3], attackers: [IncomingAttacker(power: 4, weight: 1, unblockable: false)], attackWorth: { Double(Fixtures.game().stealCount(forPower: $0)) * 10 }), 0)
+    func testWeakBlockerCountsAsChump() {
+        XCTAssertEqual(DefenseValue.of(blockers: [3], attackers: [IncomingAttacker(power: 4, weight: 1, unblockable: false)], attackWorth: { Double(Fixtures.game().stealCount(forPower: $0)) * 10 }), DefenseValue.chumpShare * 10, accuracy: 1e-9)
+    }
+
+    func testChumpBlockerSavesValuableSpentUnit() {
+        var game = Fixtures.game()
+        let bombus = game.place("secondhand-bombus", for: 0)
+        let victim = game.place("rockn-rockerboy", for: 0, ready: false)
+        let attacker = game.place("rockn-rockerboy", for: 1)
+        let attackerCard = game.unit(1, attacker)!.cardId
+        XCTAssertEqual(game.bestBlocker(defender: 0, attackPower: 9, attackerCard: attackerCard, target: .unit(victim))?.uid, bombus)
+    }
+
+    func testNegotiatorsChumpBlockGigAttack() {
+        var game = Fixtures.game()
+        let negotiators = game.place("augmented-negotiators", for: 0)
+        game.setGigs([(4, 1), (6, 2)], for: 0)
+        let attacker = game.place("rockn-rockerboy", for: 1)
+        let attackerCard = game.unit(1, attacker)!.cardId
+        XCTAssertEqual(game.bestBlocker(defender: 0, attackPower: 8, attackerCard: attackerCard, target: .gigs)?.uid, negotiators)
     }
 
     func testUnblockableIgnored() {

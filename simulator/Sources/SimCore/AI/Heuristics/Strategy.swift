@@ -6,7 +6,7 @@ enum MainAction: Sendable {
 
 extension Game {
     mutating func runMainPhase(_ p: Int) {
-        if policies[p].search { searchMainPhase(p) } else { greedyMainPhase(p) }
+        if let controller = humanController(p) { humanMainPhase(p, controller: controller) } else if !policies[p].search { greedyMainPhase(p) } else if policies[p].config.mcts { mctsMainPhase(p) } else { searchMainPhase(p) }
     }
 
     mutating func greedyMainPhase(_ p: Int) {
@@ -63,8 +63,9 @@ extension Game {
             consider(.ability(use), use.option.value)
         }
         let mana = budget
-        for (index, id) in players[p].hand.enumerated() {
-            guard stats(id).kind != .legend, effectiveCost(p, id) <= mana else { continue }
+        let hand = players[p].hand
+        for (index, id) in hand.enumerated() {
+            guard stats(id).kind != .legend, !hand[..<index].contains(id), effectiveCost(p, id) <= mana else { continue }
             if let value = playValue(p, id) { consider(.play(handIndex: index), value) }
         }
         for slot in players[p].legends.indices where reserve == 0 {
@@ -95,7 +96,7 @@ extension Game {
     func goSoloValue(_ p: Int, slot: Int) -> Double? {
         let legend = players[p].legends[slot]
         let legendProfile = profile(legend.cardId)
-        guard !legend.spent, legendProfile.keywords.contains(.goSolo),
+        guard legend.faceUp, !legend.spent, legendProfile.keywords.contains(.goSolo),
               let cost = goSoloCost(p, slot: slot), !players[1 - p].gigs.isEmpty else { return nil }
         let otherMana = availableMana(p) - 1
         guard cost <= otherMana else { return nil }
@@ -120,7 +121,12 @@ extension Game {
         let rival = 1 - p
         let aware = !policies[p].config.legacy
         let threat = aware ? quickThreat(of: rival) : 0
-        let rivalBlockers = players[rival].field.filter { isBlocker(rival, $0) && !$0.spent }
+        var rivalBlockerPowers: [Int] = []
+        var rivalReadyPowers: [Int] = []
+        for unit in players[rival].field where !unit.spent {
+            rivalReadyPowers.append(power(rival, unit, attacking: true))
+            if isBlocker(rival, unit) { rivalBlockerPowers.append(power(rival, unit, attacking: false)) }
+        }
         let desperate = overtime || turn >= 12 || players[rival].gigs.count >= 5
         let attackers = attackersAvailable(p).filter { !(keepBlockersHome && isBlocker(p, $0)) }
         let guardInfo = aware ? guardContext(p, attackers: attackers) : nil
@@ -129,7 +135,8 @@ extension Game {
             let unitHints = profile(unit.cardId).hints
             let myPower = power(p, unit, attacking: true)
             let unitValue = unitThreat(p, unit)
-            let exposure = players[rival].field.filter { !$0.spent && power(rival, $0, attacking: true) >= myPower && myPower > 0 }.count
+            var exposure = 0
+            if myPower > 0 { for readyPower in rivalReadyPowers where readyPower >= myPower { exposure += 1 } }
             let shielded = unit.gears.contains { profile($0).hints.ignoresExposure }
             let exposurePenalty: Double = shielded ? 0 : (desperate ? 0.05 : 0.25) * unitValue * Double(min(exposure, 2))
             if canStealGigs(p, unit) {
@@ -139,9 +146,8 @@ extension Game {
                 value += attackValueBonus(p, unit)
                 if steals == 0 { value = unitHints.attackWithoutStealValue }
                 if !isUnblockable(unit, owner: p) {
-                    let killers = rivalBlockers.filter { power(rival, $0, attacking: false) > myPower }
-                    if !killers.isEmpty { value -= desperate ? unitValue * 0.2 : unitValue * 0.8 }
-                    else if rivalBlockers.contains(where: { power(rival, $0, attacking: false) == myPower }) { value -= unitValue * 0.3 }
+                    if rivalBlockerPowers.contains(where: { $0 > myPower }) { value -= desperate ? unitValue * 0.2 : unitValue * 0.8 }
+                    else if rivalBlockerPowers.contains(myPower) { value -= unitValue * 0.3 }
                 }
                 value -= exposurePenalty
                 if aware { value -= guarding + quickDeterrence(attacker: p, unit: unit, target: .gigs, threat: threat) }
@@ -168,6 +174,10 @@ extension Game {
     }
 
     mutating func prepareAttack(_ p: Int, uid: Int) {
-        useAbilities(p, timing: .beforeAttack, subject: .attack(owner: p, uid: uid))
+        if humanController(p) != nil {
+            useAbilities(p, timing: .beforeAttack, subject: .attack(owner: p, uid: uid), includingHand: false)
+        } else {
+            useAbilities(p, timing: .beforeAttack, subject: .attack(owner: p, uid: uid))
+        }
     }
 }

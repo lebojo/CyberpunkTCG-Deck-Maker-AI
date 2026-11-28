@@ -10,22 +10,75 @@ struct GuardContext: Sendable {
 }
 
 enum DefenseValue {
+    static let chumpShare = 0.6
+
     static func of(blockers: [Int], attackers: [IncomingAttacker], attackWorth: (Int) -> Double) -> Double {
-        var available = blockers.sorted()
-        var value = 0.0
-        let ordered = attackers.filter { !$0.unblockable }.sorted { ($0.power, $0.weight) > ($1.power, $1.weight) }
-        for attacker in ordered {
-            guard let index = available.firstIndex(where: { $0 >= attacker.power }) else { continue }
-            available.remove(at: index)
-            value += attacker.weight * attackWorth(attacker.power)
+        guard !blockers.isEmpty, !attackers.isEmpty else { return 0 }
+        return withUnsafeTemporaryAllocation(of: Int.self, capacity: blockers.count) { available in
+            withUnsafeTemporaryAllocation(of: Bool.self, capacity: blockers.count) { used in
+                withUnsafeTemporaryAllocation(of: IncomingAttacker.self, capacity: attackers.count) { ordered in
+                    withUnsafeTemporaryAllocation(of: IncomingAttacker.self, capacity: attackers.count) { unanswered in
+                        var blockerCount = 0
+                        for power in blockers {
+                            var position = blockerCount
+                            while position > 0, available[position - 1] > power {
+                                available[position] = available[position - 1]
+                                position -= 1
+                            }
+                            available[position] = power
+                            used[blockerCount] = false
+                            blockerCount += 1
+                        }
+                        var attackerCount = 0
+                        for attacker in attackers where !attacker.unblockable {
+                            var position = attackerCount
+                            while position > 0, (ordered[position - 1].power, ordered[position - 1].weight) < (attacker.power, attacker.weight) {
+                                ordered.initializeElement(at: position, to: ordered[position - 1])
+                                position -= 1
+                            }
+                            ordered.initializeElement(at: position, to: attacker)
+                            attackerCount += 1
+                        }
+                        var value = 0.0
+                        var unansweredCount = 0
+                        var remaining = blockerCount
+                        for index in 0..<attackerCount {
+                            let attacker = ordered[index]
+                            var match = -1
+                            for slot in 0..<blockerCount where !used[slot] && available[slot] >= attacker.power {
+                                match = slot
+                                break
+                            }
+                            guard match >= 0 else {
+                                unanswered.initializeElement(at: unansweredCount, to: attacker)
+                                unansweredCount += 1
+                                continue
+                            }
+                            used[match] = true
+                            remaining -= 1
+                            value += attacker.weight * attackWorth(attacker.power)
+                        }
+                        for index in 0..<unansweredCount where remaining > 0 {
+                            let attacker = unanswered[index]
+                            for slot in 0..<blockerCount where !used[slot] {
+                                used[slot] = true
+                                break
+                            }
+                            remaining -= 1
+                            value += chumpShare * attacker.weight * attackWorth(attacker.power)
+                        }
+                        return value
+                    }
+                }
+            }
         }
-        return value
     }
 }
 
 extension Game {
     static let defenseWeight = 0.5
-    static let boardDefenseWeight = 0.1
+    static let boardDefenseWeight = 0.25
+    static let protectionBase = 4.0
     static let guardWeight = 0.3
 
     func stealSwing(defender d: Int, steals: Int) -> Double {
@@ -43,10 +96,13 @@ extension Game {
     func incomingAttackers(against d: Int) -> [IncomingAttacker] {
         let rival = 1 - d
         let nextTurn = turn + 1
-        var result = players[rival].field.filter { unit in
-            !keywords(rival, unit).contains(.cannotAttack) && !keywords(rival, unit).contains(.cannotStealGigs)
-                && unit.cannotReadyBefore <= nextTurn && unit.cannotAttackBefore <= nextTurn
-        }.map { IncomingAttacker(power: power(rival, $0, attacking: true), weight: 1, unblockable: isUnblockable($0, owner: rival)) }
+        var result: [IncomingAttacker] = []
+        result.reserveCapacity(players[rival].field.count + 1)
+        for unit in players[rival].field where unit.cannotReadyBefore <= nextTurn && unit.cannotAttackBefore <= nextTurn {
+            let traits = keywords(rival, unit)
+            guard !traits.contains(.cannotAttack), !traits.contains(.cannotStealGigs) else { continue }
+            result.append(IncomingAttacker(power: power(rival, unit, attacking: true), weight: 1, unblockable: traits.contains(.unblockable)))
+        }
         result.append(contentsOf: rushThreats(from: rival))
         return result
     }
@@ -57,15 +113,31 @@ extension Game {
             stats(id).kind == .unit && stats(id).costValue <= mana
                 && (profile(id).keywords.contains(.adrenaline) || profile(id).keywords.contains(.attacksGigsWhenPlayed))
         }
-        let known = knownHandCards(of: q).filter(rushes)
-        if let best = known.max(by: { stats($0).power < stats($1).power }) {
+        let known = knownHandCards(of: q)
+        var best: Int?
+        func consider(_ id: Int) {
+            guard rushes(id) else { return }
+            if let current = best, stats(current).power >= stats(id).power { return }
+            best = id
+        }
+        for id in known { consider(id) }
+        if let best {
             return [IncomingAttacker(power: stats(best).power, weight: 1, unblockable: profile(best).keywords.contains(.unblockable))]
         }
-        let pool = unseenCards(of: q)
-        let hidden = players[q].hand.count - knownHandCards(of: q).count + 1
-        let candidates = pool.filter(rushes)
-        guard let best = candidates.max(by: { stats($0).power < stats($1).power }) else { return [] }
-        let odds = QuickOdds.atLeastOne(poolSize: pool.count, quickCount: candidates.count, handSize: hidden)
+        let hand = players[q].hand
+        let deck = players[q].deck
+        var candidates = 0
+        for id in hand where rushes(id) {
+            candidates += 1
+            consider(id)
+        }
+        for id in deck where rushes(id) {
+            candidates += 1
+            consider(id)
+        }
+        guard let best else { return [] }
+        let hidden = hand.count - known.count + 1
+        let odds = QuickOdds.atLeastOne(poolSize: hand.count - known.count + deck.count, quickCount: candidates, handSize: hidden)
         return [IncomingAttacker(power: stats(best).power, weight: odds, unblockable: profile(best).keywords.contains(.unblockable))]
     }
 

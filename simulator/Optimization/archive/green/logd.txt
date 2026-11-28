@@ -1,0 +1,6 @@
+d1	100	79.9% ±1.2%	-sandayu:2 +kerry-eurodyne-the:2 -synapse:1 +swordwise:1
+d2	100	81.4% ±1.1%	-sandayu:2 +kerry-eurodyne-the:3 -synapse:1 -panam-palmer-s:1 +swordwise:1
+ILLEGAL: 39 cards
+d3 ILLEGAL (-sandayu:2 +kerry-eurodyne-the:3 -synapse:2 -panam-palmer-s:2 +swordwise:1 +field-op:1)
+ILLEGAL: 39 cards
+d4 ILLEGAL (-sandayu:2 +kerry-eurodyne-the:3 -synapse:2 -panam-palmer-s:1 +swordwise:1)

@@ -1,15 +1,24 @@
+enum BlockDecision: Sendable, Hashable {
+    case policy
+    case forced(blockerUid: Int?)
+}
+
 extension Game {
     mutating func performAttack(_ p: Int, attackerUid: Int, target initialTarget: AttackTarget) {
         guard let attacker = unit(p, attackerUid) else { return }
         spendUnit(p, uid: attackerUid)
-        note("P\(p) attacks with \(name(attacker.cardId))")
+        note("P\(p) attacks with \(name(attacker.cardId)) (power \(power(p, attacker, attacking: true)))")
         announce(.attackDeclared(attackerUid: attackerUid, target: initialTarget), aboutUnit: attackerUid, owner: p)
         guard unitIndex(p, attackerUid) != nil, !isOver else { return }
         if case .unit(let defenderUid) = initialTarget, unitIndex(1 - p, defenderUid) == nil { return }
+        players[p].combat.attacks += 1
+        resolveDeclaredAttack(p, attackerUid: attackerUid, target: initialTarget, block: .policy)
+    }
 
+    mutating func resolveDeclaredAttack(_ p: Int, attackerUid: Int, target initialTarget: AttackTarget, block: BlockDecision) {
         var target = initialTarget
         var stealPenalty = 0
-        react(defender: 1 - p, attacker: p, attackerUid: attackerUid, target: &target, stealPenalty: &stealPenalty)
+        react(defender: 1 - p, attacker: p, attackerUid: attackerUid, target: &target, stealPenalty: &stealPenalty, block: block)
         guard unitIndex(p, attackerUid) != nil, !isOver else { return }
 
         switch target {
@@ -20,21 +29,34 @@ extension Game {
         }
     }
 
-    mutating func react(defender: Int, attacker: Int, attackerUid: Int, target: inout AttackTarget, stealPenalty: inout Int) {
+    mutating func react(defender: Int, attacker: Int, attackerUid: Int, target: inout AttackTarget, stealPenalty: inout Int, block: BlockDecision = .policy) {
         guard let attackingUnit = unit(attacker, attackerUid) else { return }
         let attackPower = power(attacker, attackingUnit, attacking: true)
 
         var blocker: FieldUnit?
-        if !isUnblockable(attackingUnit, owner: attacker) {
-            blocker = bestBlocker(defender: defender, attackPower: attackPower, attackerCard: attackingUnit.cardId, target: target)
-        }
-        if case .gigs = target, blocker == nil || blockerIsChump(blocker!, attackPower: attackPower, defender: defender) {
-            if stealCount(forPower: attackPower) > 0 {
-                stealPenalty += useStealReaction(defender: defender, attacker: attacker, attackerUid: attackerUid)
-                if stealPenalty > 0 && stealCount(forPower: attackPower) - stealPenalty <= 0 { return }
+        if case .policy = block, let controller = humanController(defender) {
+            blocker = humanReact(defender: defender, attacker: attacker, attackerUid: attackerUid, target: target, stealPenalty: &stealPenalty, controller: controller)
+            guard unit(attacker, attackerUid) != nil, !isOver else { return }
+            if case .gigs = target, blocker == nil, stealPenalty > 0, stealCount(forPower: attackPower) - stealPenalty <= 0 { return }
+        } else {
+            if !isUnblockable(attackingUnit, owner: attacker) {
+                switch block {
+                case .policy:
+                    blocker = chooseBlocker(defender: defender, attacker: attacker, attackerUid: attackerUid, attackPower: attackPower, attackerCard: attackingUnit.cardId, target: target)
+                case .forced(let uid):
+                    blocker = uid.flatMap { unit(defender, $0) }
+                }
+            }
+            if case .gigs = target, blocker == nil || blockerIsChump(blocker!, attackPower: attackPower, defender: defender) {
+                if stealCount(forPower: attackPower) > 0 {
+                    stealPenalty += useStealReaction(defender: defender, attacker: attacker, attackerUid: attackerUid)
+                    if stealPenalty > 0 && stealCount(forPower: attackPower) - stealPenalty <= 0 { return }
+                }
             }
         }
         if let blocker {
+            players[defender].combat.blocks += 1
+            if blockerIsChump(blocker, attackPower: attackPower, defender: defender) { players[defender].combat.chumpBlocks += 1 }
             spendUnit(defender, uid: blocker.uid)
             announce(.blocked(blockerUid: blocker.uid, attackerUid: attackerUid), aboutUnit: blocker.uid, owner: defender)
             note("P\(defender) blocks with \(name(blocker.cardId))")
@@ -56,13 +78,20 @@ extension Game {
         guard count > 0, !players[rival].gigs.isEmpty else { return }
         var stolen: [Gig] = []
         var pool = players[rival].gigs
-        for _ in 0..<count {
-            guard let pickIndex = pool.indices.max(by: { gigStealPriority(p, pool[$0]) < gigStealPriority(p, pool[$1]) }) else { break }
+        for step in 0..<count {
+            guard let pickIndex = stealPick(p, pool: pool, remaining: count - step) else { break }
             let gig = pool.remove(at: pickIndex)
             if gigIsProtected(rival, gig: gig, attackerUid: attackerUid) { continue }
             stolen.append(gig)
         }
         completeSteal(p, attackerUid: attackerUid, stolen: stolen)
+    }
+
+    func stealPick(_ p: Int, pool: [Gig], remaining: Int) -> Int? {
+        if let controller = humanController(p) {
+            return humanStealPick(p, pool: pool, remaining: remaining, controller: controller)
+        }
+        return pool.indices.max { gigStealPriority(p, pool[$0]) < gigStealPriority(p, pool[$1]) }
     }
 
     mutating func gigIsProtected(_ rival: Int, gig: Gig, attackerUid: Int) -> Bool {

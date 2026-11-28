@@ -78,7 +78,8 @@ extension Game {
         var outcome = EventOutcome()
         let mask = event.mask
         guard players[p].field.contains(where: { profile($0.cardId).listens.contains(mask) }) else { return outcome }
-        let listeners = players[p].field.filter { profile($0.cardId).listens.contains(mask) }.map(\.uid)
+        var listeners: [Int] = []
+        for unit in players[p].field where profile(unit.cardId).listens.contains(mask) { listeners.append(unit.uid) }
         for uid in listeners {
             guard let current = unit(p, uid) else { continue }
             let location = CardLocation.field(uid: uid)

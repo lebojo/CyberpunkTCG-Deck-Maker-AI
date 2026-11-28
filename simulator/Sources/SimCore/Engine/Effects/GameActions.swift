@@ -146,6 +146,21 @@ public extension EffectContext {
 
     mutating func callLegend(slot: Int, free: Bool) { game.callLegend(owner, slot, free: free) }
 
+    mutating func lookAtFaceDownLegend() -> Int? {
+        let legends = game.players[owner].legends
+        let hidden = legends.indices.filter { !legends[$0].faceUp }
+        guard let slot = hidden.first(where: { !legends[$0].known }) ?? hidden.first else { return nil }
+        game.players[owner].legends[slot].known = true
+        game.note("P\(owner) looks at a face-down Legend")
+        return slot
+    }
+
+    mutating func lookAtAllFaceDownLegends() {
+        for slot in game.players[owner].legends.indices where !game.players[owner].legends[slot].faceUp {
+            game.players[owner].legends[slot].known = true
+        }
+    }
+
     func firstFaceDownLegend(where filter: (CardData) -> Bool = { _ in true }) -> Int? {
         game.players[owner].legends.indices.first { slot in
             let legend = game.players[owner].legends[slot]
@@ -305,6 +320,7 @@ public extension EffectContext {
         for mode in 0..<count {
             var trial = self
             trial.game.tracing = false
+            trial.game.detachHumanSeat()
             apply(mode, &trial)
             let score = trial.game.evaluate(decider)
             if score > (best?.score ?? -Double.infinity) { best = (mode, score) }

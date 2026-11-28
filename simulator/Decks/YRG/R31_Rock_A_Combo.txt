@@ -1,0 +1,23 @@
+# Name: R31 Rock A Combo
+# Source: recent
+
+# Legends
+1x 003 Johnny Silverhand — Rocking Renegade
+1x 075 Panam Palmer — Nomad Cavalry
+1x 039 River Ward — Detective on the Hunt
+
+# Main Deck
+2x 031 Detonate
+3x 033 Industrial Assembly
+3x 011 Johnny Silverhand — Never Stop Fighting
+2x 061 Kiroshi Optics
+3x 062 Mandibular Upgrade
+3x 025 Mantis Blades
+3x 101 Peace Offering
+3x 086 Pepe Najarro — Working Doubles
+3x 094 Riot Shield
+3x 052 Rockn' Rockerboy
+3x 026 Satori — Sword of Saburo
+3x 054 Sketchy Ripper
+3x 020 V — Roamer of the Badlands
+3x 064 Zetatech Faceplate

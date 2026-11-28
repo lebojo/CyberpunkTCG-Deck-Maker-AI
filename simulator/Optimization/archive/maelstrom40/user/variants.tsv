@@ -1,0 +1,63 @@
+U_RW	U0	L:dum-dum=river-ward
+U_KA	U0	L:dum-dum=kerry-axe
+U_JR	U0	L:royce-psycho=johnny-rocking
+U_RW_JR	U0	L:dum-dum=river L:royce-psycho=johnny-rocking
+U_KA_JR	U0	L:dum-dum=kerry-axe L:royce-psycho=johnny-rocking
+U_RW_VK	U0	L:dum-dum=river L:viktor-sit=kerry-axe
+U_DD_RW	U0	L:viktor-sit=river
+U_DD_KA	U0	L:viktor-sit=kerry-axe
+BU	B0	L:kerry-eurodyne-axe=dum-dum L:johnny-silverhand-rocking=royce-psycho
+BR	B0	L:kerry-eurodyne-axe=river-ward
+K01	K0	-mandibular:1 +viktor-vektor-you:1
+K02	K0	-mandibular:1 +6th:1
+K03	K0	-mandibular:2 +kiroshi:2
+K04	K0	-mandibular:2 +viktor-vektor-you:1 +6th:1
+K05	K0	-augmented:1 +viktor-vektor-you:1
+K06	K0	-augmented:1 +6th:1
+K07	K0	-meredith:1 +viktor-vektor-you:1
+K08	K0	-mandibular:2 +secondhand:2
+K09	K0	-augmented:2 +secondhand:2
+K10	K0	-all-is-lost:1 +royce-don:1
+K11	K0	-mandibular:2 +kiroshi:1 +royce-don:1
+K12	K0	-mandibular:1 -augmented:1 +viktor-vektor-you:1 +6th:1
+K13	K0	-mandibular:1 +augmented:1
+K14	K0	-mandibular:2 +augmented:1 +meredith:1
+K15	K0	-satori:1 +kiroshi:1
+K16	K0	-mandibular:2 +la-llorona:2
+L01	K03	-augmented:1 +viktor-vektor-you:1
+L02	K03	-meredith:1 +viktor-vektor-you:1
+L03	K03	-all-is-lost:1 +viktor-vektor-you:1
+L04	K03	-all-is-lost:1 +6th:1
+L05	K03	-satori:1 +viktor-vektor-you:1
+L06	K03	-safety:1 +viktor-vektor-you:1
+L07	K03	-swordwise:1 +viktor-vektor-you:1
+L08	K03	-augmented:2 +secondhand:2
+L09	K03	-all-is-lost:1 +royce-don:1
+L10	K03	-detonate:1 +viktor-vektor-you:1
+L11	K03	-all-is-lost:1 +augmented:1
+L12	K03	-meredith:1 +augmented:1
+P01	K03	-all-is-lost:2 -swordwise:1 +6th:1 +viktor-vektor-you:1 +royce-don:1
+P02	K03	+augmented:1 +meredith:1 -all-is-lost:1 -satori:1
+P03	K03	-augmented:2 -meredith:1 +la-llorona:3
+P04	K03	-swordwise:2 +chrome-fang:2
+P05	K03	-safety:3 -all-is-lost:1 +viktor-vektor-you:1 +6th:1 +kerry-eurodyne-the:2
+P06	K03	-detonate:3 +viktor-vektor-you:1 +6th:1 +royce-don:1
+P07	K03	-all-is-lost:2 -swordwise:2 -satori:1 +viktor-vektor-you:1 +6th:1 +royce-don:1 +la-llorona:2
+P08	K03	-meredith:1 +augmented:1 -all-is-lost:1 +viktor-vektor-you:1
+P10	K03	-kiroshi:2 -all-is-lost:1 +la-llorona:2 +viktor-vektor-you:1
+P12	K03	-all-is-lost:2 +gorilla:2
+Q01	P04	-all-is-lost:2 +6th:1 +viktor-vektor-you:1
+Q02	P04	-all-is-lost:2 +viktor-vektor-you:1 +royce-don:1
+Q03	P04	-all-is-lost:1 +chrome-fang:1
+Q04	P04	-all-is-lost:1 +viktor-vektor-you:1
+Q05	P04	-satori:1 +chrome-fang:1
+Q06	P04	+augmented:1 +meredith:1 -all-is-lost:1 -satori:1
+Q07	P04	-kiroshi:2 +viktor-vektor-you:1 +6th:1
+Q08	P04	-detonate:1 +viktor-vektor-you:1
+Q09	P04	-all-is-lost:2 +6th:1 +royce-don:1
+Q10	P04	-safety:2 +viktor-vektor-you:1 +royce-don:1
+P04_RW	P04	L:kerry-eurodyne-axe=river-ward
+P04_DD	P04	L:kerry-eurodyne-axe=dum-dum
+R01	P04	-augmented:2 +meredith:2
+R02	P04	-augmented:1 +meredith:1
+R03	P04	-detonate:1 +meredith:1

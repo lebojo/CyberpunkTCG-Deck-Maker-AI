@@ -6,6 +6,7 @@ extension Game {
                 return
             }
             players[p].hand.append(top)
+            players[p].usage.seen.insert(top)
         }
     }
 
@@ -26,6 +27,7 @@ extension Game {
 
     mutating func addToHand(_ p: Int, _ id: Int, revealed: Bool = true) {
         players[p].hand.append(id)
+        players[p].usage.seen.insert(id)
         if revealed { players[p].revealed.append(id) }
     }
 
@@ -39,6 +41,7 @@ extension Game {
     }
 
     func knownHandCards(of p: Int) -> [Int] {
+        guard !players[p].revealed.isEmpty else { return [] }
         var remaining = players[p].hand
         var known: [Int] = []
         for id in players[p].revealed {

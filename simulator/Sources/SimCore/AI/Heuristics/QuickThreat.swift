@@ -20,8 +20,11 @@ extension Game {
     }
 
     func quickCost(_ id: Int) -> Int {
-        let abilityCost = catalog.abilities[id].filter { $0.timing == .fight || $0.timing == .rivalAttacksGigs }.map(\.eddieCost).min() ?? 0
-        return max(abilityCost, stats(id).costValue)
+        var abilityCost: Int?
+        for ability in catalog.abilities[id] where ability.timing == .fight || ability.timing == .rivalAttacksGigs {
+            abilityCost = min(abilityCost ?? ability.eddieCost, ability.eddieCost)
+        }
+        return max(abilityCost ?? 0, stats(id).costValue)
     }
 
     func unseenCards(of q: Int) -> [Int] {
@@ -35,10 +38,15 @@ extension Game {
     func quickThreat(of q: Int) -> Double {
         let open = availableMana(q)
         let affordable = { (id: Int) in isQuick(id) && quickCost(id) <= open }
-        if knownHandCards(of: q).contains(where: affordable) { return 1 }
-        let pool = unseenCards(of: q)
-        let hiddenHand = players[q].hand.count - knownHandCards(of: q).count
-        return QuickOdds.atLeastOne(poolSize: pool.count, quickCount: pool.filter(affordable).count, handSize: hiddenHand)
+        let known = knownHandCards(of: q)
+        if known.contains(where: affordable) { return 1 }
+        let hand = players[q].hand
+        let deck = players[q].deck
+        var quickCount = 0
+        for id in hand where affordable(id) { quickCount += 1 }
+        for id in deck where affordable(id) { quickCount += 1 }
+        let hiddenHand = hand.count - known.count
+        return QuickOdds.atLeastOne(poolSize: hiddenHand + deck.count, quickCount: quickCount, handSize: hiddenHand)
     }
 
     func cheapestQuickInDeckList(of p: Int) -> Int? {

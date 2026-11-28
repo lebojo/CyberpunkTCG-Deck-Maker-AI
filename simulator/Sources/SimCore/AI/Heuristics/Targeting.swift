@@ -47,6 +47,7 @@ extension Game {
     func equipTargets(_ p: Int, gear: Int) -> [(target: EquipTarget, score: Double)] {
         var options: [(target: EquipTarget, score: Double)] = []
         let gearPower = stats(gear).power
+        let grantsBlocker = profile(gear).keywords.contains(.blocker)
         for unit in players[p].field {
             let current = power(p, unit, attacking: true)
             let unitHints = profile(unit.cardId).hints
@@ -58,6 +59,7 @@ extension Game {
             if unit.lagging { score += 1 }
             if unitHints.prefersNoGears { score -= 2 }
             if current == 0 && gearPower == 0 { score -= 3 }
+            if grantsBlocker && !isBlocker(p, unit) { score += 2 + Double(current) * 0.4 }
             if unit.spent { score -= 1 }
             options.append((.unit(unit.uid), score))
         }

@@ -1,0 +1,27 @@
+# Name: R68 Lets drive
+# Source: recent
+
+# Legends
+1x 038 Muamar Reyes — El Capitán
+1x 012 V — Corporate Exile
+1x 073 Jackie Welles — Mama's Favorite
+
+# Main Deck
+3x 065 Afterparty at Lizzie's
+3x 131 Chrome Reverie
+2x 097 Corporate Surveillance
+3x 112 Delamain Cab
+2x 002 Dexter DeShawn — One Last Chance
+2x 128 Dying Night — V's Pistol
+3x 077 Emergency Atlus
+3x 132 Floor It
+3x 080 MaxTac AV
+2x 050 MaxTac Suppression Team
+3x 100 Memory Relapse
+2x 120 Modded Kusanagi
+2x 121 Modded Muramasa
+2x 129 NetWatch Netdriver
+2x 103 Take Control
+3x 091 Valentino Street Racer
+2x 104 We Gotta Live Together
+3x 064 Zetatech Faceplate

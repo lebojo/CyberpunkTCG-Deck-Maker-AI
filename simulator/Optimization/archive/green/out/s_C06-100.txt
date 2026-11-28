@@ -1,0 +1,75 @@
+Gauntlet : green s_C06 contre 44 decks
+
+  vs Maelstrom Gear Rush Meredith C     59.0%  ±9.6%  (100 parties)
+  vs Meta1 DumDum RiverWard Royce RYY   76.0%  ±8.4%  (100 parties)
+  vs Meta2 Alt Hanako Jackie BBG        62.0%  ±9.5%  (100 parties)
+  vs Meta3 Goro Saburo Yorinobu GGR     55.0%  ±9.8%  (100 parties)
+  vs C01 Hanako Control                 54.0%  ±9.8%  (100 parties)
+  vs C02 Braindancing on the Ceiling    71.0%  ±8.9%  (100 parties)
+  vs C03 Heeeere’s Johnny               63.0%  ±9.5%  (100 parties)
+  vs C04 Red/Green Tempo                76.0%  ±8.4%  (100 parties)
+  vs C05 RareTotem's YYR Deck 11.13.26 Showdown Winner 52.0%  ±9.8%  (100 parties)
+  vs C06 Panam Panam Panam              58.0%  ±9.7%  (100 parties)
+  vs C07 Chrome Dome                    59.0%  ±9.6%  (100 parties)
+  vs C08 BRAINDANCE BRUTALITY (RECONSTRUCTED) 75.0%  ±8.5%  (100 parties)
+  vs C09 Ctrl ALT Del v.9               74.0%  ±8.6%  (100 parties)
+  vs C10 Some Decks are more equal than others 78.0%  ±8.1%  (100 parties)
+  vs C11 River's Closet                 60.0%  ±9.6%  (100 parties)
+  vs C12 Triple B - Mox Runners         96.0%  ±3.8%  (100 parties)
+  vs C13 Placide Ramp YYB               66.0%  ±9.3%  (100 parties)
+  vs C14 Afterlife                      67.0%  ±9.2%  (100 parties)
+  vs C15 V and his two boyfriends       60.0%  ±9.6%  (100 parties)
+  vs C16 Chrome Armageddon Sapiens modded 48.0%  ±9.8%  (100 parties)
+  vs C17 Force Playing Sasha            47.0%  ±9.8%  (100 parties)
+  vs C18 YYY Relic                      68.0%  ±9.1%  (100 parties)
+  vs C19 BBR Braindancing               86.0%  ±6.8%  (100 parties)
+  vs C20 RGB #1                         81.0%  ±7.7%  (100 parties)
+  vs C21 m3tal_ov3r_m3at                63.0%  ±9.5%  (100 parties)
+  vs C22 Arasaka Domination - Adam Smasher 67.0%  ±9.2%  (100 parties)
+  vs C23 YYB Solos and Gear             62.0%  ±9.5%  (100 parties)
+  vs C24 TTO Turbo                      74.0%  ±8.6%  (100 parties)
+  vs C25 Rainbow TT Turbo               79.0%  ±8.0%  (100 parties)
+  vs C26 YYR-RRR                        63.0%  ±9.5%  (100 parties)
+  vs C27 The Grand Finale               62.0%  ±9.5%  (100 parties)
+  vs C28 Never fade away                46.0%  ±9.8%  (100 parties)
+  vs C29 From the ashes                 78.0%  ±8.1%  (100 parties)
+  vs C30 Relic Bomb 🟡🟡🔵                 70.0%  ±9.0%  (100 parties)
+  vs C31 X0TCG - RYY                    77.0%  ±8.2%  (100 parties)
+  vs C32 Mono Blue Control              87.0%  ±6.6%  (100 parties)
+  vs C33 RareTotem's RGB                59.0%  ±9.6%  (100 parties)
+  vs C34 RRBraindance                   80.0%  ±7.8%  (100 parties)
+  vs C35 Sasha's Promise                79.0%  ±8.0%  (100 parties)
+  vs C36 BBRaindance (Snapquester) *FIXED* 66.0%  ±9.3%  (100 parties)
+  vs C37 Queens of the Afterlife        81.0%  ±7.7%  (100 parties)
+  vs C38 Arasaka Daemon                 70.0%  ±9.0%  (100 parties)
+  vs C39 YYR - TTO                      65.0%  ±9.3%  (100 parties)
+  vs C40 Gonk to Riches                 66.0%  ±9.3%  (100 parties)
+
+  win rate global : 67.8%  ±1.4%
+
+Cartes de green s_C06 : 4400 parties, win rate 67.8%
+  Écart = WR quand la carte est piochée − WR quand elle ne l'est pas (en points). Jouée / Vendue : part des parties où la carte piochée a été jouée / vendue (au moins un exemplaire, une carte jouée n'est pas comptée vendue). Bloquée = piochée mais ni jouée ni vendue.
+
+  Carte                            Ex.  Piochée WR pioch.  WR sans  Écart   Jouée  WR jouée  Vendue  Bloquée  WR bloq.
+  Pepe Najarro                       3    79.0%     70.9%    56.5%  +14.4   88.7%     71.7%    0.0%    11.3%     64.3%
+  6th Street Recruits                3    71.4%     69.8%    62.9%   +7.0   64.1%     73.1%    0.0%    35.9%     64.1%
+  Mantis Blades                      3    79.2%     69.1%    63.2%   +5.9   60.0%     72.4%   37.7%     2.3%     58.2%
+  Nadia                              2    58.0%     68.8%    66.5%   +2.4   65.8%     62.3%    0.0%    34.2%     81.4%
+  Overwatch                          3    77.9%     68.1%    67.1%   +1.0   26.4%     77.3%   52.0%    21.6%     67.4%
+  Satori                             3    62.6%     68.0%    67.5%   +0.5   59.1%     71.9%   26.7%    14.2%     59.8%
+  Industrial Assembly                2    51.0%     67.9%    67.8%   +0.0   27.6%     64.5%   66.6%     5.8%     71.8%
+  Sandevistan                        3    71.0%     67.4%    69.0%   -1.7   39.5%     70.3%   48.2%    12.3%     70.2%
+  (Don't Fear) The Reaper            3    70.4%     66.8%    70.3%   -3.5   20.6%     67.6%   66.0%    13.4%     61.7%
+  Peace Offering                     3    74.8%     66.8%    70.9%   -4.1   27.7%     69.1%   68.6%     3.7%     73.8%
+  Meredith Stout                     2    61.3%     66.1%    70.5%   -4.4   85.9%     65.2%    0.0%    14.1%     71.8%
+  Sandayu Oda                        2    52.3%     65.6%    70.4%   -4.8   57.3%     68.6%    0.0%    42.7%     61.5%
+  Synapse Burnout                    2    61.9%     65.9%    70.9%   -5.0    4.3%     65.3%   86.9%     8.8%     62.8%
+  Panam Palmer                       3    68.8%     65.4%    73.3%   -8.0   45.9%     66.9%    0.0%    54.1%     64.0%
+  Wild in the Streets                3    78.5%     66.0%    74.4%   -8.3   36.0%     52.4%   54.9%     9.1%     57.2%
+
+  Légende                              Appelée  Tour moyen  WR appelée  WR sans  Écart
+  Dexter DeShawn                         98.8%         4.5       67.8%    74.5%   -6.7
+  Jackie Welles                          92.8%         4.2       67.2%    75.9%   -8.7
+  Panam Palmer                           96.0%         5.3       67.0%    87.4%  -20.4
+
+(222.4 s)

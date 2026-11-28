@@ -29,10 +29,14 @@ struct Cyberpsychosis: GameCard {
     func abilityOptions(_ ability: ActivatedAbility, in query: EffectQuery) -> [AbilityOption] {
         guard let (attackerOwner, attacker) = query.subjectUnit, attackerOwner == query.owner else { return [] }
         let gearCount = attacker.gears.count
+        let cost = query.effectiveCost(query.cardId)
+        if query.isHumanChoice {
+            guard gearCount >= 1, cost <= query.availableMana else { return [] }
+            return [AbilityOption(ability: 0, target: .unit(owner: attackerOwner, uid: attacker.uid), eddieCost: cost)]
+        }
         guard gearCount >= 2, query.canStealGigs(attacker, owner: attackerOwner) else { return [] }
         let boosted = query.power(of: attacker, owner: attackerOwner, attacking: true) + 3 * gearCount
         let steals = min(query.stealCount(forPower: boosted), query.gigs(of: query.rival).count)
-        let cost = query.effectiveCost(query.cardId)
         guard query.gigs().count + steals >= 7, cost <= query.availableMana else { return [] }
         return [AbilityOption(ability: 0, target: .unit(owner: attackerOwner, uid: attacker.uid), eddieCost: cost)]
     }

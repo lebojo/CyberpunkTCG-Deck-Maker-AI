@@ -1,5 +1,6 @@
 import XCTest
 @testable import SimCore
+@testable import SimTerminal
 
 final class ReviewFixesTests: XCTestCase {
     func id(_ key: String) -> Int { Fixtures.id(key) }
@@ -55,6 +56,7 @@ final class ReviewFixesTests: XCTestCase {
         game.addPendingDiscount(0, source: id("alt-cunningham-soulkiller-architect"), kind: .legend, amount: 2, minimum: 1)
         game.players[0].eddiesReady = 10
         XCTAssertEqual(game.goSoloCost(0, slot: 1), 3)
+        game.faceUp(0, slot: 0)
         game.goSolo(0, slot: 0)
         XCTAssertEqual(game.players[0].legends.count, 1)
         XCTAssertEqual(game.goSoloCost(0, slot: 0), 5)

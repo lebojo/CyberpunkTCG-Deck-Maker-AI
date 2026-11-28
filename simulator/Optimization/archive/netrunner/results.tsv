@@ -1,0 +1,69 @@
+n00	100	44.4% ±1.5%
+n01	100	44.2% ±1.5%
+n02	100	50.5% ±1.5%
+n03	100	37.0% ±1.4%
+n04	100	43.6% ±1.5%	-bonnie:3 +royce-don:3
+n05	100	42.6% ±1.5%	-bonnie:3 +meredith:3
+n06	100	48.8% ±1.5%	-bonnie:3 +royce-don:3 -three-mouths:3 +psycho-squad:3
+n07	100	47.6% ±1.5%	-bonnie:3 +royce-don:3 -delamain-ride:3 +meredith:3
+n08	100	39.5% ±1.4%
+n09	100	51.7% ±1.5%	-delamain-ride:3 +mt0d12:3
+n10	100	36.4% ±1.4%	-towerfall:3 +modded-kusanagi:3
+n12	100	42.5% ±1.5%	-detonate:2 +delamain-cab:2
+n15	100	55.4% ±1.5%	-lizzy:3 +placide:3
+n16	100	45.1% ±1.5%	-maman:2 +rogue-amendiares-queen:2
+n17	100	52.0% ±1.5%	L:judy-lvarez-b=sasha-yak
+n18	100	50.6% ±1.5%	-chrome-r:3 +mox-inciters:3
+n19	100	49.2% ±1.5%	-towerfall:3 +screw:3
+n20	100	51.7% ±1.5%	-nocturne:3 +johnny-silverhand-never:3
+n22	100	57.1% ±1.5%	L:judy-lvarez-b=wakako
+n23	100	57.6% ±1.5%	L:judy-lvarez-b=lucyna
+n24	100	50.5% ±1.5%	-westbrook:2 +meredith:2
+n25	100	59.1% ±1.5%	L:v-street=dexter-deshawn-off
+n27	100	52.1% ±1.5%	-towerfall:3 +hacked-corpo:3
+n28	100	48.1% ±1.5%	-chrome-r:3 +rita:3
+n29	100	61.6% ±1.4%	L:alt-cunningham-s=wakako
+n30	100	58.0% ±1.5%	L:alt-cunningham-s=v-corporate
+n31	100	55.1% ±1.5%	-maman:2 +meredith:2
+n32	100	55.3% ±1.5%	L:alt-cunningham-s=evelyn-parker-b
+n33	100	64.0% ±1.4%	-chrome-r:3 +unlikely:3
+n34	100	63.5% ±1.4%	-chrome-r:3 +reboot:3
+n35	100	50.2% ±1.5%	-towerfall:3 +meredith:3
+n36	100	60.2% ±1.4%	-chrome-r:3 +detonate:1 +maman:1 +westbrook:1
+n37	100	63.2% ±1.4%	-floor:3 +reboot:3
+n38	100	64.6% ±1.4%	-trust:3 +reboot:3
+n39	100	68.3% ±1.4%	-mt0d12:3 +reboot:3
+n40	100	62.3% ±1.4%	+reboot:2
+n41	100	56.8% ±1.5%	-trust:3 +mox-inciters:3
+n42	100	60.0% ±1.4%	-psycho:3 +westbrook:1 +maman:1 +detonate:1
+n43	100	67.3% ±1.4%	-floor:3 +three-mouths:3
+n44	100	65.3% ±1.4%	L:dexter-deshawn-off=v-streetkid
+n45	100	63.9% ±1.4%	-maman:2
+n47	100	71.1% ±1.3%	-jacked:3 +rogue-amendiares-queen:3
+n48	100	68.1% ±1.4%	-westbrook:2
+n49	100	62.2% ±1.4%	-royce-don:3 +delamain-ride:3
+n50	100	56.3% ±1.5%	-psycho:3 +jacked:3
+n51	100	61.3% ±1.4%	-floor:3 +jacked:3
+n52	100	64.0% ±1.4%	-westbrook:2 +modded-muramasa:2
+n53	100	62.6% ±1.4%	-pyramid:3 +modded-muramasa:3
+n54	100	65.4% ±1.4%	-maman:2 +delamain-cab:2
+n55	100	54.1% ±1.5%	-pyramid:3 +chrome-r:3
+n56	100	60.6% ±1.4%	-unlikely:3 +meredith:3
+n57	100	68.4% ±1.4%	L:lucyna=jackie-welles-pour
+n58	100	66.3% ±1.4%	L:dexter-deshawn-off=johnny-silverhand-rock
+n59	100	63.3% ±1.4%	L:wakako=sasha-yak
+n47	300	68.9% ±0.8%
+q05	100	55.6% ±1.5%	-reboot:3 -unlikely:3 +minotaur:3 +v-roamer:3
+q07	100	56.9% ±1.5%	-reboot:3 -unlikely:3 +chrome-fang:3 +v-roamer:3
+q01	100	60.8% ±1.4%	-reboot:3 -unlikely:3 +mt0d12:3 +chrome-fang:3
+q04	100	66.0% ±1.4%	-reboot:3 -unlikely:3 +kerry-eurodyne-the:3 +6th:3
+q06	100	62.6% ±1.4%	-reboot:3 -unlikely:3 +netwatch:3 +mt0d12:3
+q08	100	65.4% ±1.4%	-reboot:3 -unlikely:3 +westbrook:1 +mt0d12:3 +maman:1 +detonate:1
+q03	100	56.8% ±1.5%	-reboot:3 -unlikely:3 +placide:0 +delamain-ride:3 +mt0d12:3
+q09	100	51.6% ±1.5%	-reboot:3 -unlikely:3 +modded-muramasa:3 +delamain-cab:3
+r03	100	67.1% ±1.4%	-reboot:3 -unlikely:3 +three-mouths:3 +all-is-lost:3
+r05	100	68.6% ±1.4%	-reboot:3 +three-mouths:3
+r01	100	67.2% ±1.4%	-reboot:3 -unlikely:3 +three-mouths:3 +industrial:3
+r06	100	68.7% ±1.4%	-unlikely:3 +three-mouths:3
+r04	100	65.8% ±1.4%	-reboot:3 -unlikely:3 +industrial:3 +detonate:1 +maman:1 +westbrook:1
+r02	100	69.1% ±1.4%	-reboot:3 -unlikely:3 +three-mouths:3 +over-the-edge:3

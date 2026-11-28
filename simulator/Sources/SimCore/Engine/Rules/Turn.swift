@@ -46,9 +46,19 @@ extension Game {
             return
         }
         emptyFixerStreak = 0
+        rollGig(p, sides: chooseGigDie(p, options: gigDieOptions(p)))
+    }
+
+    func gigDieOptions(_ p: Int) -> [Int] {
         let nonTwenty = players[p].fixer.filter { $0 != 20 }
-        let pool = nonTwenty.isEmpty ? players[p].fixer : nonTwenty
-        let sides = players[p].wantsMinGigs ? pool.min()! : pool.max()!
+        return Array(Set(nonTwenty.isEmpty ? players[p].fixer : nonTwenty)).sorted()
+    }
+
+    func heuristicGigDie(_ p: Int, options: [Int]) -> Int {
+        players[p].wantsMinGigs ? options.min()! : options.max()!
+    }
+
+    mutating func rollGig(_ p: Int, sides: Int) {
         players[p].fixer.removeAll { $0 == sides }
         let value = Int.random(in: 1...sides, using: &rng)
         players[p].gigs.append(Gig(sides: sides, value: value))
@@ -56,6 +66,8 @@ extension Game {
     }
 
     mutating func endTurn(_ p: Int) {
+        endingTurn = true
+        defer { endingTurn = false }
         resolveRequiredAttacks(p)
         if isOver { return }
         announceEndOfTurnToGears(p)

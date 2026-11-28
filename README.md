@@ -1,26 +1,25 @@
 # Cyberpunk TCG Deck Maker
 
-Site statique (HTML/CSS/JS) qui génère des decks optimisés via Infomaniak AI Tools.
+Trois outils autour du jeu de cartes Cyberpunk TCG :
 
-Un seul agent (le modèle choisi dans le sélecteur) pour toute la session : on discute de la stratégie avec lui, le bouton « Générer » lui demande le deck, puis on peut lui demander des modifications dans la conversation. Chaque deck qu'il propose est vérifié par le site (RAM, copies, taille) ; s'il y a des erreurs, l'agent les corrige, puis le site répare ce qui reste.
+| Dossier | Quoi | Lancer |
+|---|---|---|
+| `WebApp/` | Deck maker web (HTML/CSS/JS + `proxy.php`) : un agent IA (Infomaniak AI Tools) génère et corrige des decks, vérifiés par le site. | `cd WebApp && ./start.sh` (PHP requis), voir `WebApp/README.md` |
+| `simulator/` | Paquet Swift : moteur de jeu `SimCore` (152 cartes, IA gloutonne / recherche / MCTS), CLI `DeckSim` (duels, matrices, tournois, gauntlets, stats par carte), `FetchCards` (mise à jour des cartes depuis NetDeck). | `cd simulator && swift build -c release && .build/release/DeckSim a.txt b.txt`, voir `simulator/README.md` |
+| `Simulapp/` | App SwiftUI Mac / iPhone / iPad : formulaire avec toutes les options du CLI, résultats, partie contre l'IA, inspecteur de cartes avec image. | ouvrir `Simulapp/Simulapp.xcodeproj`, voir `Simulapp/README.md` |
 
-## Fichiers
+Le CLI et l'app partagent le même code d'options et d'exécution (`simulator/Sources/SimRunner`) : à graine égale, ils donnent les mêmes résultats.
 
-- `index.html`, `style.css` : l'interface
-- `js/cards.js` : chargement des cartes depuis l'API NetDeck
-- `js/rules.js` : synthèse des règles pour le deckbuilding + définition des archétypes
-- `js/engine.js` : légalité (RAM, copies, 40–50 cartes), validation et réparation, export .txt
-- `js/ai.js` : prompt système de l'agent (règles, cartes, deck actuel), appels Infomaniak, extraction du bloc deck
-- `proxy.php` : relais vers l'API Infomaniak (elle bloque les appels directs depuis le navigateur, CORS)
+Autres documents : `simulator/ARCHITECTURE.md` (contrat du moteur), `simulator/Docs/CARD_AUTHORING.md` (coder une carte), `simulator/Optimization/README.md` (decks optimisés), `CLEANUP.md` (réorganisation du dépôt).
 
-## Hébergement
-
-Dépose le dossier sur n'importe quel hébergement **avec PHP** (ex. hébergement web Infomaniak).
-Pour garder le token côté serveur, copie `.env.example` en `.env` et remplis-le (le `.htaccess` bloque l'accès au `.env` depuis le web).
-Sinon, saisis le token dans « Réglages API » sur la page : il est stocké dans le navigateur et transmis au proxy.
-
-## En local
-
-```sh
-./start.sh   # crée le .env au premier lancement, puis démarre le serveur
+```
+WebApp/                 site statique (index.html, js/, style.css, proxy.php, start.sh, .env.example)
+simulator/
+  Sources/              SimCore, SimRunner, SimTerminal, DeckSim, FetchCards
+  Tests/                swift test
+  Decks/<CODE>/         tous les decks par code couleur des Légendes (gauntlet = tous sauf les finaux)
+  Regression/           decks et résultat de référence du CLI
+  Optimization/         decks optimisés finaux, notes, tools/, archive/
+  Docs/
+Simulapp/               projet Xcode (dépend de ../simulator en paquet local)
 ```

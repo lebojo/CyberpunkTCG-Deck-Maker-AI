@@ -1,0 +1,12 @@
+user R01  vs  Best Gear (joueur)  (1000 parties)
+
+  user R01                           62.8%  ±3.0%  (628 victoires)
+  Best Gear (joueur)                 37.2%  ±3.0%  (372 victoires)
+
+  user R01 en jouant en premier : 59.6%   en second : 66.0%
+  durée moyenne : 13.0 tours au total (≈ 6.5 par joueur)
+  mulligans : user R01 26.5%, Best Gear (joueur) 23.4%
+  fins de partie : 7 Gigs au début du tour 71.4%, 7 Gigs en Overtime 28.6%
+  combats par partie : user R01 attaque 7.97, bloque 0.81 (dont 0.67 sacrifices) ; Best Gear (joueur) attaque 6.33, bloque 1.05 (dont 0.92 sacrifices)
+
+(38.8 s)

@@ -39,11 +39,13 @@ public struct LegendSlot: Sendable {
     public internal(set) var faceUp = false
     public internal(set) var spent = false
     public internal(set) var gears: [Int] = []
+    public internal(set) var known = false
 
-    init(cardId: Int, faceUp: Bool = false, spent: Bool = false, gears: [Int] = []) {
+    init(cardId: Int, faceUp: Bool = false, spent: Bool = false, gears: [Int] = [], known: Bool = false) {
         self.cardId = cardId
         self.faceUp = faceUp
         self.spent = spent
         self.gears = gears
+        self.known = known
     }
 }

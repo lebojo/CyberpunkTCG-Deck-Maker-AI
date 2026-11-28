@@ -16,7 +16,7 @@ extension Game {
     }
 
     func valuePairs(_ p: Int) -> Int {
-        Dictionary(grouping: players[p].gigs, by: { $0.value }).values.reduce(0) { $0 + $1.count / 2 }
+        GigSummary(players[p].gigs).pairs
     }
 
     func minGigCount(_ p: Int) -> Int {
@@ -28,7 +28,7 @@ extension Game {
     }
 
     func distinctGigValues(_ p: Int) -> Int {
-        Set(players[p].gigs.map { $0.value }).count
+        GigSummary(players[p].gigs).distinct
     }
 
     func hasGigAtLeast(_ p: Int, _ value: Int) -> Bool {
