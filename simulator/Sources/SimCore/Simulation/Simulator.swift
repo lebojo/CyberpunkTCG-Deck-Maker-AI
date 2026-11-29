@@ -169,6 +169,7 @@ public enum Simulator {
                             batch = GameBatch()
                             lastPublish = .now
                         }
+                        await Task.yield()
                     }
                     progress?.publish(batch)
                     return stats

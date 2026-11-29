@@ -98,8 +98,7 @@ extension Game {
         let legendProfile = profile(legend.cardId)
         guard legend.faceUp, !legend.spent, legendProfile.keywords.contains(.goSolo),
               let cost = goSoloCost(p, slot: slot), !players[1 - p].gigs.isEmpty else { return nil }
-        let otherMana = availableMana(p) - 1
-        guard cost <= otherMana else { return nil }
+        guard cost <= availableMana(p) else { return nil }
         let total = legendPower(p, slot: slot)
         guard total >= 8 else { return nil }
         let steals = stealCount(forPower: total)

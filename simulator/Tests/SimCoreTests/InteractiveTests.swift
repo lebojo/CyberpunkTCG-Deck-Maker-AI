@@ -215,6 +215,30 @@ final class GoSoloRuleTests: XCTestCase {
         game.goSolo(0, slot: 0)
         XCTAssertEqual(game.players[0].field.count, 1)
     }
+
+    func testGoSoloLegendSpendsItselfTowardItsOwnCost() {
+        var game = Fixtures.game(legends: [["royce-psycho-on-the-edge"], []])
+        game.players[0].eddiesReady = 5
+        game.faceUp(0, slot: 0)
+        XCTAssertTrue(game.canGoSolo(0, slot: 0))
+        game.goSolo(0, slot: 0)
+        XCTAssertEqual(game.players[0].eddiesReady, 0)
+        XCTAssertTrue(game.players[0].legends.isEmpty)
+        XCTAssertEqual(game.players[0].field.count, 1)
+        XCTAssertFalse(game.players[0].field[0].spent)
+        XCTAssertFalse(game.players[0].field[0].lagging)
+    }
+
+    func testGoSoloNeedsOneLessEddieThanItsCost() {
+        var game = Fixtures.game(legends: [["royce-psycho-on-the-edge"], []])
+        game.players[0].eddiesReady = 4
+        game.faceUp(0, slot: 0)
+        XCTAssertFalse(game.canGoSolo(0, slot: 0))
+        game.goSolo(0, slot: 0)
+        XCTAssertTrue(game.players[0].field.isEmpty)
+        XCTAssertEqual(game.players[0].eddiesReady, 4)
+        XCTAssertFalse(game.players[0].legends[0].spent)
+    }
 }
 
 final class HumanReactionTests: XCTestCase {

@@ -56,6 +56,7 @@ Toujours 100 % SwiftUI natif, mais soignée : plateau de jeu avec les illustrati
 - Choix du dé de Gig à chaque tour (d20 en dernier) : décision du joueur dans l'app, évaluée par l'IA en recherche/MCTS.
 - Légendes cachées inconnues de leur propriétaire : appel au hasard (sauf Légende connue), identités masquées dans l'app ; T-Bug et Arasaka Emergency Radioport regardent les Légendes selon leur texte.
 - Go Solo seulement depuis une Légende face visible (IA et joueur).
+- Go Solo : la Légende compte dans son propre paiement (1 €$), puis arrive prête.
 - Contre l'IA (26/11) : les Quick à cible (Cyberpsychosis) se jouent depuis la main en phase principale, par menu, inspecteur ou glisser-déposer sur l'Unit ; « Jouer » n'est plus proposé pour un programme sans effet à la résolution (avant, il défaussait la carte pour rien) ; l'Appel « au hasard » retourne une Légende cachée tirée au sort (avant, toujours celle de gauche).
 - Contre l'IA (25/11) : choix du Gig volé, fenêtre de réaction quand l'IA attaque (Quick, Appel d'une Légende au hasard une fois par tour, y compris pendant le tour adverse, blocage), Quick pendant les combats. Sans effet sur les parties IA contre IA (référence gloutonne identique, 273 tests).
 - Vol de Gigs (seuils 10/20) et attaques limitées aux Units épuisés : déjà conformes ; la puissance d'attaque apparaît maintenant dans le journal.

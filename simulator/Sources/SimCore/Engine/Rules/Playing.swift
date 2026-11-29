@@ -139,15 +139,17 @@ extension Game {
 
     mutating func goSolo(_ p: Int, slot: Int) {
         guard players[p].legends.indices.contains(slot), players[p].legends[slot].faceUp else { return }
-        let legend = players[p].legends[slot]
-        guard let cost = goSoloCost(p, slot: slot) else { return }
-        players[p].legends[slot].spent = true
-        guard pay(p, cost) else {
-            players[p].legends[slot].spent = legend.spent
-            return
+        let cardId = players[p].legends[slot].cardId
+        guard let cost = goSoloCost(p, slot: slot), cost <= availableMana(p) else { return }
+        var remaining = cost
+        if remaining > 0, !players[p].legends[slot].spent {
+            spendLegend(p, slot)
+            remaining -= 1
         }
+        guard players[p].legends.indices.contains(slot), players[p].legends[slot].cardId == cardId,
+              pay(p, remaining) else { return }
         consumePendingDiscounts(p, for: .legend)
-        players[p].legends.remove(at: slot)
+        let legend = players[p].legends.remove(at: slot)
         let uid = takeUid()
         var fieldUnit = FieldUnit(uid: uid, cardId: legend.cardId, isLegend: true)
         fieldUnit.gears = legend.gears

@@ -44,6 +44,7 @@ public enum Tournament {
                     for index in range {
                         if Task.isCancelled { break }
                         playOne(catalog: local, decks: decks, bestOf: bestOf, policies: policies, seed: seed &+ UInt64(index) &* 0xD1B5_4A32_D192_ED03, progress: progress, into: &stats)
+                        await Task.yield()
                     }
                     return stats
                 }

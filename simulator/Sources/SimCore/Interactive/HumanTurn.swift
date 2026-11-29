@@ -110,7 +110,7 @@ extension Game {
     func canGoSolo(_ p: Int, slot: Int) -> Bool {
         let legend = players[p].legends[slot]
         guard legend.faceUp, !legend.spent, profile(legend.cardId).keywords.contains(.goSolo), let cost = goSoloCost(p, slot: slot) else { return false }
-        return cost <= availableMana(p) - 1
+        return cost <= availableMana(p)
     }
 
     func humanAbilityUses(_ p: Int) -> [AbilityUse] {
