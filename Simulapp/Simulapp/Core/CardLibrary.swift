@@ -6,9 +6,12 @@ import SimCore
 final class CardLibrary {
     let catalog: CardCatalog
     let images = CardImageStore()
+    let sortedIds: [Int]
 
     init() {
-        catalog = (try? CardCatalog.embedded()) ?? CardCatalog(data: [])
+        let catalog = (try? CardCatalog.embedded()) ?? CardCatalog(data: [])
+        self.catalog = catalog
+        sortedIds = catalog.data.indices.sorted { catalog.data[$0].canonicalName < catalog.data[$1].canonicalName }
     }
 
     func data(_ id: Int) -> CardData {
@@ -19,7 +22,7 @@ final class CardLibrary {
         catalog.data[id].canonicalName
     }
 
-    var sortedIds: [Int] {
-        catalog.data.indices.sorted { catalog.data[$0].canonicalName < catalog.data[$1].canonicalName }
+    func id(named name: String) -> Int? {
+        catalog.id(named: name)
     }
 }
