@@ -37,9 +37,10 @@ struct DeckSelectionSection: View {
                 }
             }
             Button("Importer des decklists .txt…", systemImage: "square.and.arrow.down") {
+                library.clearError()
                 isImporting = true
             }
-            if let error = library.importError {
+            if let error = library.errorMessage {
                 Label(error, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)
             }
         } header: {
