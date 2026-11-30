@@ -105,7 +105,7 @@ struct LiveProgressView: View {
     }
 
     private var details: String {
-        var parts = ["\(LiveDashboard.duration(snapshot.elapsed))", String(format: "%.0f parties/s", snapshot.gamesPerSecond)]
+        var parts = ["\(snapshot.gamesDone) parties", LiveDashboard.duration(snapshot.elapsed), String(format: "%.1f parties/s", snapshot.gamesPerSecond)]
         if let eta = snapshot.etaSeconds { parts.append("reste ~\(LiveDashboard.duration(eta))") }
         return parts.joined(separator: " · ")
     }
