@@ -81,6 +81,26 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(game.players[0].flags.called)
     }
 
+    func testDefenderCallsALegendWhenARivalUnitAttacks() {
+        var game = Fixtures.game(legends: [["royce-psycho-on-the-edge", "saburo-arasaka-stubborn-patriarch"], []], active: 1, turn: 2)
+        game.players[0].flags.called = true
+        game.players[0].eddiesReady = 1
+        let thief = game.place("swordwise-huscle", for: 1)
+        game.performAttack(1, attackerUid: thief, target: .gigs)
+        XCTAssertEqual(game.players[0].legends.filter(\.faceUp).count, 1)
+        XCTAssertEqual(game.players[0].eddiesReady, 0)
+    }
+
+    func testDefenderCallsOnlyOnceDuringTheRivalTurn() {
+        var game = Fixtures.game(legends: [["royce-psycho-on-the-edge", "saburo-arasaka-stubborn-patriarch", "v-streetkid"], []], active: 1, turn: 2)
+        game.players[0].eddiesReady = 2
+        let first = game.place("swordwise-huscle", for: 1)
+        let second = game.place("swordwise-huscle", for: 1)
+        game.performAttack(1, attackerUid: first, target: .gigs)
+        game.performAttack(1, attackerUid: second, target: .gigs)
+        XCTAssertEqual(game.players[0].legends.filter(\.faceUp).count, 1)
+    }
+
     func testMulliganOnlyForClearlyBadHands() {
         let heavy = Array(repeating: "minotaur", count: 6)
         let light = ["swordwise-huscle", "corpo-security", "mantis-blades", "floor-it", "trust-no-one", "satori-sword-of-saburo"]
@@ -106,8 +126,8 @@ final class RulesTests: XCTestCase {
         let catalog = Fixtures.catalog
         let deck = DeckList(name: "A", legends: ["dum-dum-maelstrom-triggerman", "river-ward-detective-on-the-hunt", "royce-psycho-on-the-edge"].map { Fixtures.id($0) },
                             main: Array(repeating: Fixtures.id("swordwise-huscle"), count: 20) + Array(repeating: Fixtures.id("mantis-blades"), count: 20))
-        let first = Simulator.playOne(catalog: catalog, decks: [deck, deck], index: 3, seed: 9, policies: [.greedy, .greedy]).summary
-        let second = Simulator.playOne(catalog: catalog.isolatedCopy(), decks: [deck, deck], index: 3, seed: 9, policies: [.greedy, .greedy]).summary
+        let first = Simulator.playOne(catalog: catalog, decks: [deck, deck], index: 3, seed: 9, policy: .greedy).summary
+        let second = Simulator.playOne(catalog: catalog.isolatedCopy(), decks: [deck, deck], index: 3, seed: 9, policy: .greedy).summary
         XCTAssertEqual(first.winner, second.winner)
         XCTAssertEqual(first.turns, second.turns)
     }

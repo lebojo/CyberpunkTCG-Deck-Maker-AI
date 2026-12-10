@@ -1,0 +1,11 @@
+c_mr0	20	53.5% ±1.4%	-memory-relapse:2 +mox-inciters:1 +rita-wheeler:1
+c_noc1	20	55.0% ±1.4%	-nocturne:1 +mox-inciters:1
+c_mr1	20	56.4% ±1.4%	-memory-relapse:1 +mox-inciters:1
+c_rita	20	52.7% ±1.4%	-memory-relapse:1 -nocturne:1 +rita-wheeler:2
+c_maxtac	20	54.4% ±1.4%	-memory-relapse:1 -towerfall:1 +maxtac-av:2
+c_dn3	20	55.0% ±1.4%	-nocturne:1 +dying-night:1
+ambiguous/unknown delamain: ['delamain-cab', 'delamain-rideshare-ai']
+c_delam3 ILLEGAL (-nocturne:1 +delamain:1)
+c_westb	20	54.3% ±1.4%	-memory-relapse:1 -nocturne:1 +westbrook-netrunner:2
+c_cr0	20	54.3% ±1.4%	-chrome-reverie:1 +mox-inciters:1
+c_pepe2	20	52.4% ±1.4%	-pepe-najarro:1 +mox-inciters:1

@@ -5,8 +5,6 @@ struct SimulatorView: View {
         Form {
             DeckSelectionSection()
             ModeSection()
-            AISection()
-            SearchSettingsSection()
         }
         .formStyle(.grouped)
         .navigationTitle("Simulateur")

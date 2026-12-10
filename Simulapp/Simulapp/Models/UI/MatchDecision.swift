@@ -40,8 +40,5 @@ enum FirstPlayerChoice: String, CaseIterable, Identifiable {
 }
 
 struct MatchSetup {
-    let ai: SeatAI
-    let blockLookahead: Bool
-    let bluff: Bool
     let first: FirstPlayerChoice
 }

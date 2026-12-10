@@ -405,5 +405,5 @@ struct ModeTestCard: GameCard {
 
 1. `swift build -c release` sans avertissement, `swift test` vert (ajoutez un test de l'effet principal dans `Tests/SimCoreTests/`, voir `CardEffectTests.swift` et les aides de `TestSupport.swift` : `Fixtures.game`, `place`, `give`, `setGigs`, `faceUp`).
 2. `.build/release/DeckSim --coverage` : la carte passe de « à coder » à « dédiée ».
-3. Non-régression : depuis `Regression/decks/`, `../../.build/release/DeckSim Meta1_*.txt Meta2_*.txt Meta3_*.txt Maelstrom_Gear_Rush_40.txt Maelstrom_Gear_Rush_Meredith_C.txt --ai greedy --seed 42 --games 2000` doit redonner `Regression/baseline-greedy-seed42.txt` à l'identique (hors durée) pour les duels entre decks qui ne contiennent pas la carte.
+3. Non-régression : depuis `Regression/decks/`, `../../.build/release/DeckSim Meta1_*.txt Meta2_*.txt Meta3_*.txt Maelstrom_Gear_Rush_40.txt Maelstrom_Gear_Rush_Meredith_C.txt --seed 42 --games 2000` doit redonner `Regression/baseline-seed42.txt` à l'identique (hors durée) pour les duels entre decks qui ne contiennent pas la carte.
 4. `--trace --seed N` sur un deck qui la joue pour relire une partie.

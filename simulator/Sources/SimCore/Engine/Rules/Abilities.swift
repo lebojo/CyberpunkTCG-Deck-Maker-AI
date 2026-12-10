@@ -121,9 +121,11 @@ extension Game {
     mutating func activate(_ p: Int, _ use: AbilityUse, subject: QuerySubject = .none) -> Bool {
         guard sourceIsAvailable(p, use) else { return false }
         let card = implementation(use.cardId)
-        return withContext(use.cardId, owner: p, at: use.source.location, subject: subject) { context in
+        let done = withContext(use.cardId, owner: p, at: use.source.location, subject: subject) { context in
             card.activate(use.option, in: &context)
         }
+        if done { note("P\(p) uses \(name(use.cardId))") }
+        return done
     }
 
     mutating func useAbilities(_ p: Int, timing: AbilityTiming, subject: QuerySubject = .none, includingHand: Bool = true) {

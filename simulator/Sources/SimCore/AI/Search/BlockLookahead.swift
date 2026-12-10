@@ -4,7 +4,7 @@ extension Game {
 
     func usesBlockLookahead(_ d: Int) -> Bool {
         let policy = policies[d]
-        return policy.search && policy.config.blockLookahead && !policy.config.isSimulatedOpponent && !policy.config.legacy
+        return policy.search && !policy.config.isSimulatedOpponent
     }
 
     func blockCandidates(defender d: Int, target: AttackTarget) -> [Int] {
@@ -49,7 +49,7 @@ extension Game {
             for (index, option) in options.enumerated() {
                 var branch = world
                 branch.resolveDeclaredAttack(a, attackerUid: attackerUid, target: target, block: .forced(blockerUid: option))
-                totals[index] += branch.valueAfterAttack(defender: d, attacker: a, depth: config.blockDepth)
+                totals[index] += branch.valueAfterAttack(defender: d, attacker: a, depth: config.depth)
             }
         }
         return totals.map { $0 / Double(samples) }
@@ -73,6 +73,7 @@ extension Game {
     mutating func valueAfterAttack(defender d: Int, attacker a: Int, depth: Int) -> Double {
         finishInterruptedTurn(a)
         var weightedSum = evaluate(d)
+        if uses(.leafValue, d) { return weightedSum }
         var weightTotal = 1.0
         var weight = 1.0
         for _ in 0..<depth {

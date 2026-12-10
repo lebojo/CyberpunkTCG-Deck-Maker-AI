@@ -50,3 +50,14 @@ extension Game {
         players[p].legends[slot].faceUp = true
     }
 }
+
+extension SearchConfig {
+    static func light(samples: Int, depth: Int, shortlist: Int, maxSteps: Int = 18, blockSamples: Int = 4) -> SearchConfig {
+        var config = SearchConfig(depth: depth, tweaks: [.fightShortlist, .heavierBoard])
+        config.samples = samples
+        config.shortlist = shortlist
+        config.maxSteps = maxSteps
+        config.blockSamples = blockSamples
+        return config
+    }
+}

@@ -1,7 +1,6 @@
 import Foundation
 import Observation
 import SimCore
-import SimRunner
 
 @Observable
 final class MatchModel {
@@ -87,19 +86,11 @@ final class MatchModel {
         }
     }
 
-    private func aiPolicy(_ setup: MatchSetup) -> Policy {
-        var options = SimulationOptions()
-        options.bluff = setup.bluff && setup.ai != .greedy
-        var policy = options.seatPolicy(setup.ai)
-        if setup.ai == .search { policy.config.blockLookahead = setup.blockLookahead }
-        return policy
-    }
-
     func start(human: DeckEntry, ai: DeckEntry, setup: MatchSetup, catalog: CardCatalog) {
         quit()
         lastMatch = (human, ai, setup)
         let decks = [human.deck, ai.deck]
-        let policy = aiPolicy(setup)
+        let policy = Policy()
         let first = firstPlayer(setup.first)
         let seed = UInt64.random(in: 0...UInt64.max)
         deckNames = decks.map(\.name)
@@ -116,7 +107,7 @@ final class MatchModel {
         self.bridge = bridge
         let thread = Thread {
             let final = InteractiveGame.play(catalog: catalog, decks: decks, humanSide: Self.humanSide, seed: seed, firstPlayer: first,
-                                             policies: [policy, policy], controller: bridge)
+                                             policy: policy, controller: bridge)
             bridge.finish(final)
         }
         thread.stackSize = 16 << 20

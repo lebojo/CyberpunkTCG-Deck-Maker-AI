@@ -32,8 +32,9 @@ simulator/
         Rules/                  Turn, Combat, Power, Gigs (vol, ajustement), Mana, Setup/Mulligan
         Effects/                GameActions (API publique utilisée par les cartes), GameEvent, EventDispatcher
       AI/
-        Search/                 recherche, déterminisation, évaluation
-        Heuristics/             Strategy gloutonne, Valuation, Mulligan, Bluff, Defense
+        Search/                 recherche, déterminisation, évaluation, blocages anticipés, dé de Gig
+        Policy/                 SearchConfig, Policy (profondeur), bluff, garde des Blockers
+        Heuristics/             heuristique rapide (Strategy) des simulations, Valuation, Mulligan, Defense
       Simulation/               Simulator, Tournament, ProgressTracker
       Reporting/                Report (texte), MarkdownReport, LiveDashboard (rendu pur)
       Interactive/              siège humain : SeatController, PlayerAction, GameSnapshot, InteractiveGame
@@ -95,9 +96,10 @@ Les choix de cible et de mode (« choisir un effet ») sont faits par une foncti
 
 ## 7. IA (voir `AI/`)
 
-- Une seule politique `Policy` utilisée par les deux sièges. L'option `--ai greedy|search` change la politique des deux côtés. `--ai versus` n'existe que pour comparer deux politiques entre elles (outil de développement).
+- Une seule IA : `Policy` (recherche par déterminisation avec blocages anticipés), utilisée par les deux sièges. Son seul réglage est la profondeur (`--depth N`, 3 par défaut, de 1 à 6), partagée par la recherche, les blocages anticipés et le choix du dé de Gig. L'heuristique rapide n'est plus une IA sélectionnable : elle sert seulement à l'intérieur des simulations.
+- Les deux sièges ont toujours la même `Policy` (profondeur, budgets et améliorations `AITweaks`). Seul un test A/B explicite (`--reference-b`, `--tweaks-a`, `--tweaks-b`, en duel ou gauntlet) donne au côté B une `Policy` de même profondeur mais sans tout ou partie des améliorations (`AITweaks.standard` par défaut, `AITweaks.none` = IA de référence).
 - Dans la recherche, le tour adverse simulé est joué avec la même politique à budget réduit (échantillons et profondeur plus petits), pas avec une heuristique différente.
-- **Bluff** : action explicite de la politique. Finir son tour en gardant volontairement du mana et des Units prêtes pour représenter un Quick ou un Blocker. L'adversaire (même politique) estime la probabilité d'un Quick à partir des Quick encore possibles dans le deck de l'autre (decks connus) et du mana ouvert, et dissuade ses attaques marginales en conséquence. Le bluff est évalué comme n'importe quel coup par la recherche. Option `--bluff on|off` (défaut : on seulement si un test A/B sur ≥ 5 decks montre qu'il ne dégrade pas le win rate).
+- **Bluff** : action explicite de la politique. Finir son tour en gardant volontairement du mana et des Units prêtes pour représenter un Quick ou un Blocker. L'adversaire (même politique) estime la probabilité d'un Quick à partir des Quick encore possibles dans le deck de l'autre (decks connus) et du mana ouvert, et dissuade ses attaques marginales en conséquence. Le bluff est évalué comme n'importe quel coup par la recherche et toujours proposé quand le deck contient un Quick (plus d'option `--bluff`).
 - **Défense** : l'évaluation et les coups candidats traitent « ne pas attaquer pour garder un Blocker prêt » comme un vrai choix (valeur défensive d'un Blocker prêt face aux attaquants adverses de la prochaine phase), pas comme un effet de bord.
 
 ## 8. Affichage en direct
@@ -107,7 +109,7 @@ Les choix de cible et de mode (« choisir un effet ») sont faits par une foncti
 
 ## 9. CLI (rétrocompatible)
 
-`DeckSim <deck1.txt> <deck2.txt> [...]` avec `--games`, `--seed`, `--workers`, `--tournaments N`, `--bo N`, `--ai`, `--samples`, `--depth`, `--shortlist`, `--trace`, `--md fichier.md`, plus `--coverage`, `--bluff on|off`, `--opponent-budget N`, `--no-live` (désactive l'affichage en direct). `--cards` est supprimé.
+`DeckSim <deck1.txt> <deck2.txt> [...]` avec `--games`, `--seed`, `--workers`, `--tournaments N`, `--bo N`, `--depth N`, `--trace`, `--md fichier.md`, `--card-stats`, `--gauntlet`, plus `--coverage`, `--no-live` (désactive l'affichage en direct). `--cards` et les anciennes options d'IA (`--ai*`, `--bluff*`, `--samples`, `--shortlist`, `--opponent-budget`, réglages MCTS et blocages anticipés) sont supprimés et refusés avec un message.
 
 ## 10. Règles de code
 
@@ -119,7 +121,7 @@ Les choix de cible et de mode (« choisir un effet ») sont faits par une foncti
 
 ## 11. Non-régression
 
-Les 5 decks de référence sont dans `Regression/decks/`. Le résultat de l'ancien simulateur est figé dans `Regression/baseline-greedy-seed42.txt` (commande : `DeckSim Regression/decks/*.txt --ai greedy --seed 42 --games 2000`). Après le refactor, la même commande doit redonner les mêmes pourcentages à ±1 point près (idéalement à l'identique si l'ordre d'utilisation du générateur aléatoire est conservé). Les nouvelles cartes codées plus tard peuvent changer les résultats des decks qui les contiennent (c'est le but) mais pas ceux des autres decks.
+Les 5 decks de référence sont dans `Regression/decks/`. La référence est figée dans `Regression/baseline-seed42.txt` (commande : `DeckSim Regression/decks/*.txt --seed 42 --games 2000`, IA unique). Après un refactor, la même commande doit redonner exactement les mêmes pourcentages. Les nouvelles cartes codées plus tard peuvent changer les résultats des decks qui les contiennent (c'est le but) mais pas ceux des autres decks.
 
 ## 12. Écarts
 
@@ -128,10 +130,10 @@ Les 5 decks de référence sont dans `Regression/decks/`. Le résultat de l'anci
 - **Protocole `GameCard`** : en plus de `data`, `action`, `modifiers`, `playValue` et `keepValue`, il demande `init(data:)` (le registre construit la carte), `listens: EventMask` (obligatoire : seuls ces événements sont envoyés, pour garder la boucle chaude rapide), et propose avec valeurs par défaut `keywords`, `modifierScopes` (portées interrogées par le moteur), `abilities` / `abilityOptions` / `activate` (capacités activées), `hints: AIHints` (indices statiques pour l'IA) et `attackValueBonus`.
 - **Événements** : `playedFromHandAsGearEquipped` est `.played` avec une location `.gear(host:)` ; `stoleGig` est séparé en `.stoleGigs` (l'attaque) et `.gigStolen` (chaque Gig) ; `legendSpentAbility` n'est pas un événement mais une `ActivatedAbility` ; ajouts : `.blocked`, `.wouldBeDefeated` et `.gigWouldBeStolen` (remplacements), `.turnStarted`, `.gigRolled`, `.gigsAlteredByRival`. La relation de la carte qui reçoit (`itself`, `attachedTo`, `ally`, `delayed`) est dans `EffectContext.relation`.
 - **`EffectContext`** contient le `Game` (échangé avec un `Game` vide le temps de l'appel, sans copie des tableaux) et `EffectQuery` une copie en lecture ; `GameReading` regroupe les lectures communes, `GameActions` les actions.
-- **IA** : la politique est `Policy` (recherche ou glouton + `SearchConfig`). L'adversaire simulé ne joue que le premier tour adverse de chaque approfondissement, en choisissant entre plans de tour complets (budget réglable par `--opponent-budget`), pour tenir le coût sous 2,5×. `--bluff` vaut `off` par défaut (A/B non concluant). `--ai greedy` utilise l'heuristique modernisée ; la référence §11 se reproduit avec `--ai greedy --ai-old all`. Outils de dev ajoutés : `--ai-old b|all`, `--bluff-ab`.
+- **IA** : la politique est `Policy` (recherche + `SearchConfig`, dont seule la profondeur est publique). L'adversaire simulé ne joue que le premier tour adverse de chaque approfondissement, en choisissant entre plans de tour complets (budget fixe de 1), pour tenir le coût sous 2,5×. Les modes glouton, MCTS, versus et « ancienne IA » ont été supprimés le 04/12/2026.
 - **Performances** : chaque tâche de simulation travaille sur sa propre copie du catalogue (`CardCatalog.isolatedCopy()`), pour éviter que les compteurs de références partagés entre cœurs ne ralentissent le calcul. Les profils statiques des cartes (mots-clés, événements écoutés, portées, capacités) sont calculés une fois par catalogue.
 - **`KeywordCard`** (dossier `Generic/`) marque les cartes dont le texte n'est que des mots-clés ; `VanillaCard` reste la valeur par défaut des cartes non enregistrées.
-- **Mulligan, Defense** sont dans `AI/Heuristics/` (`Mulligan.swift`, `Defense.swift`, `QuickResponses.swift`) ; `Bluff` n'est pas encore écrit (`--bluff` est accepté et sans effet).
+- **Mulligan, Defense** sont dans `AI/Heuristics/` (`Mulligan.swift`, `Defense.swift`, `QuickResponses.swift`) ; le bluff et la garde des Blockers sont dans `AI/Policy/Holding.swift`.
 - **Affichage en direct** : `ProgressTracker` est une classe `Sendable` (verrou `OSAllocatedUnfairLock`) ; `LiveDashboard` (rendu pur, dans SimCore) et `LiveDisplay` (boucle, TTY, signaux, dans la cible SimTerminal) sont deux fichiers. `Simulator.duel` et `Tournament.run` reçoivent un paramètre optionnel `progress`. En matrice, « matchs » = duels. Le gestionnaire de SIGINT/SIGTERM rétablit le curseur et quitte avec 128+signal ; les gestionnaires précédents sont rétablis à l'arrêt. L'affichage va sur stderr (TTY détecté sur stderr), sur un thread dédié.
 - **Recherche** : les capacités activées sont proposées après les cartes jouables (celles de type `.mainAction`) ou après les attaques ; les identifiants de carte suivent l'ordre de `cards.json`. Les résultats restent statistiquement identiques à l'ancien moteur (qui était déjà non déterministe en mode recherche) et la recherche est environ deux fois plus rapide.
 - **Divergences de règles conservées** pour une non-régression exacte : voir la section « Divergences connues » du README.
@@ -139,4 +141,4 @@ Les 5 decks de référence sont dans `Regression/decks/`. Le résultat de l'anci
 
 ## Siège humain (Simulapp)
 
-`InteractiveGame.play` joue une partie où un siège est piloté par un `SeatController` (protocole `AnyObject & Sendable`, appels synchrones bloquants sur le thread de la partie) : mulligan (`keepOpeningHand`), actions de la phase principale (`chooseAction` parmi `humanActions`, tous les coups légaux : jouer chaque carte, chaque cible d'équipement, vendre, appeler chaque Légende face cachée, capacités, Go Solo, chaque attaque, finir le tour) et blocages (`chooseBlock`). Le contrôleur est rangé dans `PolicyStore.human` : toute réaffectation de `policies` (mondes déterminisés de la recherche, du MCTS, des blocages anticipés, `deepValue`) crée un nouveau `PolicyStore` sans contrôleur, et l'essai de `chooseMode` l'enlève explicitement ; les simulations de l'IA jouent donc le siège humain avec sa `Policy`, sans jamais interroger l'humain. Sans contrôleur (CLI, tests, simulations), aucun chemin ne change : les résultats à graine fixe sont identiques. Les cibles d'effets, choix de mode et réactions Quick du siège humain restent décidés par l'heuristique.
+`InteractiveGame.play` joue une partie où un siège est piloté par un `SeatController` (protocole `AnyObject & Sendable`, appels synchrones bloquants sur le thread de la partie) : mulligan (`keepOpeningHand`), actions de la phase principale (`chooseAction` parmi `humanActions`, tous les coups légaux : jouer chaque carte, chaque cible d'équipement, vendre, appeler chaque Légende face cachée, capacités, Go Solo, chaque attaque, finir le tour) et blocages (`chooseBlock`). Le contrôleur est rangé dans `PolicyStore.human` : toute réaffectation de `policies` (mondes déterminisés de la recherche, des blocages anticipés, `deepValue`) crée un nouveau `PolicyStore` sans contrôleur, et l'essai de `chooseMode` l'enlève explicitement ; les simulations de l'IA jouent donc le siège humain avec sa `Policy`, sans jamais interroger l'humain. Sans contrôleur (CLI, tests, simulations), aucun chemin ne change : les résultats à graine fixe sont identiques. Les cibles d'effets, choix de mode et réactions Quick du siège humain restent décidés par l'heuristique.

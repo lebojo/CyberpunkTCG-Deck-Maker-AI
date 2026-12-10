@@ -10,6 +10,11 @@ enum SearchAction: Sendable, Hashable {
     case bluff(reserve: Int)
     case greedyTurn
 
+    var isUnitAttack: Bool {
+        if case .attack(_, .unit) = self { return true }
+        return false
+    }
+
     var endsTurn: Bool {
         switch self {
         case .endTurn, .guardHome, .bluff, .greedyTurn: return true
@@ -19,6 +24,8 @@ enum SearchAction: Sendable, Hashable {
 }
 
 extension Game {
+    static let heavierBoardWeight = 3.0
+
     func gigValue(_ count: Int) -> Double {
         let table: [Double] = [0, 35, 75, 120, 170, 230, 320, 2000]
         return table[min(count, 7)]
@@ -34,20 +41,28 @@ extension Game {
         case .draw: return 0
         case .ongoing: break
         }
+        if uses(.learnedValue, me) || uses(.learnedAlternate, me), let learned = learnedScore(me) { return learned }
         let rival = 1 - me
         var score = gigValue(players[me].gigs.count) - gigValue(players[rival].gigs.count)
         if players[me].gigs.count >= 7 && holdsSevenSafely(me) { score += 100_000 }
         if players[rival].gigs.count >= 7 && holdsSevenSafely(rival) { score -= 100_000 }
         let myBoard = players[me].field.reduce(0.0) { $0 + unitThreat(me, $1) }
         let rivalBoard = players[rival].field.reduce(0.0) { $0 + unitThreat(rival, $1) }
-        score += myBoard - rivalBoard
+        score += (myBoard - rivalBoard) * (uses(.heavierBoard, me) ? Game.heavierBoardWeight : 1)
         score += Double(players[me].hand.count - players[rival].hand.count) * 5
         let myEddies = players[me].eddiesReady + players[me].eddiesSpent
         let rivalEddies = players[rival].eddiesReady + players[rival].eddiesSpent
         score += Double(myEddies - rivalEddies) * 7
         score += Double(faceUpPresence(me) - faceUpPresence(rival)) * 4
-        if !policies[me].config.legacy { score += defenseBalance(me) }
+        score += defenseBalance(me)
+        score += panamPlanBonus(me) - panamPlanBonus(rival)
         return score
+    }
+
+    func panamPlanBonus(_ p: Int) -> Double {
+        guard players[p].legends.contains(where: { catalog.data[$0.cardId].key == "panam-palmer-nomad-cavalry" }) else { return 0 }
+        let equipped = players[p].field.filter(\.isEquipped).count + players[p].legends.filter { $0.faceUp && !$0.gears.isEmpty }.count
+        return Double(min(equipped, 5)) * 22 + (equipped >= 5 ? 160 : 0)
     }
 
     func faceUpPresence(_ p: Int) -> Int {
@@ -84,9 +99,8 @@ extension Game {
 
     func simulatedPolicies(for me: Int) -> SidePair<Policy> {
         let config = policies[me].config
-        let rival = policies[1 - me]
-        var result = SidePair(Policy(search: false, config: config), Policy(search: false, config: rival.config))
-        if config.modelsOpponent, rival.search { result[1 - me] = Policy(search: true, config: config.simulatedOpponent(playing: rival.config)) }
+        var result = SidePair(Policy(search: false, config: config), Policy(search: false, config: config))
+        if config.modelsOpponent, policies[1 - me].search { result[1 - me] = Policy(search: true, config: config.simulatedOpponent()) }
         return result
     }
 
@@ -209,6 +223,10 @@ extension Game {
         return [stopped, continued]
     }
 
+    func searchValue(_ branch: Game, for p: Int, depth: Int) -> Double {
+        uses(.leafValue, p) ? branch.evaluate(p) : deepValue(branch, for: p, depth: depth)
+    }
+
     func deepValue(_ game: Game, for p: Int, depth: Int) -> Double {
         var future = game
         var weightedSum = 0.0
@@ -262,7 +280,10 @@ extension Game {
     }
 
     func deepChoice(_ actions: [SearchAction], worlds: [Game], scores: (mean: [Double], ranked: [Int]), config: SearchConfig, for p: Int) -> Int? {
-        var shortlist = Array(scores.ranked.prefix(config.shortlist))
+        var shortlist = uses(.turnPlan, p) ? scores.ranked : Array(scores.ranked.prefix(config.shortlist))
+        if uses(.fightShortlist, p), let fight = scores.ranked.first(where: { actions[$0].isUnitAttack }), !shortlist.contains(fight) {
+            shortlist.append(fight)
+        }
         if let endIndex = actions.firstIndex(of: .endTurn), scores.mean[endIndex] > -Double.infinity, !shortlist.contains(endIndex) {
             shortlist.append(endIndex)
         }
@@ -270,13 +291,39 @@ extension Game {
         for index in shortlist {
             var total = 0.0
             for world in worlds {
-                let values = variants(of: actions[index], in: world, for: p).map { deepValue($0, for: p, depth: config.depth) }
-                total += values.max() ?? -1_000_000
+                total += choiceValue(actions[index], in: world, config: config, for: p)
             }
             let value = total / Double(worlds.count) + scores.mean[index] * 0.001
             if value > (best?.value ?? -Double.infinity) { best = (index, value) }
         }
         return best?.index
+    }
+
+    func choiceValue(_ action: SearchAction, in world: Game, config: SearchConfig, for p: Int) -> Double {
+        guard uses(.turnPlan, p) else {
+            return variants(of: action, in: world, for: p).map { searchValue($0, for: p, depth: config.depth) }.max() ?? -1_000_000
+        }
+        var branch = world
+        guard branch.apply(action, p) else { return -1_000_000 }
+        return planValue(branch, after: action, for: p, steps: SearchConfig.planSteps)
+    }
+
+    func planValue(_ branch: Game, after action: SearchAction, for p: Int, steps: Int) -> Double {
+        var stopped = branch
+        stopped.finishTurn(p)
+        var best = stopped.evaluate(p)
+        guard !action.endsTurn, !branch.isOver else { return best }
+        var continued = branch
+        continued.greedyMainPhase(p)
+        continued.finishTurn(p)
+        best = max(best, continued.evaluate(p))
+        guard steps > 0 else { return best }
+        for next in branch.candidateActions(p) where !next.endsTurn {
+            var following = branch
+            guard following.apply(next, p) else { continue }
+            best = max(best, planValue(following, after: next, for: p, steps: steps - 1))
+        }
+        return best
     }
 
     mutating func finishTurn(_ p: Int) {

@@ -90,27 +90,6 @@ struct FlowPills<Content: View>: View {
     }
 }
 
-struct SeatSwapPanel: View {
-    let names: [String]
-    let labels: [String]
-    let straight: DuelStats
-    let swapped: DuelStats
-
-    var body: some View {
-        let summary = Report.seatSwapSummary(straight: straight, swapped: swapped)
-        let rows = [
-            ScoreRow(label: "avec \(names[0])", score: straight.scoreA, margin: straight.confidenceMargin),
-            ScoreRow(label: "avec \(names[1])", score: swapped.scoreA, margin: swapped.confidenceMargin),
-        ]
-        VStack(alignment: .leading, spacing: 16) {
-            PanelTitle(title: "IA \(labels[0]) contre IA \(labels[1])", symbol: "arrow.left.arrow.right")
-            HeroScore(name: "IA \(labels[0]) au total · \(summary.games) parties", score: summary.score, margin: summary.margin, alignment: .leading)
-            ScoreChart(rows: rows)
-        }
-        .panel()
-    }
-}
-
 struct ScoreRow: Identifiable {
     let label: String
     let score: Double

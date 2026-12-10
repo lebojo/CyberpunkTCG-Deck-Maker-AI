@@ -36,7 +36,7 @@ struct GameOverCard: View {
                 .foregroundStyle(.tint)
                 .symbolEffect(.bounce, value: title)
             Text(title).font(.largeTitle.bold())
-            Text("\(reason) · tour \(snapshot.turn)").foregroundStyle(.secondary)
+            Text("\(reason) · tour \(snapshot.round)").foregroundStyle(.secondary)
             Text("Gigs \(snapshot.me.gigs.count) – \(snapshot.rival.gigs.count)").font(.statNumber)
             HStack {
                 Button("Autres decks", systemImage: "rectangle.stack") { match.reset() }

@@ -12,6 +12,8 @@ public struct GameSnapshot: Sendable {
         return true
     }
 
+    public var round: Int { (turn + 1) / 2 }
+
     public var me: PlayerView { players[viewer] }
     public var rival: PlayerView { players[1 - viewer] }
 }

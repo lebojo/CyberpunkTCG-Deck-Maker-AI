@@ -19,6 +19,7 @@ extension Game {
         var target = initialTarget
         var stealPenalty = 0
         react(defender: 1 - p, attacker: p, attackerUid: attackerUid, target: &target, stealPenalty: &stealPenalty, block: block)
+        if humanController(1 - p) == nil { callLegendInReactionIfUseful(1 - p) }
         guard unitIndex(p, attackerUid) != nil, !isOver else { return }
 
         switch target {
@@ -79,7 +80,7 @@ extension Game {
         var stolen: [Gig] = []
         var pool = players[rival].gigs
         for step in 0..<count {
-            guard let pickIndex = stealPick(p, pool: pool, remaining: count - step) else { break }
+            guard let pickIndex = stealPick(p, pool: pool, remaining: count - step, attackerUid: attackerUid) else { break }
             let gig = pool.remove(at: pickIndex)
             if gigIsProtected(rival, gig: gig, attackerUid: attackerUid) { continue }
             stolen.append(gig)
@@ -87,11 +88,21 @@ extension Game {
         completeSteal(p, attackerUid: attackerUid, stolen: stolen)
     }
 
-    func stealPick(_ p: Int, pool: [Gig], remaining: Int) -> Int? {
+    func stealPick(_ p: Int, pool: [Gig], remaining: Int, attackerUid: Int) -> Int? {
         if let controller = humanController(p) {
             return humanStealPick(p, pool: pool, remaining: remaining, controller: controller)
         }
-        return pool.indices.max { gigStealPriority(p, pool[$0]) < gigStealPriority(p, pool[$1]) }
+        let unprotected = pool.indices.filter { !gigWouldBeProtected(1 - p, gig: pool[$0], attackerUid: attackerUid) }
+        let candidates = unprotected.isEmpty ? Array(pool.indices) : unprotected
+        return candidates.max { gigStealPriority(p, pool[$0]) < gigStealPriority(p, pool[$1]) }
+    }
+
+    func gigWouldBeProtected(_ rival: Int, gig: Gig, attackerUid: Int) -> Bool {
+        guard listenersInPlay.contains(.gigWouldBeStolen) || !players[rival].flags.delayedTriggers.isEmpty else { return false }
+        var trial = self
+        trial.tracing = false
+        trial.detachHumanSeat()
+        return trial.gigIsProtected(rival, gig: gig, attackerUid: attackerUid)
     }
 
     mutating func gigIsProtected(_ rival: Int, gig: Gig, attackerUid: Int) -> Bool {

@@ -117,30 +117,23 @@ final class DefenseValueTests: XCTestCase {
 }
 
 final class HoldingTests: XCTestCase {
-    func searchPolicy(bluff: Bool) -> Policy {
-        Policy(search: true, config: SearchConfig(bluff: bluff))
-    }
-
     func testBluffOfferedWhenDeckHasQuickAndManaIsOpen() {
         var game = Fixtures.game(decks: [["floor-it", "corpo-security"], []])
-        game.policies = SidePair(searchPolicy(bluff: true), searchPolicy(bluff: true))
+        game.policies = SidePair(Policy(), Policy())
         game.players[0].eddiesReady = 2
         XCTAssertTrue(game.candidateActions(0).contains(.bluff(reserve: 1)))
-        game.policies[0] = searchPolicy(bluff: false)
-        XCTAssertFalse(game.candidateActions(0).contains(.bluff(reserve: 1)))
     }
 
-    func testLegacyPolicyHasNoHoldingActions() {
-        var game = Fixtures.game(decks: [["floor-it", "corpo-security"], []])
-        game.policies = SidePair(searchPolicy(bluff: true).legacy, .greedy)
+    func testNoBluffWithoutAQuickInTheDeck() {
+        var game = Fixtures.game(decks: [["corpo-security"], []])
+        game.policies = SidePair(Policy(), Policy())
         game.players[0].eddiesReady = 2
-        game.place("la-llorona-ghost-of-the-past", for: 0)
-        XCTAssertTrue(game.holdingActions(0).isEmpty)
+        XCTAssertFalse(game.candidateActions(0).contains { if case .bluff = $0 { return true } else { return false } })
     }
 
     func testBluffKeepsManaAndUnitsReady() {
         var game = Fixtures.game(decks: [["floor-it"], []])
-        game.policies = SidePair(searchPolicy(bluff: true), .greedy)
+        game.policies = SidePair(Policy(), .greedy)
         game.players[0].eddiesReady = 3
         game.give(["swordwise-huscle"], to: 0)
         let unit = game.place("la-llorona-ghost-of-the-past", for: 0)
@@ -163,21 +156,21 @@ final class ReviewFixTests: XCTestCase {
 
     func testBluffKeepsItsReserveBeforeCallingLegend() {
         var game = Fixtures.game(legends: [["royce-psycho-on-the-edge"], []], decks: [["floor-it"], []])
-        game.policies = SidePair(Policy(search: true, config: SearchConfig(bluff: true)), .greedy)
+        game.policies = SidePair(Policy(), .greedy)
         game.players[0].eddiesReady = 0
         XCTAssertTrue(game.apply(.bluff(reserve: 1), 0))
         XCTAssertFalse(game.players[0].flags.called)
         XCTAssertEqual(game.availableMana(0), 1)
     }
 
-    func testSimulatedRivalUsesItsOwnSeatPolicy() {
+    func testSimulatedRivalSearchesWithAReducedBudget() {
         var game = Fixtures.game()
-        game.policies = SidePair(Policy(search: true, config: SearchConfig(bluff: true)), Policy(search: true).legacy)
+        game.policies = SidePair(Policy(), Policy())
         let simulated = game.simulatedPolicies(for: 0)
-        XCTAssertTrue(simulated[1].config.legacy)
-        XCTAssertFalse(simulated[1].config.bluff)
+        XCTAssertTrue(simulated[1].search)
         XCTAssertTrue(simulated[1].config.isSimulatedOpponent)
-        XCTAssertTrue(simulated[0].config.bluff)
+        XCTAssertEqual(simulated[1].config.samples, 1)
+        XCTAssertFalse(simulated[0].search)
     }
 
     func testGreedyRivalIsSimulatedGreedy() {
@@ -188,7 +181,7 @@ final class ReviewFixTests: XCTestCase {
 
     func testOnlySimulatedOpponentIsFlagged() {
         XCTAssertFalse(SearchConfig().isSimulatedOpponent)
-        XCTAssertTrue(SearchConfig().simulatedOpponent(playing: SearchConfig()).isSimulatedOpponent)
+        XCTAssertTrue(SearchConfig().simulatedOpponent().isSimulatedOpponent)
     }
 
     func testRushManaCountsSpentLegendsThatReadyNextTurn() {
@@ -229,7 +222,7 @@ final class DefenseScenarioTests: XCTestCase {
 
     func guardGame() -> Game {
         var game = Fixtures.game(turn: 6)
-        game.policies = SidePair(Policy(search: true, config: SearchConfig(samples: 2, depth: 2, shortlist: 3)), Policy(search: true))
+        game.policies = SidePair(Policy(search: true, config: SearchConfig.light(samples: 2, depth: 2, shortlist: 3)), Policy(search: true))
         game.place("meredith-stout-stone-cold-corpo", for: 0)
         game.setGigs([(4, 2), (6, 3), (8, 4), (10, 5), (12, 6), (20, 7)], for: 0)
         game.place("swordwise-huscle", for: 1, ready: false)
@@ -247,28 +240,20 @@ final class DefenseScenarioTests: XCTestCase {
         XCTAssertEqual(game.unit(0, blocker)?.spent, false)
     }
 
-    func testGreedyPolicyWeighsTheGuardButLegacyDoesNot() {
+    func testGreedyHeuristicWeighsTheGuard() {
         var game = guardGame()
         game.policies[0] = Policy(search: false)
         XCTAssertNil(game.bestAttack(0))
-        game.policies[0] = Policy(search: false).legacy
-        XCTAssertNotNil(game.bestAttack(0))
     }
 
     func testSearchAttacksWhenNothingThreatens() {
         var game = defenseGame(rivalAttackers: 0)
-        game.policies[0] = Policy(search: true, config: SearchConfig(samples: 2, depth: 2, shortlist: 3))
+        game.policies[0] = Policy(search: true, config: SearchConfig.light(samples: 2, depth: 2, shortlist: 3))
         let blocker = game.players[0].field[0].uid
         let before = game.players[0].gigs.count
         game.searchMainPhase(0)
         XCTAssertEqual(game.unit(0, blocker)?.spent, true)
         XCTAssertGreaterThan(game.players[0].gigs.count, before)
-    }
-
-    func testLegacyAttacksEvenWhenThreatened() {
-        var game = defenseGame(rivalAttackers: 1)
-        game.policies[0] = Policy(search: false).legacy
-        XCTAssertNotNil(game.bestAttack(0))
     }
 }
 
@@ -276,9 +261,9 @@ final class SearchDeterminismTests: XCTestCase {
     func testSearchPolicyWithSimulatedOpponentIsDeterministic() {
         let deck = DeckList(name: "A", legends: ["dum-dum-maelstrom-triggerman", "river-ward-detective-on-the-hunt", "royce-psycho-on-the-edge"].map { Fixtures.id($0) },
                             main: Array(repeating: Fixtures.id("swordwise-huscle"), count: 14) + Array(repeating: Fixtures.id("la-llorona-ghost-of-the-past"), count: 14) + Array(repeating: Fixtures.id("floor-it"), count: 12))
-        let policy = Policy(search: true, config: SearchConfig(samples: 1, depth: 1, shortlist: 1, maxSteps: 3))
-        let first = Simulator.playOne(catalog: Fixtures.catalog, decks: [deck, deck], index: 1, seed: 5, policies: [policy, policy]).summary
-        let second = Simulator.playOne(catalog: Fixtures.catalog.isolatedCopy(), decks: [deck, deck], index: 1, seed: 5, policies: [policy, policy]).summary
+        let policy = Policy(search: true, config: SearchConfig.light(samples: 1, depth: 1, shortlist: 1, maxSteps: 3))
+        let first = Simulator.playOne(catalog: Fixtures.catalog, decks: [deck, deck], index: 1, seed: 5, policy: policy).summary
+        let second = Simulator.playOne(catalog: Fixtures.catalog.isolatedCopy(), decks: [deck, deck], index: 1, seed: 5, policy: policy).summary
         XCTAssertEqual(first.winner, second.winner)
         XCTAssertEqual(first.turns, second.turns)
     }

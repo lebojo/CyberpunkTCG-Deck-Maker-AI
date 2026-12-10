@@ -6,7 +6,7 @@ enum MainAction: Sendable {
 
 extension Game {
     mutating func runMainPhase(_ p: Int) {
-        if let controller = humanController(p) { humanMainPhase(p, controller: controller) } else if !policies[p].search { greedyMainPhase(p) } else if policies[p].config.mcts { mctsMainPhase(p) } else { searchMainPhase(p) }
+        if let controller = humanController(p) { humanMainPhase(p, controller: controller) } else if policies[p].search { searchMainPhase(p) } else { greedyMainPhase(p) }
     }
 
     mutating func greedyMainPhase(_ p: Int) {
@@ -32,6 +32,12 @@ extension Game {
 
     mutating func callLegendIfUseful(_ p: Int) {
         guard !players[p].flags.called, availableMana(p) >= 1,
+              let slot = players[p].legends.indices.first(where: { !players[p].legends[$0].faceUp }) else { return }
+        callLegend(p, slot, free: false)
+    }
+
+    mutating func callLegendInReactionIfUseful(_ p: Int) {
+        guard canCallInReaction(p),
               let slot = players[p].legends.indices.first(where: { !players[p].legends[$0].faceUp }) else { return }
         callLegend(p, slot, free: false)
     }
@@ -118,8 +124,7 @@ extension Game {
     func bestAttack(_ p: Int, keepBlockersHome: Bool = false) -> (uid: Int, target: AttackTarget, value: Double)? {
         var best: (uid: Int, target: AttackTarget, value: Double)?
         let rival = 1 - p
-        let aware = !policies[p].config.legacy
-        let threat = aware ? quickThreat(of: rival) : 0
+        let threat = quickThreat(of: rival)
         var rivalBlockerPowers: [Int] = []
         var rivalReadyPowers: [Int] = []
         for unit in players[rival].field where !unit.spent {
@@ -128,9 +133,9 @@ extension Game {
         }
         let desperate = overtime || turn >= 12 || players[rival].gigs.count >= 5
         let attackers = attackersAvailable(p).filter { !(keepBlockersHome && isBlocker(p, $0)) }
-        let guardInfo = aware ? guardContext(p, attackers: attackers) : nil
+        let guardInfo = guardContext(p, attackers: attackers)
         for unit in attackers {
-            let guarding = aware ? guardCost(p, unit, context: guardInfo) : 0
+            let guarding = guardCost(p, unit, context: guardInfo)
             let unitHints = profile(unit.cardId).hints
             let myPower = power(p, unit, attacking: true)
             let unitValue = unitThreat(p, unit)
@@ -149,7 +154,7 @@ extension Game {
                     else if rivalBlockerPowers.contains(myPower) { value -= unitValue * 0.3 }
                 }
                 value -= exposurePenalty
-                if aware { value -= guarding + quickDeterrence(attacker: p, unit: unit, target: .gigs, threat: threat) }
+                value -= guarding + quickDeterrence(attacker: p, unit: unit, target: .gigs, threat: threat)
                 if value > (best?.value ?? 5) { best = (unit.uid, .gigs, value) }
             }
             for target in validUnitTargets(p, unit) {
@@ -161,7 +166,7 @@ extension Game {
                 guard var fightValue = value else { continue }
                 fightValue -= exposurePenalty
                 if !players[rival].gigs.isEmpty && canStealGigs(p, unit) { fightValue -= 6 }
-                if aware { fightValue -= guarding + quickDeterrence(attacker: p, unit: unit, target: .unit(target.uid), threat: threat) }
+                fightValue -= guarding + quickDeterrence(attacker: p, unit: unit, target: .unit(target.uid), threat: threat)
                 if fightValue > (best?.value ?? 5) { best = (unit.uid, .unit(target.uid), fightValue) }
             }
         }

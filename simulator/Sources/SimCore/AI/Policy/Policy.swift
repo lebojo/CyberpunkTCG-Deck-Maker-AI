@@ -1,77 +1,50 @@
 public struct SearchConfig: Sendable, Hashable {
-    public var samples: Int
+    public static let defaultDepth = 3
+    public static let depthRange = 1...6
+    static let planSteps = 2
+
     public var depth: Int
-    public var shortlist: Int
-    public var opponentBudget: Int
-    public var maxSteps: Int
-    public var bluff: Bool
-    public var legacy: Bool
-    public var isSimulatedOpponent: Bool
-    public var blockLookahead: Bool
-    public var blockSamples: Int
-    public var blockDepth: Int
-    public var mcts: Bool
-    public var iterations: Int
-    public var exploration: Double
-    public var treeDepth: Int
-    public var worlds: Int
+    var samples = 3
+    var shortlist = 4
+    var opponentBudget = 1
+    var maxSteps = 18
+    var blockSamples = 4
+    var isSimulatedOpponent = false
+    public var tweaks: AITweaks
 
-    public init(samples: Int = 3, depth: Int = 3, shortlist: Int = 4, opponentBudget: Int = 1, maxSteps: Int = 18, bluff: Bool = SearchConfig.defaultBluff, legacy: Bool = false, isSimulatedOpponent: Bool = false,
-                blockLookahead: Bool = false, blockSamples: Int = SearchConfig.defaultBlockSamples, blockDepth: Int = SearchConfig.defaultBlockDepth,
-                mcts: Bool = false, iterations: Int = SearchConfig.defaultIterations, exploration: Double = SearchConfig.defaultExploration, treeDepth: Int = SearchConfig.defaultTreeDepth, worlds: Int = SearchConfig.defaultWorlds) {
-        self.samples = samples
+    public init(depth: Int = SearchConfig.defaultDepth, tweaks: AITweaks = .standard) {
         self.depth = depth
-        self.shortlist = shortlist
-        self.opponentBudget = opponentBudget
-        self.maxSteps = maxSteps
-        self.bluff = bluff
-        self.legacy = legacy
-        self.isSimulatedOpponent = isSimulatedOpponent
-        self.blockLookahead = blockLookahead
-        self.blockSamples = blockSamples
-        self.blockDepth = blockDepth
-        self.mcts = mcts
-        self.iterations = iterations
-        self.exploration = exploration
-        self.treeDepth = treeDepth
-        self.worlds = worlds
+        self.tweaks = tweaks
     }
 
-    public static let defaultBluff = false
-    public static let defaultBlockSamples = 4
-    public static let defaultBlockDepth = 3
-    public static let defaultIterations = 40
-    public static let defaultExploration = 0.7
-    public static let defaultTreeDepth = 6
-    public static let defaultWorlds = 4
-
-    public static let legacyBaseline = SearchConfig(opponentBudget: 0, bluff: false, legacy: true)
-
-    func simulatedOpponent(playing rival: SearchConfig) -> SearchConfig {
-        SearchConfig(samples: 1, depth: 0, shortlist: 0, opponentBudget: 0, maxSteps: opponentBudget, bluff: rival.bluff, legacy: rival.legacy, isSimulatedOpponent: true)
+    func simulatedOpponent() -> SearchConfig {
+        var config = SearchConfig(depth: 0, tweaks: tweaks)
+        config.samples = 1
+        config.shortlist = 0
+        config.opponentBudget = 0
+        config.maxSteps = opponentBudget
+        config.isSimulatedOpponent = true
+        return config
     }
 
-    var modelsOpponent: Bool { !legacy && opponentBudget > 0 }
+    var modelsOpponent: Bool { opponentBudget > 0 }
 }
 
 public struct Policy: Sendable, Hashable {
-    public var search: Bool
+    var search: Bool
     public var config: SearchConfig
 
-    public init(search: Bool, config: SearchConfig = SearchConfig()) {
+    public init(depth: Int = SearchConfig.defaultDepth, tweaks: AITweaks = .standard) {
+        self.init(search: true, config: SearchConfig(depth: depth, tweaks: tweaks))
+    }
+
+    init(search: Bool, config: SearchConfig = SearchConfig()) {
         self.search = search
         self.config = config
     }
 
-    public static let greedy = Policy(search: false)
+    public var depth: Int { config.depth }
+    public var tweaks: AITweaks { config.tweaks }
 
-    public var legacy: Policy {
-        var copy = self
-        copy.config.opponentBudget = 0
-        copy.config.bluff = false
-        copy.config.legacy = true
-        copy.config.blockLookahead = false
-        copy.config.mcts = false
-        return copy
-    }
+    static let greedy = Policy(search: false)
 }

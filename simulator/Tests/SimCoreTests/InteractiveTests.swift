@@ -73,7 +73,7 @@ final class InteractiveTests: XCTestCase {
     func testHumanSeatPlaysAWholeGameAgainstTheAI() throws {
         let controller = ScriptedController()
         let final = InteractiveGame.play(catalog: Fixtures.catalog, decks: try regressionDecks(), humanSide: 0, seed: 3, firstPlayer: 0,
-                                         policies: [.greedy, .greedy], controller: controller)
+                                         policy: .greedy, controller: controller)
         XCTAssertTrue(final.isOver)
         XCTAssertEqual(controller.mulliganAsked, 1)
         XCTAssertGreaterThan(controller.actionsAsked, 3)
@@ -86,9 +86,9 @@ final class InteractiveTests: XCTestCase {
 
     func testSearchAIDoesNotConsultTheHumanDuringItsSimulations() throws {
         let controller = ScriptedController()
-        let ai = Policy(search: true, config: SearchConfig(samples: 1, depth: 1, shortlist: 2, blockLookahead: true, blockSamples: 1, blockDepth: 1))
+        let ai = Policy(search: true, config: SearchConfig.light(samples: 1, depth: 1, shortlist: 2, blockSamples: 1))
         let final = InteractiveGame.play(catalog: Fixtures.catalog, decks: try regressionDecks(), humanSide: 1, seed: 8, firstPlayer: 0,
-                                         policies: [ai, ai], controller: controller)
+                                         policy: ai, controller: controller)
         XCTAssertTrue(final.isOver)
         XCTAssertEqual(final.viewer, 1)
         XCTAssertLessThanOrEqual(controller.actionsAsked, 40 * 30)
@@ -98,7 +98,7 @@ final class InteractiveTests: XCTestCase {
         let controller = ScriptedController()
         controller.isAbandoned = true
         let final = InteractiveGame.play(catalog: Fixtures.catalog, decks: try regressionDecks(), humanSide: 0, seed: 1, firstPlayer: 1,
-                                         policies: [.greedy, .greedy], controller: controller)
+                                         policy: .greedy, controller: controller)
         XCTAssertFalse(final.isOver)
         XCTAssertEqual(controller.actionsAsked, 0)
     }
@@ -118,7 +118,7 @@ final class InteractiveTests: XCTestCase {
     }
 
     func testProgressMovesBeforeTheFirstBatchOfSixteenGames() throws {
-        var options = try OptionParser.parse(["a.txt", "b.txt", "c.txt", "--gauntlet", "--ai", "search", "--games", "400", "--seed", "4"])
+        var options = try OptionParser.parse(["a.txt", "b.txt", "c.txt", "--gauntlet", "--games", "400", "--seed", "4"])
         options.workers = 2
         let decks = try regressionDecks()
         let runner = SimulationRunner(options: options, decks: [decks[0], decks[1], decks[0]], catalog: Fixtures.catalog)
@@ -136,7 +136,7 @@ final class InteractiveTests: XCTestCase {
     }
 
     func testRunnerMatchesTheCLIModes() throws {
-        var options = try OptionParser.parse(["a.txt", "b.txt", "--ai", "greedy", "--games", "20", "--seed", "4", "--card-stats"])
+        var options = try OptionParser.parse(["a.txt", "b.txt", "--depth", "1", "--games", "20", "--seed", "4", "--card-stats"])
         options.workers = 2
         let runner = SimulationRunner(options: options, decks: try regressionDecks(), catalog: Fixtures.catalog)
         XCTAssertEqual(runner.kind, .duel)
@@ -152,11 +152,9 @@ final class InteractiveTests: XCTestCase {
         XCTAssertEqual(stats.games, 20)
         XCTAssertEqual(report.cardStats.count, 2)
         XCTAssertTrue(report.text.contains("Cartes de"))
-        var swapped = options
-        swapped.swapSeats = true
-        XCTAssertThrowsError(try OptionParser.validateCombinations(swapped, deckCount: 3))
-        options.ai = .mcts
-        XCTAssertTrue(options.mcts && options.search && !options.versus)
+        XCTAssertEqual(options.policy, Policy(depth: 1))
+        XCTAssertThrowsError(try OptionParser.parse(["a.txt", "b.txt", "--ai", "greedy"]))
+        XCTAssertThrowsError(try OptionParser.parse(["a.txt", "b.txt", "--depth", "0"]))
     }
 }
 
@@ -174,7 +172,7 @@ final class RulesFixesTests: XCTestCase {
 
     func testSearchAIChoosesAmongLegalGigDice() {
         var game = Fixtures.game()
-        game.policies = SidePair(Policy(search: true, config: SearchConfig(samples: 1)), .greedy)
+        game.policies = SidePair(Policy(search: true, config: SearchConfig.light(samples: 1, depth: 3, shortlist: 4)), .greedy)
         let options = game.gigDieOptions(0)
         XCTAssertTrue(options.contains(game.chooseGigDie(0, options: options)))
     }
@@ -204,6 +202,22 @@ final class RulesFixesTests: XCTestCase {
 }
 
 final class GoSoloRuleTests: XCTestCase {
+    func testSixCostLegendGoesSoloOnSixthOwnTurnAfterSellingEveryTurn() {
+        var game = Fixtures.game(legends: [["royce-psycho-on-the-edge", "t-bug-amateur-philosopher", "dum-dum-maelstrom-triggerman"], []], turn: 11)
+        game.players[0].eddiesReady = 6
+        XCTAssertEqual(game.snapshot(for: 0).round, 6)
+        game.callLegend(0, 0, free: false)
+        XCTAssertTrue(game.canGoSolo(0, slot: 0))
+        XCTAssertTrue(game.humanActions(0).contains { $0.intent == .goSolo(slot: 0) })
+        game.goSolo(0, slot: 0)
+        XCTAssertEqual(game.players[0].field.count, 1)
+    }
+
+    func testRoundCountsEachPlayersTurnsTogether() {
+        let rounds = (1...6).map { Fixtures.game(turn: $0).snapshot(for: 0).round }
+        XCTAssertEqual(rounds, [1, 1, 2, 2, 3, 3])
+    }
+
     func testOnlyFaceUpLegendsCanGoSolo() {
         var game = Fixtures.game(legends: [["royce-psycho-on-the-edge"], []])
         game.players[0].eddiesReady = 20

@@ -1,12 +1,9 @@
-import SimRunner
+import SimCore
 import SwiftUI
 
 struct MatchSetupView: View {
     @AppStorage("match.humanDeck") private var humanDeck = DeckChoice.unselected
     @AppStorage("match.aiDeck") private var aiDeck = DeckChoice.random
-    @AppStorage("match.ai") private var ai = SeatAI.search
-    @AppStorage("match.blockLookahead") private var blockLookahead = false
-    @AppStorage("match.bluff") private var bluff = false
     @AppStorage("match.first") private var first = FirstPlayerChoice.random
 
     var body: some View {
@@ -26,9 +23,9 @@ struct MatchSetupView: View {
                         DeckSlotCard(selection: $aiDeck, role: "IA", symbol: "cpu.fill")
                     }
                 }
-                OpponentSettingsCard(ai: $ai, blockLookahead: $blockLookahead, bluff: $bluff, first: $first)
+                OpponentSettingsCard(first: $first)
                 StartMatchButton(humanDeck: humanDeck, aiDeck: aiDeck,
-                                 setup: MatchSetup(ai: ai, blockLookahead: blockLookahead, bluff: bluff, first: first))
+                                 setup: MatchSetup(first: first))
             }
             .padding()
             .frame(maxWidth: 900)

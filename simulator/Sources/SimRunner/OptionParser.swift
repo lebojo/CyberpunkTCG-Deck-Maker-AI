@@ -17,23 +17,15 @@ public enum OptionParser {
       2 decks  : duel détaillé
       3+ decks : matrice de tous les duels + classement
       --tournaments N [--bo 3] : N tournois à élimination directe, ordre de départ aléatoire, classés par titres gagnés
-      --ai search|greedy|versus|mcts : IA qui explore ses coups (défaut), heuristique rapide, 1er deck en recherche contre 2e en heuristique, ou Monte-Carlo (MCTS + blocages anticipés)
-      --iterations N : itérations MCTS par décision (défaut \(SearchConfig.defaultIterations)) ; --worlds N : mondes déterminisés par décision (\(SearchConfig.defaultWorlds)) ; --exploration X : constante UCB (\(SearchConfig.defaultExploration))
-      --block-lookahead on|off : blocages décidés par simulation (défaut : on avec mcts, off sinon) ; --block-samples N --block-depth N (\(SearchConfig.defaultBlockSamples), \(SearchConfig.defaultBlockDepth))
-      --ai-b search|mcts|greedy : outil de dev, IA du 2e siège (réglages par défaut de cette IA, sans --block-lookahead)
-      --ai-swap : outil de dev, en duel, joue aussi le duel decks échangés (mêmes IA par siège) et donne le win rate de l'IA du 1er siège
-      --samples N --depth N --shortlist N : mains adverses tirées par décision, tours projetés, coups approfondis (3, 3, 4)
+      --depth N : nombre de tours que l'IA anticipe (défaut \(SearchConfig.defaultDepth), de \(SearchConfig.depthRange.lowerBound) à \(SearchConfig.depthRange.upperBound))
       --md fichier.md : écrit aussi le tableau de résultats au format Markdown
       --trace  : affiche le déroulé d'une seule partie
       --card-stats : stats par carte (piochée, jouée, bloquée en main, win rate associé) pour chaque deck, en duel, matrice ou gauntlet
       --gauntlet : le 1er deck affronte chacun des autres, sans les duels des autres entre eux
       --coverage : liste les cartes qui ont un effet codé et celles qui restent à coder (aucun deck nécessaire)
       --no-live : désactive l'affichage en direct
-      --bluff on|off : active ou non le bluff de l'IA (finir son tour en gardant du mana et des Units prêtes)
-      --opponent-budget N : décisions cherchées par tour adverse simulé dans la recherche (0 = adversaire glouton, défaut 1)
-      --ai-old b|all : outil de dev, l'ancienne IA (avant bluff, défense et adversaire simulé) joue le 2e deck (b) ou les deux (all)
-      --bluff-ab : outil de dev, bluff activé pour le 1er deck seulement (test A/B, sans --bluff ni --ai-old all ni --ai greedy)
-      En tournoi, --ai versus / --ai-old b / --bluff-ab : le 1er deck a l'IA du 1er siège, tous les autres celle du 2e. Interdits en matrice.
+      --reference-b : le 2e deck (en duel) ou chaque adversaire (en gauntlet) joue avec l'IA de référence (sans les améliorations), le 1er avec l'IA standard, même profondeur
+      --tweaks-a L / --tweaks-b L : améliorations de l'IA du côté A (1er deck) ou B (les autres) : none, standard ou une liste séparée par des virgules (\(AITweaks.named.map(\.name).joined(separator: ", ")))
     """
 
     public static func parse(_ arguments: [String]) throws -> SimulationOptions {
@@ -50,49 +42,25 @@ public enum OptionParser {
             case "--bo":
                 guard let value = iterator.next(), let bestOf = Int(value), bestOf > 0, bestOf % 2 == 1 else { throw OptionError.usage("--bo attend un entier impair (1, 3, 5)") }
                 options.bestOf = bestOf
-            case "--ai":
-                guard let value = iterator.next(), ["search", "greedy", "versus", "mcts"].contains(value) else { throw OptionError.usage("--ai attend search, greedy, versus ou mcts") }
-                options.search = value != "greedy"
-                options.versus = value == "versus"
-                options.mcts = value == "mcts"
-            case "--ai-b":
-                guard let value = iterator.next(), let seat = SeatAI(rawValue: value) else { throw OptionError.usage("--ai-b attend search, mcts ou greedy") }
-                options.secondSeat = seat
-            case "--ai-swap": options.swapSeats = true
-            case "--iterations": options.iterations = try positive(iterator.next(), "--iterations")
-            case "--worlds": options.worlds = try positive(iterator.next(), "--worlds")
-            case "--exploration":
-                guard let value = iterator.next(), let number = Double(value), number >= 0 else { throw OptionError.usage("--exploration attend un nombre positif ou nul") }
-                options.exploration = number
-            case "--block-lookahead":
-                guard let value = iterator.next(), ["on", "off"].contains(value) else { throw OptionError.usage("--block-lookahead attend on ou off") }
-                options.blockLookahead = value == "on"
-            case "--block-samples": options.blockSamples = try positive(iterator.next(), "--block-samples")
-            case "--block-depth":
-                guard let value = iterator.next(), let depth = Int(value), depth >= 0 else { throw OptionError.usage("--block-depth attend un entier positif ou nul") }
-                options.blockDepth = depth
             case "--md":
                 guard let value = iterator.next() else { throw OptionError.usage("--md attend un chemin de fichier .md") }
                 options.markdownPath = NSString(string: value).expandingTildeInPath
-            case "--samples": options.samples = try positive(iterator.next(), "--samples")
-            case "--depth": options.depth = try positive(iterator.next(), "--depth")
-            case "--shortlist": options.shortlist = try positive(iterator.next(), "--shortlist")
+            case "--depth":
+                guard let value = iterator.next(), let depth = Int(value), SearchConfig.depthRange.contains(depth) else {
+                    throw OptionError.usage("--depth attend un entier de \(SearchConfig.depthRange.lowerBound) à \(SearchConfig.depthRange.upperBound)")
+                }
+                options.depth = depth
             case "--trace": options.trace = true
             case "--coverage": options.coverage = true
             case "--card-stats": options.cardStats = true
             case "--gauntlet": options.gauntlet = true
             case "--no-live": options.live = false
-            case "--bluff":
-                guard let value = iterator.next(), ["on", "off"].contains(value) else { throw OptionError.usage("--bluff attend on ou off") }
-                options.bluff = value == "on"
-                options.bluffExplicit = true
-            case "--opponent-budget":
-                guard let value = iterator.next(), let budget = Int(value), budget >= 0 else { throw OptionError.usage("--opponent-budget attend un entier positif ou nul") }
-                options.opponentBudget = budget
-            case "--ai-old":
-                guard let value = iterator.next(), ["b", "all"].contains(value) else { throw OptionError.usage("--ai-old attend b ou all") }
-                options.oldSeats = value == "b" ? .second : .both
-            case "--bluff-ab": options.bluffSeats = .firstOnly
+            case "--reference-b": options.tweaksB = .none
+            case "--tweaks-a": options.tweaksA = try tweaks(iterator.next(), "--tweaks-a")
+            case "--tweaks-b": options.tweaksB = try tweaks(iterator.next(), "--tweaks-b")
+            case "--ai", "--ai-b", "--ai-swap", "--ai-old", "--bluff", "--bluff-ab", "--samples", "--shortlist", "--opponent-budget",
+                 "--iterations", "--worlds", "--exploration", "--block-lookahead", "--block-samples", "--block-depth":
+                throw OptionError.usage("\(argument) n'existe plus : une seule IA (recherche avec blocages anticipés et bluff), réglable seulement avec --depth N")
             case "--cards":
                 throw OptionError.usage("--cards n'existe plus : la base de cartes est embarquée (lancer FetchCards pour la mettre à jour)")
             default:
@@ -105,36 +73,22 @@ public enum OptionParser {
     }
 
     public static func validateCombinations(_ options: SimulationOptions, deckCount: Int) throws {
-        let bluffWanted = options.bluffSeats == .firstOnly || (options.bluffExplicit && options.bluff)
-        if options.bluffSeats == .firstOnly && options.bluffExplicit {
-            throw OptionError.usage("--bluff-ab règle déjà le bluff (1er deck seulement) : ne pas le combiner avec --bluff")
-        }
-        if bluffWanted && options.oldSeats == .both {
-            throw OptionError.usage("--ai-old all désactive le bluff des deux decks : incompatible avec --bluff on et --bluff-ab")
-        }
-        if bluffWanted && !options.search {
-            throw OptionError.usage("le bluff n'existe qu'en mode recherche : incompatible avec --ai greedy")
-        }
         if options.cardStats && (options.tournaments > 0 || options.trace) {
             throw OptionError.usage("--card-stats fonctionne en duel, matrice ou gauntlet : incompatible avec --tournaments et --trace")
+        }
+        if !options.isSymmetric && (options.tournaments > 0 || (deckCount > 2 && !options.gauntlet)) {
+            throw OptionError.usage("deux IA différentes (--reference-b, --tweaks-a, --tweaks-b) : seulement en duel, gauntlet ou --trace")
         }
         if options.gauntlet && (options.tournaments > 0 || options.trace) {
             throw OptionError.usage("--gauntlet est incompatible avec --tournaments et --trace")
         }
-        if options.blockLookahead == true && !options.search {
-            throw OptionError.usage("--block-lookahead on n'existe qu'en recherche : incompatible avec --ai greedy")
+    }
+
+    static func tweaks(_ value: String?, _ name: String) throws -> AITweaks {
+        guard let value, let parsed = AITweaks.parse(value) else {
+            throw OptionError.usage("\(name) attend all, none, standard ou une liste parmi : \(AITweaks.named.map(\.name).joined(separator: ", "))")
         }
-        if options.secondSeat != nil && (options.versus || options.oldSeats != .none || options.bluffSeats == .firstOnly) {
-            throw OptionError.usage("--ai-b règle déjà le 2e siège : incompatible avec --ai versus, --ai-old et --bluff-ab")
-        }
-        if options.swapSeats && (deckCount != 2 || options.tournaments > 0 || options.trace || options.gauntlet) {
-            throw OptionError.usage("--ai-swap ne fonctionne qu'en duel (2 decks, sans --tournaments, --trace ni --gauntlet)")
-        }
-        let matrix = deckCount >= 3 && options.tournaments == 0 && !options.trace && !options.gauntlet
-        let seats = options.seatPolicies
-        if matrix && seats[0] != seats[1] {
-            throw OptionError.usage("en matrice (3 decks ou plus), les deux sièges doivent avoir la même IA : --ai versus, --ai-old b, --ai-b et --bluff-ab ne sont possibles qu'en duel ou en tournoi")
-        }
+        return parsed
     }
 
     static func positive(_ value: String?, _ name: String) throws -> Int {

@@ -16,9 +16,6 @@ final class SimulationModel {
     var deckIds: [DeckEntry.ID] = []
     var mode = RunMode.standard
     var tournamentCount = 1000
-    var secondSeat = SecondSeatChoice.same
-    var blockLookahead = BlockLookaheadChoice.automatic
-    var bluffOnFirstSeatOnly = false
     private(set) var status = Status.idle
     private(set) var progress: ProgressSnapshot?
     private var runTask: Task<Void, Never>?
@@ -35,7 +32,7 @@ final class SimulationModel {
 
     var summary: String {
         let games = mode == .tournament ? "\(tournamentCount) tournois BO\(options.bestOf)" : mode == .trace ? "1 partie détaillée" : "\(options.games) parties par duel"
-        return "\(deckIds.count) decks · \(games) · IA \(options.ai.title)"
+        return "\(deckIds.count) decks · \(games)"
     }
 
     var effectiveOptions: SimulationOptions {
@@ -43,11 +40,6 @@ final class SimulationModel {
         result.trace = mode == .trace
         result.gauntlet = mode == .gauntlet
         result.tournaments = mode == .tournament ? tournamentCount : 0
-        result.secondSeat = secondSeat.seat
-        result.blockLookahead = blockLookahead.value
-        result.bluffSeats = bluffOnFirstSeatOnly ? .firstOnly : .both
-        result.bluffExplicit = options.bluff
-        result.swapSeats = options.swapSeats && mode == .standard && deckIds.count == 2
         result.cardStats = options.cardStats && (mode == .standard || mode == .gauntlet)
         result.live = false
         return result

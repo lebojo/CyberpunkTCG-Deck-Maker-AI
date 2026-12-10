@@ -39,8 +39,6 @@ struct ResultSummary: View {
         switch report.result {
         case .duel(let stats):
             DuelPanel(names: names, stats: stats)
-        case .seatSwap(let labels, let straight, let swapped):
-            SeatSwapPanel(names: names, labels: labels, straight: straight, swapped: swapped)
         case .matrix(let scores):
             MatrixPanel(names: names, scores: scores)
         case .gauntlet(let duels):

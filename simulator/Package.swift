@@ -9,6 +9,8 @@ let package = Package(
     products: [
         .executable(name: "DeckSim", targets: ["DeckSim"]),
         .executable(name: "FetchCards", targets: ["FetchCards"]),
+        .executable(name: "SiteBridge", targets: ["SiteBridge"]),
+        .executable(name: "ValueData", targets: ["ValueData"]),
         .library(name: "SimCore", targets: ["SimCore"]),
         .library(name: "SimRunner", targets: ["SimRunner"]),
     ],
@@ -18,6 +20,8 @@ let package = Package(
         .target(name: "SimTerminal", dependencies: ["SimCore"], path: "Sources/SimTerminal"),
         .executableTarget(name: "DeckSim", dependencies: ["SimCore", "SimRunner", "SimTerminal"], path: "Sources/DeckSim"),
         .executableTarget(name: "FetchCards", path: "Sources/FetchCards"),
-        .testTarget(name: "SimCoreTests", dependencies: ["SimCore", "SimRunner", "SimTerminal"], path: "Tests/SimCoreTests"),
+        .executableTarget(name: "SiteBridge", dependencies: ["SimCore"], path: "Sources/SiteBridge"),
+        .executableTarget(name: "ValueData", dependencies: ["SimCore"], path: "Sources/ValueData"),
+        .testTarget(name: "SimCoreTests", dependencies: ["SimCore", "SimRunner", "SimTerminal"], path: "Tests/SimCoreTests", exclude: ["Resources"]),
     ]
 )

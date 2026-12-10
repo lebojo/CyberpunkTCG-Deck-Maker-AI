@@ -145,6 +145,28 @@ final class YellowCardsTests: XCTestCase {
         XCTAssertEqual(game.players[0].gigs[0].value, 4)
     }
 
+    func testKerryDrawsOnlyFromTheFinalRollAfterARerolledMinimum() {
+        var game = Fixtures.game(legends: [["kerry-eurodyne-axe-attitude-audience"], []])
+        game.faceUp(0, slot: 0)
+        game.setGigs([(6, 1)], for: 0)
+        game.broadcast(.gigRolled(index: 0), to: 0)
+        let final = game.players[0].gigs[0]
+        XCTAssertEqual(game.players[0].hand.count, final.isMin || final.isMax ? 1 : 0)
+    }
+
+    func testRiverWardEquipsAFreeGearInTheMiddleOfAFight() {
+        var game = Fixtures.game(legends: [["river-ward-detective-on-the-hunt"], []])
+        game.faceUp(0, slot: 0)
+        let blocker = game.place("swordwise-huscle", for: 0)
+        let attacker = game.place("swordwise-huscle", for: 1)
+        game.give(["mantis-blades"], to: 0)
+        let subject = QuerySubject.fight(ownUid: blocker, otherUid: attacker)
+        guard let use = game.abilityUses(0, timing: .fight, subject: subject).first else { return XCTFail("pas d'option River Ward en combat") }
+        XCTAssertTrue(game.activate(0, use, subject: subject))
+        XCTAssertTrue(game.players[0].legends[0].spent)
+        XCTAssertEqual(game.unit(0, blocker)?.gears, [Fixtures.id("mantis-blades")])
+    }
+
     func testLiveWithTheAftermathEachPlayerDefeatsOneUnit() {
         var game = Fixtures.game()
         game.place("corpo-security", for: 0)

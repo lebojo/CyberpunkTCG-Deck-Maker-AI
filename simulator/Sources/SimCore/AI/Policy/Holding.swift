@@ -16,14 +16,13 @@ extension Game {
     }
 
     func bluffReserve(_ p: Int) -> Int? {
-        guard policies[p].config.bluff, !policies[p].config.legacy, let cheapest = cheapestQuickInDeckList(of: p) else { return nil }
+        guard let cheapest = cheapestQuickInDeckList(of: p) else { return nil }
         let reserve = max(1, cheapest)
         return reserve <= availableMana(p) ? reserve : nil
     }
 
     func canGuardHome(_ p: Int) -> Bool {
-        guard !policies[p].config.legacy else { return false }
-        return attackersAvailable(p).contains { isBlocker(p, $0) }
+        attackersAvailable(p).contains { isBlocker(p, $0) }
     }
 
     func holdingActions(_ p: Int) -> [SearchAction] {

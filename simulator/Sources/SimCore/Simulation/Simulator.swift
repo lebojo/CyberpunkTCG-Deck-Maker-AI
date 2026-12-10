@@ -122,10 +122,10 @@ public enum Simulator {
         seed ^ 0x5BD1_E995_A5A5_5A5A
     }
 
-    public static func playOne(catalog: CardCatalog, decks: [DeckList], index: Int, seed: UInt64, policies: [Policy], tracing: Bool = false) -> (summary: GameSummary, trace: [String]) {
+    public static func playOne(catalog: CardCatalog, decks: [DeckList], index: Int, seed: UInt64, policy: Policy, policyB: Policy? = nil, tracing: Bool = false) -> (summary: GameSummary, trace: [String]) {
         let gameSeed = seed &+ UInt64(index) &* 0x9E37_79B9_7F4A_7C15
         let first = index % 2
-        var game = Game(catalog: catalog, decks: decks, seed: gameSeed, firstPlayer: first, tracing: tracing, policies: policies)
+        var game = Game(catalog: catalog, decks: decks, seed: gameSeed, firstPlayer: first, tracing: tracing, policies: [policy, policyB ?? policy], human: nil)
         game.playGame()
         let summary: GameSummary
         switch game.outcome {
@@ -139,8 +139,8 @@ public enum Simulator {
         return (summary, game.traceLines)
     }
 
-    public static func winner(catalog: CardCatalog, decks: [DeckList], seed: UInt64, firstPlayer: Int, policies: [Policy]) -> Int? {
-        var game = Game(catalog: catalog, decks: decks, seed: seed, firstPlayer: firstPlayer, tracing: false, policies: policies)
+    public static func winner(catalog: CardCatalog, decks: [DeckList], seed: UInt64, firstPlayer: Int, policy: Policy) -> Int? {
+        var game = Game(catalog: catalog, decks: decks, seed: seed, firstPlayer: firstPlayer, tracing: false, policy: policy)
         game.playGame()
         if case .win(let player, _) = game.outcome { return player }
         return nil
@@ -148,7 +148,7 @@ public enum Simulator {
 
     static let progressInterval = Duration.milliseconds(250)
 
-    public static func duel(catalog: CardCatalog, a: DeckList, b: DeckList, games: Int, seed: UInt64, workers: Int, policies: [Policy], progress: DuelProgress? = nil) async -> DuelStats {
+    public static func duel(catalog: CardCatalog, a: DeckList, b: DeckList, games: Int, seed: UInt64, workers: Int, policy: Policy, policyB: Policy? = nil, progress: DuelProgress? = nil) async -> DuelStats {
         let chunk = max(1, games / (workers * 4))
         return await withTaskGroup(of: DuelStats.self) { group in
             var start = 0
@@ -161,7 +161,7 @@ public enum Simulator {
                     var lastPublish = ContinuousClock.now
                     for index in range {
                         if Task.isCancelled { break }
-                        let summary = playOne(catalog: local, decks: [a, b], index: index, seed: seed, policies: policies).summary
+                        let summary = playOne(catalog: local, decks: [a, b], index: index, seed: seed, policy: policy, policyB: policyB).summary
                         stats.add(summary)
                         batch.add(winner: summary.winner)
                         if batch.games >= 16 || ContinuousClock.now - lastPublish >= progressInterval {

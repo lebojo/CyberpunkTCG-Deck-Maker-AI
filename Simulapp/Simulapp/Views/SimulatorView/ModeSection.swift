@@ -27,9 +27,6 @@ struct ModeSection: View {
             if simulation.mode == .standard || simulation.mode == .gauntlet {
                 Toggle("Statistiques par carte", isOn: $simulation.options.cardStats)
             }
-            if simulation.mode == .standard {
-                Toggle("Rejouer decks échangés (comparer 2 IA)", isOn: $simulation.options.swapSeats)
-            }
         } header: {
             Label("Mode", systemImage: simulation.mode.symbol)
         }

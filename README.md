@@ -5,7 +5,7 @@ Trois outils autour du jeu de cartes Cyberpunk TCG :
 | Dossier | Quoi | Lancer |
 |---|---|---|
 | `WebApp/` | Deck maker web (HTML/CSS/JS + `proxy.php`) : un agent IA (Infomaniak AI Tools) génère et corrige des decks, vérifiés par le site. | `cd WebApp && ./start.sh` (PHP requis), voir `WebApp/README.md` |
-| `simulator/` | Paquet Swift : moteur de jeu `SimCore` (152 cartes, IA gloutonne / recherche / MCTS), CLI `DeckSim` (duels, matrices, tournois, gauntlets, stats par carte), `FetchCards` (mise à jour des cartes depuis NetDeck). | `cd simulator && swift build -c release && .build/release/DeckSim a.txt b.txt`, voir `simulator/README.md` |
+| `simulator/` | Paquet Swift : moteur de jeu `SimCore` (152 cartes, une IA par recherche réglable en profondeur), CLI `DeckSim` (duels, matrices, tournois, gauntlets, stats par carte), `FetchCards` (mise à jour des cartes depuis NetDeck). | `cd simulator && swift build -c release && .build/release/DeckSim a.txt b.txt`, voir `simulator/README.md` |
 | `Simulapp/` | App SwiftUI Mac / iPhone / iPad : formulaire avec toutes les options du CLI, résultats, partie contre l'IA, inspecteur de cartes avec image. | ouvrir `Simulapp/Simulapp.xcodeproj`, voir `Simulapp/README.md` |
 
 Le CLI et l'app partagent le même code d'options et d'exécution (`simulator/Sources/SimRunner`) : à graine égale, ils donnent les mêmes résultats.

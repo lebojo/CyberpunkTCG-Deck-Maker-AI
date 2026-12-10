@@ -98,6 +98,16 @@ final class RedCardsTests: XCTestCase {
         XCTAssertEqual(game.players[1].gigs.map(\.value), [3])
     }
 
+    func testThiefPicksAGigThatChromeFangDoesNotProtect() {
+        var game = Fixtures.game()
+        game.setGigs([(20, 16), (6, 3)], for: 0)
+        playFromHand("chrome-fang", in: &game)
+        let thief = game.place("swordwise-huscle", for: 1)
+        game.performAttack(1, attackerUid: thief, target: .gigs)
+        XCTAssertEqual(game.players[0].gigs.map(\.value), [16])
+        XCTAssertEqual(game.players[1].gigs.map(\.value), [3])
+    }
+
     func testDeadmanTransmitterIsDefeatedInsteadOfItsUnit() {
         var game = Fixtures.game()
         let unit = game.place("swordwise-huscle", for: 0, gears: ["deadman-transmitter"])

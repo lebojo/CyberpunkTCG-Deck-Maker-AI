@@ -124,9 +124,9 @@ struct TurnTicker: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Text("Tour \(snapshot.turn)")
+            Text("Tour \(snapshot.round)")
                 .font(.pill)
-                .contentTransition(.numericText(value: Double(snapshot.turn)))
+                .contentTransition(.numericText(value: Double(snapshot.round)))
             Text(myTurn ? "À vous" : "Tour de l'IA")
                 .font(.badge)
                 .padding(.horizontal, 8)

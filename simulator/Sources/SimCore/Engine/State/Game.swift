@@ -33,8 +33,8 @@ public struct Game: Sendable {
     let listenersInPlay: EventMask
     let abilityTimingsInPlay: AbilityTimings
 
-    public init(catalog: CardCatalog, decks: [DeckList], seed: UInt64, firstPlayer: Int, tracing: Bool, policies: [Policy] = [.greedy, .greedy]) {
-        self.init(catalog: catalog, decks: decks, seed: seed, firstPlayer: firstPlayer, tracing: tracing, policies: policies, human: nil)
+    public init(catalog: CardCatalog, decks: [DeckList], seed: UInt64, firstPlayer: Int, tracing: Bool, policy: Policy = Policy()) {
+        self.init(catalog: catalog, decks: decks, seed: seed, firstPlayer: firstPlayer, tracing: tracing, policies: [policy, policy], human: nil)
     }
 
     init(catalog: CardCatalog, decks: [DeckList], seed: UInt64, firstPlayer: Int, tracing: Bool, policies: [Policy], human: HumanSeat?) {

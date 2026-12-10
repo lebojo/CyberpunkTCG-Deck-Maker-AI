@@ -178,11 +178,3 @@ final class LiveDisplayTests: XCTestCase {
         XCTAssertEqual(current.map { unsafeBitCast($0, to: Int.self) }, unsafeBitCast(custom, to: Int.self))
     }
 }
-
-final class TournamentSeatTests: XCTestCase {
-    func testFirstDeckKeepsFirstSeatPolicy() {
-        let policies = [Policy(search: true), Policy(search: true).legacy]
-        XCTAssertEqual(Tournament.seatPolicy(policies, deck: 0), policies[0])
-        XCTAssertEqual(Tournament.seatPolicy(policies, deck: 3), policies[1])
-    }
-}

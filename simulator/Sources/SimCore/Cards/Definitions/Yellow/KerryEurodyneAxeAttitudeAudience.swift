@@ -5,10 +5,10 @@ struct KerryEurodyneAxeAttitudeAudience: GameCard {
 
     func action(_ event: GameEvent, in context: inout EffectContext) {
         guard case .gigRolled(let index) = event, context.gigs().indices.contains(index) else { return }
-        drawForExtremeRoll(&context, index: index)
-        guard shouldReroll(context, index: index) else { return }
-        context.note("P\(context.owner) rerolls a Gig with Kerry Eurodyne")
-        context.rerollGig(index: index)
+        if shouldReroll(context, index: index) {
+            context.note("P\(context.owner) rerolls a Gig with Kerry Eurodyne")
+            context.rerollGig(index: index)
+        }
         drawForExtremeRoll(&context, index: index)
     }
 
@@ -20,6 +20,7 @@ struct KerryEurodyneAxeAttitudeAudience: GameCard {
 
     private func shouldReroll(_ context: EffectContext, index: Int) -> Bool {
         let gig = context.gigs()[index]
+        if gig.sides == 20 && (gig.isMin || gig.isMax) { return false }
         let score = context.wantsMinGigs ? gig.sides + 1 - gig.value : gig.value
         return score * 2 < gig.sides + 1
     }
