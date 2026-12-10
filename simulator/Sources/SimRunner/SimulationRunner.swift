@@ -127,7 +127,7 @@ public struct SimulationRunner: Sendable {
         }
         if kind == .improve {
             let checkup = DeckCheckup(deck: decks[0], opponents: Array(decks.dropFirst()), duels: duels, catalog: catalog)
-            return SimulationReport(decks: decks, text: DeckCheckupReport.text(checkup), markdown: DeckCheckupReport.markdown(checkup), result: .improve(checkup), cardStats: [DeckCardStats(deck: decks[0], stats: cards[0])])
+            return SimulationReport(decks: decks, text: DeckCheckupReport.text(checkup), markdown: DeckCheckupReport.markdown(checkup), result: .improve(checkup), cardStats: [])
         }
         let gauntlet = kind == .gauntlet
         let indices = options.cardStats ? (gauntlet ? [0] : Array(decks.indices)) : []

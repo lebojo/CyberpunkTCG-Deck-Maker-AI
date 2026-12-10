@@ -49,9 +49,9 @@ public enum DeckCheckupReport {
         }
         lines.append("")
         lines.append("Combos (gain quand les deux cartes sont parmi les \(CardUsage.earlyCards) premières piochées, au-delà de chacune seule) :")
-        lines.append(contentsOf: checkup.combos.isEmpty ? ["  aucun"] : checkup.combos.map(combo))
+        lines.append(contentsOf: checkup.combos.isEmpty ? ["  aucun de significatif"] : checkup.combos.map(combo))
         lines.append("Anti-combos :")
-        lines.append(contentsOf: checkup.antiCombos.isEmpty ? ["  aucun"] : checkup.antiCombos.map(combo))
+        lines.append(contentsOf: checkup.antiCombos.isEmpty ? ["  aucun de significatif"] : checkup.antiCombos.map(combo))
         return lines.joined(separator: "\n")
     }
 

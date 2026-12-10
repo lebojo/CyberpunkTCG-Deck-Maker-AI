@@ -89,8 +89,8 @@ public struct DeckCheckup: Sendable, Codable {
         cards = Self.cards(deck: deck, stats: stats, catalog: catalog)
         legends = Self.legends(deck: deck, stats: stats, catalog: catalog)
         let pairs = Self.combos(deck: deck, stats: stats, catalog: catalog)
-        combos = Array(pairs.filter { $0.synergy > 0 }.sorted { $0.synergy - $0.margin > $1.synergy - $1.margin }.prefix(Self.comboCount))
-        antiCombos = Array(pairs.filter { $0.synergy < 0 }.sorted { $0.synergy + $0.margin < $1.synergy + $1.margin }.prefix(Self.comboCount))
+        combos = Array(pairs.filter { $0.synergy - $0.margin > 0 }.sorted { $0.synergy - $0.margin > $1.synergy - $1.margin }.prefix(Self.comboCount))
+        antiCombos = Array(pairs.filter { $0.synergy + $0.margin < 0 }.sorted { $0.synergy + $0.margin < $1.synergy + $1.margin }.prefix(Self.comboCount))
     }
 
     public static let highlighted = 3
