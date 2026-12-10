@@ -47,6 +47,8 @@ struct ResultSummary: View {
             TournamentPanel(names: names, stats: stats, bestOf: bestOf)
         case .trace(let lines, let conclusion):
             TracePanel(lines: lines, conclusion: conclusion)
+        case .improve(let checkup):
+            DeckCheckupPanel(checkup: checkup)
         }
     }
 }

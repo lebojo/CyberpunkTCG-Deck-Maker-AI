@@ -3,6 +3,7 @@ enum RunMode: String, CaseIterable, Identifiable {
     case gauntlet
     case tournament
     case trace
+    case improve
 
     var id: Self { self }
 
@@ -12,6 +13,7 @@ enum RunMode: String, CaseIterable, Identifiable {
         case .gauntlet: "target"
         case .tournament: "trophy.fill"
         case .trace: "list.bullet.rectangle"
+        case .improve: "stethoscope"
         }
     }
 
@@ -21,6 +23,7 @@ enum RunMode: String, CaseIterable, Identifiable {
         case .gauntlet: "Gauntlet"
         case .tournament: "Tournois"
         case .trace: "Trace"
+        case .improve: "Améliorer"
         }
     }
 }

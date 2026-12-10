@@ -17,6 +17,8 @@ struct ModeSection: View {
                 Picker("Format des matchs", selection: $simulation.options.bestOf) {
                     ForEach([1, 3, 5, 7], id: \.self) { Text("BO\($0)").tag($0) }
                 }
+            } else if simulation.mode == .improve {
+                NumberField(title: "Parties par adversaire", value: $simulation.improveGames)
             } else if simulation.mode != .trace {
                 NumberField(title: "Parties par duel", value: $simulation.options.games)
             }

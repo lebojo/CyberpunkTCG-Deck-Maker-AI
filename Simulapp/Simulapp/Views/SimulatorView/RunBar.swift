@@ -7,7 +7,7 @@ struct RunBar: View {
     @Environment(CardLibrary.self) private var cards
 
     private var decks: [DeckEntry] {
-        simulation.deckIds.compactMap(library.entry)
+        simulation.decks(in: library)
     }
 
     var body: some View {
@@ -17,7 +17,7 @@ struct RunBar: View {
                 LiveProgressView(snapshot: progress)
             }
             HStack(spacing: 12) {
-                RunStatusText(message: message)
+                RunStatusText(message: message, deckCount: decks.count)
                 Spacer()
                 RunResultsLink()
                 if simulation.isRunning {
@@ -46,6 +46,7 @@ struct RunStatusText: View {
     @Environment(SimulationModel.self) private var simulation
 
     let message: String?
+    let deckCount: Int
 
     var body: some View {
         switch simulation.status {
@@ -58,7 +59,7 @@ struct RunStatusText: View {
                     .foregroundStyle(.orange)
                     .lineLimit(3)
             } else {
-                Label(simulation.summary, systemImage: "sparkles")
+                Label(simulation.summary(deckCount: deckCount), systemImage: "sparkles")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
