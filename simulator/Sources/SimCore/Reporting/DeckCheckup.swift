@@ -1,7 +1,7 @@
 import Foundation
 
-public struct DeckCheckup: Sendable {
-    public struct Opponent: Sendable, Identifiable {
+public struct DeckCheckup: Sendable, Codable {
+    public struct Opponent: Sendable, Codable, Identifiable {
         public let id: Int
         public let name: String
         public let colors: String
@@ -9,7 +9,7 @@ public struct DeckCheckup: Sendable {
         public let games: Int
     }
 
-    public struct ColorGroup: Sendable, Identifiable {
+    public struct ColorGroup: Sendable, Codable, Identifiable {
         public let id: String
         public let decks: Int
         public let games: Int
@@ -17,8 +17,9 @@ public struct DeckCheckup: Sendable {
         public let margin: Double
     }
 
-    public struct Card: Sendable, Identifiable {
+    public struct Card: Sendable, Codable, Identifiable {
         public let id: Int
+        public let key: String
         public let name: String
         public let copies: Int
         public let drawnRate: Double
@@ -28,12 +29,12 @@ public struct DeckCheckup: Sendable {
         public let delta: Double?
     }
 
-    public struct Legend: Sendable, Identifiable {
+    public struct Legend: Sendable, Codable, Identifiable {
         public let id: Int
+        public let key: String
         public let name: String
         public let calledRate: Double
         public let averageCallTurn: Double?
-        public let delta: Double?
         public let goSoloRate: Double
         public let abilityUsesPerGame: Double
         public let callImpact: Double?
@@ -42,9 +43,11 @@ public struct DeckCheckup: Sendable {
         public let abilitySwingRate: Double?
     }
 
-    public struct Combo: Sendable, Identifiable {
+    public struct Combo: Sendable, Codable, Identifiable {
         public let first: Int
         public let second: Int
+        public let firstKey: String
+        public let secondKey: String
         public let firstName: String
         public let secondName: String
         public let synergy: Double
@@ -90,8 +93,10 @@ public struct DeckCheckup: Sendable {
         antiCombos = Array(pairs.filter { $0.synergy < 0 }.sorted { $0.synergy + $0.margin < $1.synergy + $1.margin }.prefix(Self.comboCount))
     }
 
-    public var weaknesses: [ColorGroup] { colorGroups.filter { $0.score < 0.5 } }
-    public var strengths: [ColorGroup] { colorGroups.filter { $0.score >= 0.5 }.reversed() }
+    public static let highlighted = 3
+
+    public var weaknesses: [ColorGroup] { Array(colorGroups.filter { $0.score < score }.prefix(Self.highlighted)) }
+    public var strengths: [ColorGroup] { Array(colorGroups.filter { $0.score > score }.reversed().prefix(Self.highlighted)) }
 
     public static func colorCode(of deck: DeckList, catalog: CardCatalog) -> String {
         let order: [CardColor] = [.yellow, .red, .blue, .green]
@@ -117,23 +122,23 @@ public struct DeckCheckup: Sendable {
     static func cards(deck: DeckList, stats: CardUsageStats, catalog: CardCatalog) -> [Card] {
         CardUsageReport.mainRows(deck: deck, stats: stats, catalog: catalog).map { row in
             let line = row.line
-            return Card(id: row.cardId, name: row.name, copies: row.copies,
+            return Card(id: row.cardId, key: catalog.data[row.cardId].key, name: row.name, copies: row.copies,
                         drawnRate: share(line.seen.games, stats.all.games) ?? 0,
                         playedRate: share(line.played.games, line.seen.games),
                         soldRate: share(line.sold.games, line.seen.games),
                         stuckRate: share(line.stuck.games, line.seen.games),
-                        delta: row.delta)
+                        delta: CardUsageReport.difference(line.early.winRate, stats.withoutRate(line.early)))
         }
+        .sorted { ($0.delta ?? -.infinity, $1.name) > ($1.delta ?? -.infinity, $0.name) }
     }
 
     static func legends(deck: DeckList, stats: CardUsageStats, catalog: CardCatalog) -> [Legend] {
         let games = max(1, stats.all.games)
         return CardUsageReport.legendRows(deck: deck, stats: stats, catalog: catalog).map { row in
             let line = row.line
-            return Legend(id: row.cardId, name: row.name,
+            return Legend(id: row.cardId, key: catalog.data[row.cardId].key, name: row.name,
                           calledRate: Double(line.called.games) / Double(games),
                           averageCallTurn: line.averageCallTurn,
-                          delta: row.delta,
                           goSoloRate: Double(line.wentSolo.games) / Double(games),
                           abilityUsesPerGame: Double(line.abilityUses) / Double(games),
                           callImpact: line.callImpact.average,
@@ -157,8 +162,8 @@ public struct DeckCheckup: Sendable {
         for (offset, first) in ids.enumerated() {
             for second in ids[(offset + 1)...] {
                 let both = stats.pair(first, second)
-                let a = stats.line(first).seen
-                let b = stats.line(second).seen
+                let a = stats.line(first).early
+                let b = stats.line(second).early
                 let cells = [
                     Cell(games: both.games, score: both.score),
                     Cell(games: a.games - both.games, score: a.score - both.score),
@@ -168,7 +173,7 @@ public struct DeckCheckup: Sendable {
                 guard cells.allSatisfy({ $0.games >= minimumComboCell }) else { continue }
                 let synergy = cells[0].rate - cells[1].rate - cells[2].rate + cells[3].rate
                 let margin = 1.96 * cells.reduce(0) { $0 + $1.variance }.squareRoot()
-                result.append(Combo(first: first, second: second, firstName: catalog.data[first].name, secondName: catalog.data[second].name, synergy: synergy, margin: margin, gamesTogether: both.games))
+                result.append(Combo(first: first, second: second, firstKey: catalog.data[first].key, secondKey: catalog.data[second].key, firstName: catalog.data[first].name, secondName: catalog.data[second].name, synergy: synergy, margin: margin, gamesTogether: both.games))
             }
         }
         return result

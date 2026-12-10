@@ -41,6 +41,11 @@ func run() async throws {
     print(report.text)
     guard runner.kind != .trace else { return }
     writeMarkdown(report.markdown, to: options.markdownPath)
+    if case .improve(let checkup) = report.result, let path = options.jsonPath {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try encoder.encode(checkup).write(to: URL(fileURLWithPath: path))
+    }
     print(String(format: "\n(%.1f s)", Date().timeIntervalSince(start)))
 }
 

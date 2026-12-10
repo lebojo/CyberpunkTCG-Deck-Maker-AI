@@ -7,6 +7,8 @@ extension Game {
             }
             players[p].hand.append(top)
             players[p].usage.seen.insert(top)
+            if players[p].usage.drawn < CardUsage.earlyCards { players[p].usage.early.insert(top) }
+            players[p].usage.drawn += 1
         }
     }
 

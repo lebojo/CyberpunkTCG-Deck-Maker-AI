@@ -22,6 +22,7 @@ public enum OptionParser {
       --trace  : affiche le déroulé d'une seule partie
       --card-stats : stats par carte (piochée, jouée, bloquée en main, win rate associé) pour chaque deck, en duel, matrice ou gauntlet
       --gauntlet : le 1er deck affronte chacun des autres, sans les duels des autres entre eux
+      --json fichier.json : avec --improve, écrit aussi le bilan au format JSON
       --improve : bilan du 1er deck contre tous les autres (forces et faiblesses par couleurs, cartes, Légendes, combos) ; 20 parties par adversaire si --games n'est pas donné. Champ conseillé : Optimization/tools/improve.sh deck.txt
       --coverage : liste les cartes qui ont un effet codé et celles qui restent à coder (aucun deck nécessaire)
       --no-live : désactive l'affichage en direct
@@ -43,6 +44,9 @@ public enum OptionParser {
             case "--bo":
                 guard let value = iterator.next(), let bestOf = Int(value), bestOf > 0, bestOf % 2 == 1 else { throw OptionError.usage("--bo attend un entier impair (1, 3, 5)") }
                 options.bestOf = bestOf
+            case "--json":
+                guard let value = iterator.next() else { throw OptionError.usage("--json attend un chemin de fichier .json") }
+                options.jsonPath = NSString(string: value).expandingTildeInPath
             case "--md":
                 guard let value = iterator.next() else { throw OptionError.usage("--md attend un chemin de fichier .md") }
                 options.markdownPath = NSString(string: value).expandingTildeInPath

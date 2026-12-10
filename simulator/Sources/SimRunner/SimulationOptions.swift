@@ -9,6 +9,7 @@ public struct SimulationOptions: Sendable, Equatable {
     public var tournaments = 0
     public var bestOf = 3
     public var markdownPath: String?
+    public var jsonPath: String?
     public var depth = SearchConfig.defaultDepth
     public var workers = ProcessInfo.processInfo.activeProcessorCount
     public var coverage = false

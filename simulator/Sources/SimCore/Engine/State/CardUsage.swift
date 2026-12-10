@@ -44,7 +44,11 @@ public struct CardBits: Sendable, Equatable {
 }
 
 public struct CardUsage: Sendable, Equatable {
+    public static let earlyCards = 10
+
     public internal(set) var seen = CardBits()
+    public internal(set) var early = CardBits()
+    var drawn = 0
     public internal(set) var played = CardBits()
     public internal(set) var sold = CardBits()
     public internal(set) var called = CardBits()

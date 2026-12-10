@@ -40,6 +40,7 @@ public struct ImpactTally: Sendable, Equatable {
 
 public struct CardLine: Sendable, Equatable {
     public internal(set) var seen = CardTally()
+    public internal(set) var early = CardTally()
     public internal(set) var played = CardTally()
     public internal(set) var sold = CardTally()
     public internal(set) var stuck = CardTally()
@@ -54,6 +55,7 @@ public struct CardLine: Sendable, Equatable {
 
     mutating func merge(_ other: CardLine) {
         seen.merge(other.seen)
+        early.merge(other.early)
         played.merge(other.played)
         sold.merge(other.sold)
         stuck.merge(other.stuck)
@@ -75,11 +77,12 @@ public struct CardUsageStats: Sendable, Equatable {
 
     mutating func add(_ usage: CardUsage, score: Double) {
         all.add(score)
-        let seen = usage.seen.members
-        for (offset, first) in seen.enumerated() {
-            for second in seen[(offset + 1)...] { pairs[Self.pairKey(first, second), default: CardTally()].add(score) }
+        let early = usage.early.members
+        for (offset, first) in early.enumerated() {
+            cards[first, default: CardLine()].early.add(score)
+            for second in early[(offset + 1)...] { pairs[Self.pairKey(first, second), default: CardTally()].add(score) }
         }
-        for id in seen {
+        for id in usage.seen.members {
             cards[id, default: CardLine()].seen.add(score)
             if usage.played.contains(id) {
                 cards[id, default: CardLine()].played.add(score)
