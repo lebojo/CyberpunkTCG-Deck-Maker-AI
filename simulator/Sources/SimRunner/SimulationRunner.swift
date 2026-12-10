@@ -7,6 +7,7 @@ public enum SimulationKind: Sendable, Equatable {
     case duel
     case gauntlet
     case matrix
+    case improve
 }
 
 public enum SimulationResult: Sendable {
@@ -15,6 +16,7 @@ public enum SimulationResult: Sendable {
     case duel(DuelStats)
     case gauntlet(duels: [DuelStats])
     case matrix(scores: [[Double?]])
+    case improve(DeckCheckup)
 }
 
 public struct DeckCardStats: Sendable {
@@ -44,6 +46,7 @@ public struct SimulationRunner: Sendable {
     public var kind: SimulationKind {
         if options.trace { return .trace }
         if options.tournaments > 0 { return .tournament }
+        if options.improve { return .improve }
         if decks.count == 2 { return .duel }
         return options.gauntlet ? .gauntlet : .matrix
     }
@@ -51,7 +54,7 @@ public struct SimulationRunner: Sendable {
     var names: [String] { decks.map(\.name) }
 
     var pairs: [(Int, Int)] {
-        if kind == .gauntlet { return decks.indices.dropFirst().map { (0, $0) } }
+        if kind == .gauntlet || kind == .improve { return decks.indices.dropFirst().map { (0, $0) } }
         return decks.indices.flatMap { i in decks.indices.filter { i < $0 }.map { (i, $0) } }
     }
 
@@ -63,7 +66,7 @@ public struct SimulationRunner: Sendable {
             return ProgressTracker(mode: .tournament(count: options.tournaments), deckNames: names)
         case .duel:
             return ProgressTracker(mode: .duel(games: options.games), deckNames: names)
-        case .gauntlet, .matrix:
+        case .gauntlet, .matrix, .improve:
             return ProgressTracker(mode: .matrix(duels: pairs.count, gamesPerDuel: options.games), deckNames: names)
         }
     }
@@ -74,7 +77,7 @@ public struct SimulationRunner: Sendable {
         case .trace: report = runTrace()
         case .tournament: report = await runTournament(tracker: tracker)
         case .duel: report = await runDuel(tracker: tracker)
-        case .gauntlet, .matrix: report = try await runPairs(tracker: tracker)
+        case .gauntlet, .matrix, .improve: report = try await runPairs(tracker: tracker)
         }
         try Task.checkCancellation()
         return report
@@ -121,6 +124,10 @@ public struct SimulationRunner: Sendable {
             duels.append(stats)
             cards[i].merge(stats.cardsA)
             cards[j].merge(stats.cardsB)
+        }
+        if kind == .improve {
+            let checkup = DeckCheckup(deck: decks[0], opponents: Array(decks.dropFirst()), duels: duels, catalog: catalog)
+            return SimulationReport(decks: decks, text: DeckCheckupReport.text(checkup), markdown: DeckCheckupReport.markdown(checkup), result: .improve(checkup), cardStats: [DeckCardStats(deck: decks[0], stats: cards[0])])
         }
         let gauntlet = kind == .gauntlet
         let indices = options.cardStats ? (gauntlet ? [0] : Array(decks.indices)) : []

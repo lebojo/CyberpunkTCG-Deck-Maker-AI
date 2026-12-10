@@ -101,6 +101,7 @@ extension Game {
         guard listenersInPlay.contains(.gigWouldBeStolen) || !players[rival].flags.delayedTriggers.isEmpty else { return false }
         var trial = self
         trial.tracing = false
+        trial.measuresLegendImpact = false
         trial.detachHumanSeat()
         return trial.gigIsProtected(rival, gig: gig, attackerUid: attackerUid)
     }

@@ -126,6 +126,7 @@ public enum Simulator {
         let gameSeed = seed &+ UInt64(index) &* 0x9E37_79B9_7F4A_7C15
         let first = index % 2
         var game = Game(catalog: catalog, decks: decks, seed: gameSeed, firstPlayer: first, tracing: tracing, policies: [policy, policyB ?? policy], human: nil)
+        game.measuresLegendImpact = true
         game.playGame()
         let summary: GameSummary
         switch game.outcome {

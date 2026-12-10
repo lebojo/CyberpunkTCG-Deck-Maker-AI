@@ -121,10 +121,14 @@ extension Game {
     mutating func activate(_ p: Int, _ use: AbilityUse, subject: QuerySubject = .none) -> Bool {
         guard sourceIsAvailable(p, use) else { return false }
         let card = implementation(use.cardId)
+        let before = catalog.data[use.cardId].kind == .legend ? legendImpactBaseline(p) : nil
         let done = withContext(use.cardId, owner: p, at: use.source.location, subject: subject) { context in
             card.activate(use.option, in: &context)
         }
-        if done { note("P\(p) uses \(name(use.cardId))") }
+        if done {
+            note("P\(p) uses \(name(use.cardId))")
+            if catalog.data[use.cardId].kind == .legend { recordLegendAction(p, cardId: use.cardId, kind: .ability, before: before) }
+        }
         return done
     }
 

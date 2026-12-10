@@ -23,6 +23,7 @@ public struct Game: Sendable {
     var nextUid = 1
     var log: TraceLog?
     var tracing: Bool
+    var measuresLegendImpact = false
     var skipReadyOnce = SidePair(false, false)
     var policyStore: PolicyStore
     var policies: SidePair<Policy> {

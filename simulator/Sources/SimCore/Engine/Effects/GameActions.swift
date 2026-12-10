@@ -320,6 +320,7 @@ public extension EffectContext {
         for mode in 0..<count {
             var trial = self
             trial.game.tracing = false
+            trial.game.measuresLegendImpact = false
             trial.game.detachHumanSeat()
             apply(mode, &trial)
             let score = trial.game.evaluate(decider)

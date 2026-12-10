@@ -15,8 +15,11 @@ public struct SimulationOptions: Sendable, Equatable {
     public var live = true
     public var cardStats = false
     public var gauntlet = false
+    public var improve = false
     public var tweaksA: AITweaks = .standard
     public var tweaksB: AITweaks = .standard
+
+    public static let improveGames = 20
 
     public init() {}
 

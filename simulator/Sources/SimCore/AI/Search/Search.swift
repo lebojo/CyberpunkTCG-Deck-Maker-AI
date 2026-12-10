@@ -77,6 +77,7 @@ extension Game {
         world.rng = SplitMix64(seed: rng.next())
         world.policies = simulatedPolicies(for: me)
         world.tracing = false
+        world.measuresLegendImpact = false
         world.players[me].deck.shuffle(using: &world.rng)
         let rival = 1 - me
         let known = knownHandCards(of: rival)

@@ -22,6 +22,7 @@ public enum OptionParser {
       --trace  : affiche le déroulé d'une seule partie
       --card-stats : stats par carte (piochée, jouée, bloquée en main, win rate associé) pour chaque deck, en duel, matrice ou gauntlet
       --gauntlet : le 1er deck affronte chacun des autres, sans les duels des autres entre eux
+      --improve : bilan du 1er deck contre tous les autres (forces et faiblesses par couleurs, cartes, Légendes, combos) ; 20 parties par adversaire si --games n'est pas donné. Champ conseillé : Optimization/tools/improve.sh deck.txt
       --coverage : liste les cartes qui ont un effet codé et celles qui restent à coder (aucun deck nécessaire)
       --no-live : désactive l'affichage en direct
       --reference-b : le 2e deck (en duel) ou chaque adversaire (en gauntlet) joue avec l'IA de référence (sans les améliorations), le 1er avec l'IA standard, même profondeur
@@ -54,6 +55,7 @@ public enum OptionParser {
             case "--coverage": options.coverage = true
             case "--card-stats": options.cardStats = true
             case "--gauntlet": options.gauntlet = true
+            case "--improve": options.improve = true
             case "--no-live": options.live = false
             case "--reference-b": options.tweaksB = .none
             case "--tweaks-a": options.tweaksA = try tweaks(iterator.next(), "--tweaks-a")
@@ -68,6 +70,7 @@ public enum OptionParser {
             }
         }
         guard options.coverage || options.deckPaths.count >= 2 else { throw OptionError.usage(usage) }
+        if options.improve && !arguments.contains("--games") { options.games = SimulationOptions.improveGames }
         try validateCombinations(options, deckCount: options.deckPaths.count)
         return options
     }
@@ -78,6 +81,9 @@ public enum OptionParser {
         }
         if !options.isSymmetric && (options.tournaments > 0 || (deckCount > 2 && !options.gauntlet)) {
             throw OptionError.usage("deux IA différentes (--reference-b, --tweaks-a, --tweaks-b) : seulement en duel, gauntlet ou --trace")
+        }
+        if options.improve && (options.tournaments > 0 || options.trace || options.gauntlet) {
+            throw OptionError.usage("--improve est incompatible avec --tournaments, --trace et --gauntlet")
         }
         if options.gauntlet && (options.tournaments > 0 || options.trace) {
             throw OptionError.usage("--gauntlet est incompatible avec --tournaments et --trace")

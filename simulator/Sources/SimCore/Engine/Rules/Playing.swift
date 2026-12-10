@@ -107,6 +107,7 @@ extension Game {
     }
 
     mutating func callLegend(_ p: Int, _ slot: Int, free: Bool) {
+        let before = legendImpactBaseline(p)
         if !free {
             guard availableMana(p) >= 1, pay(p, 1) else { return }
         }
@@ -119,6 +120,16 @@ extension Game {
         let event = GameEvent.calledAsLegend(slot: slot)
         send(event, to: id, owner: p, at: .legend(slot: slot), relation: .itself)
         broadcast(event, to: p, subject: .legend(slot: slot), includeSubject: false)
+        recordLegendAction(p, cardId: id, kind: .call, before: before)
+    }
+
+    func legendImpactBaseline(_ p: Int) -> Double? {
+        measuresLegendImpact ? learnedWinProbability(p) : nil
+    }
+
+    mutating func recordLegendAction(_ p: Int, cardId: Int, kind: CardUsage.LegendAction.Kind, before: Double?) {
+        let impact = before.flatMap { start in learnedWinProbability(p).map { $0 - start } }
+        players[p].usage.legendActions.append(CardUsage.LegendAction(cardId: cardId, kind: kind, impact: isOver ? nil : impact))
     }
 
     func goSoloCost(_ p: Int, slot: Int) -> Int? {
@@ -141,6 +152,7 @@ extension Game {
         guard players[p].legends.indices.contains(slot), players[p].legends[slot].faceUp else { return }
         let cardId = players[p].legends[slot].cardId
         guard let cost = goSoloCost(p, slot: slot), cost <= availableMana(p) else { return }
+        let before = legendImpactBaseline(p)
         var remaining = cost
         if remaining > 0, !players[p].legends[slot].spent {
             spendLegend(p, slot)
@@ -157,6 +169,7 @@ extension Game {
         players[p].field.append(fieldUnit)
         note("P\(p) goes solo with \(name(legend.cardId))")
         broadcast(.played(cardId: legend.cardId, location: .field(uid: uid)), to: p, subject: .field(uid: uid))
+        recordLegendAction(p, cardId: legend.cardId, kind: .goSolo, before: before)
     }
 
     mutating func consumePendingDiscounts(_ p: Int, for kind: CardKind) {

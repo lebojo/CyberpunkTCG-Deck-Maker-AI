@@ -49,10 +49,23 @@ public struct CardUsage: Sendable, Equatable {
     public internal(set) var sold = CardBits()
     public internal(set) var called = CardBits()
     public internal(set) var calls: [Call] = []
+    public internal(set) var legendActions: [LegendAction] = []
 
     public struct Call: Sendable, Equatable {
         public let cardId: Int
         public let turn: Int
+    }
+
+    public struct LegendAction: Sendable, Equatable {
+        public enum Kind: Sendable, Equatable {
+            case call
+            case ability
+            case goSolo
+        }
+
+        public let cardId: Int
+        public let kind: Kind
+        public let impact: Double?
     }
 
     public init() {}
