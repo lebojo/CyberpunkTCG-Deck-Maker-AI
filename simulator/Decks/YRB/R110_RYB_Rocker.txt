@@ -1,0 +1,25 @@
+# Name: R110 RYB Rocker
+# Source: recent
+
+# Legends
+1x 003 Johnny Silverhand — Rocking Renegade
+1x 037 Kerry Eurodyne — Axe, Attitude, Audience
+1x 012 V — Corporate Exile
+
+# Main Deck
+3x 065 Afterparty at Lizzie's
+3x 131 Chrome Reverie
+1x 031 Detonate
+3x 128 Dying Night — V's Pistol
+2x 132 Floor It
+3x 033 Industrial Assembly
+3x 011 Johnny Silverhand — Never Stop Fighting
+3x 012 Kerry Eurodyne — The Last Rockerboy
+2x 013 La Llorona — Ghost of the Past
+1x 117 Lizzy Wizzy — Delicate Weapon
+3x 025 Mantis Blades
+2x 122 Mox Inciters
+3x 136 Reboot Optics
+3x 052 Rockn' Rockerboy
+2x 020 V — Roamer of the Badlands
+3x 064 Zetatech Faceplate

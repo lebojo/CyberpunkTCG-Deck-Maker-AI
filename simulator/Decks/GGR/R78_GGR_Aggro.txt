@@ -1,0 +1,25 @@
+# Name: R78 GGR Aggro
+# Source: recent
+
+# Legends
+1x 073 Jackie Welles — Mama's Favorite
+1x 074 Padre — Man of the Cross
+1x 005a V — Streetkid
+
+# Main Deck
+3x 098 (Don't Fear) The Reaper
+2x 076 Corpo Security
+3x 033 Industrial Assembly
+3x 011 Johnny Silverhand — Never Stop Fighting
+3x 025 Mantis Blades
+3x 080 MaxTac AV
+2x 082 MaxTac Squadron
+3x 100 Memory Relapse
+2x 014 Meredith Stout — Stone Cold Corpo
+3x 093 Overwatch — Panam's Gift
+3x 101 Peace Offering
+3x 086 Pepe Najarro — Working Doubles
+1x 088 Sandayu Oda — Hanako's Guardian
+3x 095 Sandevistan
+1x 026 Satori — Sword of Saburo
+2x 105 Wild in the Streets

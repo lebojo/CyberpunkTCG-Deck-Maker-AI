@@ -1,0 +1,25 @@
+# Name: Rogue AI
+# Source: meta
+
+# Legends
+1x 073 Jackie Welles — Mama's Favorite
+1x 074 Padre — Man of the Cross
+1x 005a V — Streetkid
+
+# Main Deck
+2x 076 Corpo Security
+3x 011 Johnny Silverhand — Never Stop Fighting
+2x 013 La Llorona — Ghost of the Past
+2x 080 MaxTac AV
+2x 082 MaxTac Squadron
+3x 014 Meredith Stout — Stone Cold Corpo
+3x 025 Mantis Blades
+2x 093 Overwatch — Panam's Gift
+2x 094 Riot Shield
+3x 095 Sandevistan
+3x 026 Satori — Sword of Saburo
+3x 098 (Don't Fear) The Reaper
+2x 099 Fool on the Hill
+3x 100 Memory Relapse
+2x 101 Peace Offering
+3x 105 Wild in the Streets

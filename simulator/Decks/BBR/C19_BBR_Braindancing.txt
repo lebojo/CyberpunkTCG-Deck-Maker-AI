@@ -2,24 +2,23 @@
 # Source: community
 
 # Legends
-1x 000 Alt Cunningham — Soulkiller Architect
-1x 000 Judy Álvarez — Braindance Maestro
-1x 000 V — Streetkid
+1x 106 Alt Cunningham — Soulkiller Architect
+1x 108 Judy Álvarez — Braindance Maestro
+1x 005a V — Streetkid
 
 # Main Deck
-2x 000 Jacked-In Voodoo Boy
-3x 000 Mox Inciters
-2x 000 Lizzy Wizzy — Delicate Weapon
-2x 000 Maman Brigitte — Spirit of Death
-2x 000 MT0D12 Flathead
-3x 000 Mantis Blades
-3x 000 Dying Night — V's Pistol
-3x 000 Floor It
-3x 000 Trust No One
-2x 000 Reboot Optics
-3x 000 Three Mouths, One Desire
-3x 000 Chrome Reverie
-2x 000 Nocturne OP55 N1
-3x 000 Pyramid Song
-2x 000 Shattered Memories
-2x 000 Towerfall
+3x 131 Chrome Reverie
+3x 128 Dying Night — V's Pistol
+2x 132 Floor It
+3x 115 Jacked-In Voodoo Boy
+3x 133 Les Élémens
+3x 117 Lizzy Wizzy — Delicate Weapon
+2x 015 MT0D12 Flathead
+2x 118 Maman Brigitte — Spirit of Death
+3x 025 Mantis Blades
+3x 134 Nocturne OP55 N1
+3x 135 Pyramid Song
+2x 125 Rita Wheeler — No Stupid Questions
+3x 137 Three Mouths, One Desire
+2x 138 Towerfall
+3x 139 Trust No One

@@ -1,0 +1,30 @@
+# Name: R85 Heist Upgrade
+# Source: recent
+
+# Legends
+1x 011 Jackie Welles — Pour One Out For Me
+1x 039 River Ward — Detective on the Hunt
+1x 012 V — Corporate Exile
+
+# Main Deck
+2x 065 Afterparty at Lizzie's
+2x 112 Delamain Cab
+2x 002 Dexter DeShawn — One Last Chance
+3x 128 Dying Night — V's Pistol
+3x 113 Evelyn Parker — Scheming Siren
+3x 132 Floor It
+2x 061 Kiroshi Optics
+1x 117 Lizzy Wizzy — Delicate Weapon
+2x 015 MT0D12 Flathead
+3x 062 Mandibular Upgrade
+1x 134 Nocturne OP55 N1
+2x 051 Offduty Malfini
+1x 123 Placide — Voodoo Sentinel
+1x 124 Psycho Squad
+2x 053 Secondhand Bombus
+2x 055 T-Bug — Amateur Philosopher
+2x 130 Tetratronic Rippler
+1x 070 The Heist
+1x 138 Towerfall
+1x 139 Trust No One
+3x 064 Zetatech Faceplate

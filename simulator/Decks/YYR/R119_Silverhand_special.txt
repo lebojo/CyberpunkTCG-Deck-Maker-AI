@@ -1,0 +1,29 @@
+# Name: R119 Silverhand special
+# Source: recent
+
+# Legends
+1x 003 Johnny Silverhand — Rocking Renegade
+1x 037 Kerry Eurodyne — Axe, Attitude, Audience
+1x 040 Rogue Amendiares — Preem Solo
+
+# Main Deck
+3x 059 Adrenaline Converter
+2x 065 Afterparty at Lizzie's
+3x 027 All is Lost
+1x 042 Alt Cunningham — Mother of Daemons
+1x 008 Chrome Fang
+2x 067 Cyberpsychosis
+2x 031 Detonate
+2x 060 Gorilla Arms
+3x 011 Johnny Silverhand — Never Stop Fighting
+1x 012 Kerry Eurodyne — The Last Rockerboy
+3x 068 Live with the Aftermath
+3x 062 Mandibular Upgrade
+1x 025 Mantis Blades
+3x 052 Rockn' Rockerboy
+3x 069 Safety Override
+3x 026 Satori — Sword of Saburo
+2x 053 Secondhand Bombus
+3x 019 Swordwise Huscle
+1x 058 Viktor Vektor — You Might Feel a Little Pinch
+2x 064 Zetatech Faceplate

@@ -1,0 +1,26 @@
+# Name: R141 TR4UM4_T34M
+# Source: recent
+
+# Legends
+1x 072 Hanako Arasaka — Daughter of the Emperor
+1x 039 River Ward — Detective on the Hunt
+1x 001 Viktor Vektor — Sit Down and Relax
+
+# Main Deck
+3x 059 Adrenaline Converter
+2x 043 Augmented Negotiators
+3x 066 Bootleg Black Sapphire Show
+3x 076 Corpo Security
+2x 097 Corporate Surveillance
+2x 002 Dexter DeShawn — One Last Chance
+2x 077 Emergency Atlus
+2x 060 Gorilla Arms
+2x 068 Live with the Aftermath
+2x 080 MaxTac AV
+2x 100 Memory Relapse
+2x 083 Nadia — Fighting Through Grief
+3x 094 Riot Shield
+3x 069 Safety Override
+3x 056 Trauma Team Operatives
+2x 104 We Gotta Live Together
+2x 064 Zetatech Faceplate

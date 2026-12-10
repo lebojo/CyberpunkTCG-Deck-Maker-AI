@@ -2,23 +2,23 @@
 # Source: community
 
 # Legends
-1x 000 Jackie Welles — Pour One Out For Me
-1x 000 Judy Álvarez — Braindance Maestro
-1x 000 V — Streetkid
+1x 011 Jackie Welles — Pour One Out For Me
+1x 108 Judy Álvarez — Braindance Maestro
+1x 005a V — Streetkid
 
 # Main Deck
-3x 000 Jacked-In Voodoo Boy
-3x 000 Meredith Stout — Stone Cold Corpo
-2x 000 Rita Wheeler — No Stupid Questions
-3x 000 Lizzy Wizzy — Delicate Weapon
-2x 000 MT0D12 Flathead
-2x 000 Modded Kusanagi
-2x 000 Placide — Voodoo Sentinel
-3x 000 Trust No One
-3x 000 Three Mouths, One Desire
-3x 000 Chrome Reverie
-3x 000 Nocturne OP55 N1
-3x 000 Pyramid Song
-3x 000 Shattered Memories
-3x 000 Les Élémens
-2x 000 Towerfall
+3x 131 Chrome Reverie
+3x 115 Jacked-In Voodoo Boy
+3x 133 Les Élémens
+3x 117 Lizzy Wizzy — Delicate Weapon
+2x 015 MT0D12 Flathead
+3x 014 Meredith Stout — Stone Cold Corpo
+1x 120 Modded Kusanagi
+3x 134 Nocturne OP55 N1
+2x 123 Placide — Voodoo Sentinel
+3x 135 Pyramid Song
+3x 125 Rita Wheeler — No Stupid Questions
+3x 035 Shattered Memories
+3x 137 Three Mouths, One Desire
+2x 138 Towerfall
+3x 139 Trust No One

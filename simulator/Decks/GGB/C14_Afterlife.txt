@@ -2,23 +2,23 @@
 # Source: community
 
 # Legends
-1x 000 Goro Takemura — Vengeful Bodyguard
-1x 000 Panam Palmer — Nomad Cavalry
-1x 000 V — Corporate Exile
+1x 071 Goro Takemura — Vengeful Bodyguard
+1x 075 Panam Palmer — Nomad Cavalry
+1x 012 V — Corporate Exile
 
 # Main Deck
-3x 000 Corpo Security
-3x 000 MaxTac Squadron
-2x 000 Maelstrom Zealots
-3x 000 Pepe Najarro — Working Doubles
-3x 000 Rogue Amendiares — Queen of the Afterlife
-2x 000 Panam Palmer — Strength Through Family
-3x 000 Dying Night — V's Pistol
-3x 000 NetWatch Netdriver
-3x 000 Sandevistan
-3x 000 Overwatch — Panam's Gift
-3x 000 Peace Offering
-2x 000 Corporate Surveillance
-3x 000 Nocturne OP55 N1
-2x 000 Wild in the Streets
-2x 000 (Don't Fear) The Reaper
+2x 098 (Don't Fear) The Reaper
+2x 076 Corpo Security
+2x 097 Corporate Surveillance
+3x 128 Dying Night — V's Pistol
+2x 079 Maelstrom Zealots
+3x 082 MaxTac Squadron
+3x 129 NetWatch Netdriver
+3x 134 Nocturne OP55 N1
+3x 093 Overwatch — Panam's Gift
+3x 085 Panam Palmer — Strength Through Family
+3x 101 Peace Offering
+3x 086 Pepe Najarro — Working Doubles
+3x 126 Rogue Amendiares — Queen of the Afterlife
+3x 095 Sandevistan
+2x 105 Wild in the Streets

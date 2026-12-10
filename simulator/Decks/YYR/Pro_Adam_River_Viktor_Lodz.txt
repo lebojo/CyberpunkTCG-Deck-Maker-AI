@@ -1,0 +1,26 @@
+# Name: YYR Smasher River Viktor - xing1992 1st Lodz 29-11-2026 (39 j., 7-0-2)
+# Source: https://nightcitytracker.com/tournament/7055/basestack-cyberpunk-tcg-night-city-showdown-w-basestack-lodz/player/54862/deck
+
+# Legends
+1x 001 Adam Smasher — Ender of Legends
+1x 039 River Ward — Detective on the Hunt
+1x 001 Viktor Vektor — Sit Down and Relax
+
+# Main Deck
+2x 006 6th Street Recruits
+3x 059 Adrenaline Converter
+3x 066 Bootleg Black Sapphire Show
+2x 002 Dexter DeShawn — One Last Chance
+1x 047 Heywood Ripperdoc
+3x 011 Johnny Silverhand — Never Stop Fighting
+3x 068 Live with the Aftermath
+3x 062 Mandibular Upgrade
+3x 025 Mantis Blades
+2x 050 MaxTac Suppression Team
+2x 014 Meredith Stout — Stone Cold Corpo
+1x 016 Royce — Don't Call Me Simon
+2x 069 Safety Override
+3x 026 Satori — Sword of Saburo
+2x 053 Secondhand Bombus
+2x 054 Sketchy Ripper
+3x 064 Zetatech Faceplate

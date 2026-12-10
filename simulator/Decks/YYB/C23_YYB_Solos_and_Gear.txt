@@ -2,27 +2,27 @@
 # Source: community
 
 # Legends
-1x 000 River Ward — Detective on the Hunt
-1x 000 V — Corporate Exile
-1x 000 Rogue Amendiares — Preem Solo
+1x 039 River Ward — Detective on the Hunt
+1x 040 Rogue Amendiares — Preem Solo
+1x 012 V — Corporate Exile
 
 # Main Deck
-3x 000 Secondhand Bombus
-2x 000 Augmented Negotiators
-2x 000 Offduty Malfini
-1x 000 MaxTac Suppression Team
-2x 000 Heywood Ripperdoc
-1x 000 Alt Cunningham — Mother of Daemons
-2x 000 Placide — Voodoo Sentinel
-2x 000 Mandibular Upgrade
-1x 000 Tetratronic Rippler
-3x 000 Adrenaline Converter
-2x 000 Dying Night — V's Pistol
-3x 000 Zetatech Faceplate
-3x 000 Gorilla Arms
-1x 000 Floor It
-3x 000 Safety Override
-1x 000 Chrome Reverie
-2x 000 Live with the Aftermath
-3x 000 Nocturne OP55 N1
-3x 000 Bootleg Black Sapphire Show
+3x 059 Adrenaline Converter
+1x 042 Alt Cunningham — Mother of Daemons
+1x 066 Bootleg Black Sapphire Show
+2x 002 Dexter DeShawn — One Last Chance
+2x 128 Dying Night — V's Pistol
+1x 132 Floor It
+3x 060 Gorilla Arms
+2x 046 Hanako Arasaka — In a Gilded Cage
+1x 047 Heywood Ripperdoc
+3x 068 Live with the Aftermath
+3x 062 Mandibular Upgrade
+2x 050 MaxTac Suppression Team
+3x 134 Nocturne OP55 N1
+1x 051 Offduty Malfini
+2x 052 Rockn' Rockerboy
+3x 069 Safety Override
+3x 053 Secondhand Bombus
+1x 130 Tetratronic Rippler
+3x 064 Zetatech Faceplate

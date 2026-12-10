@@ -1,0 +1,30 @@
+# Name: ggr_hj_dex
+
+# Legends
+1x 072 Hanako Arasaka — Daughter of the Emperor
+1x 073 Jackie Welles — Mama's Favorite
+1x 002 Dexter DeShawn — Off the Grid
+
+# Main Deck
+1x 006 6th Street Recruits
+1x 023 Arasaka Emergency Radioport
+2x 076 Corpo Security
+2x 031 Detonate
+3x 077 Emergency Atlus
+1x 078 Field Operator
+1x 017 Goro Takemura — Losing His Way
+3x 011 Johnny Silverhand — Never Stop Fighting
+1x 013 La Llorona — Ghost of the Past
+3x 025 Mantis Blades
+1x 080 MaxTac AV
+3x 100 Memory Relapse
+2x 014 Meredith Stout — Stone Cold Corpo
+2x 093 Overwatch — Panam's Gift
+1x 086 Pepe Najarro — Working Doubles
+2x 094 Riot Shield
+1x 016 Royce — Don't Call Me Simon
+2x 095 Sandevistan
+2x 026 Satori — Sword of Saburo
+1x 035 Shattered Memories
+2x 103 Take Control
+3x 091 Valentino Street Racer

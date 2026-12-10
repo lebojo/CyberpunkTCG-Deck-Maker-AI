@@ -1,0 +1,28 @@
+# Name: R76 RareTotem's YYR Deck Updated 12.03.26
+# Source: recent
+
+# Legends
+1x 001 Adam Smasher — Ender of Legends
+1x 039 River Ward — Detective on the Hunt
+1x 001 Viktor Vektor — Sit Down and Relax
+
+# Main Deck
+2x 006 6th Street Recruits
+3x 059 Adrenaline Converter
+1x 023 Arasaka Emergency Radioport
+3x 066 Bootleg Black Sapphire Show
+2x 067 Cyberpsychosis
+2x 002 Dexter DeShawn — One Last Chance
+1x 060 Gorilla Arms
+1x 047 Heywood Ripperdoc
+3x 011 Johnny Silverhand — Never Stop Fighting
+3x 068 Live with the Aftermath
+3x 062 Mandibular Upgrade
+3x 025 Mantis Blades
+2x 014 Meredith Stout — Stone Cold Corpo
+1x 051 Offduty Malfini
+1x 016 Royce — Don't Call Me Simon
+3x 026 Satori — Sword of Saburo
+2x 053 Secondhand Bombus
+1x 054 Sketchy Ripper
+3x 064 Zetatech Faceplate

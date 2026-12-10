@@ -1,0 +1,29 @@
+# Name: R179 New Deck
+# Source: recent
+
+# Legends
+1x 038 Muamar Reyes — El Capitán
+1x 039 River Ward — Detective on the Hunt
+1x 040 Rogue Amendiares — Preem Solo
+
+# Main Deck
+2x 041 Adam Smasher — Metal Over Meat
+3x 059 Adrenaline Converter
+3x 065 Afterparty at Lizzie's
+3x 042 Alt Cunningham — Mother of Daemons
+2x 043 Augmented Negotiators
+2x 066 Bootleg Black Sapphire Show
+2x 044 Caliber — Totentanz's Top Dog
+2x 067 Cyberpsychosis
+3x 060 Gorilla Arms
+3x 046 Hanako Arasaka — In a Gilded Cage
+3x 061 Kiroshi Optics
+3x 068 Live with the Aftermath
+3x 062 Mandibular Upgrade
+2x 069 Safety Override
+3x 053 Secondhand Bombus
+3x 070 The Heist
+1x 063 The Relic — Experimental Biochip
+3x 056 Trauma Team Operatives
+1x 058 Viktor Vektor — You Might Feel a Little Pinch
+3x 064 Zetatech Faceplate

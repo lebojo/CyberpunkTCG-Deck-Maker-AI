@@ -1,0 +1,25 @@
+# Name: R174 GGR Turbo//Aggro res
+# Source: recent
+
+# Legends
+1x 073 Jackie Welles — Mama's Favorite
+1x 074 Padre — Man of the Cross
+1x 005a V — Streetkid
+
+# Main Deck
+3x 098 (Don't Fear) The Reaper
+3x 076 Corpo Security
+2x 011 Johnny Silverhand — Never Stop Fighting
+3x 025 Mantis Blades
+3x 080 MaxTac AV
+3x 082 MaxTac Squadron
+3x 100 Memory Relapse
+3x 093 Overwatch — Panam's Gift
+3x 101 Peace Offering
+2x 086 Pepe Najarro — Working Doubles
+2x 094 Riot Shield
+2x 095 Sandevistan
+3x 026 Satori — Sword of Saburo
+2x 091 Valentino Street Racer
+2x 104 We Gotta Live Together
+2x 105 Wild in the Streets

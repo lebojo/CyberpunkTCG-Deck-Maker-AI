@@ -1,0 +1,26 @@
+# Name: R161 GGY Aggro
+# Source: recent
+
+# Legends
+1x 012 Goro Takemura — Hands Unclean
+1x 073 Jackie Welles — Mama's Favorite
+1x 038 Muamar Reyes — El Capitán
+
+# Main Deck
+3x 098 (Don't Fear) The Reaper
+3x 065 Afterparty at Lizzie's
+2x 043 Augmented Negotiators
+2x 076 Corpo Security
+3x 002 Dexter DeShawn — One Last Chance
+2x 048 Jackie Welles — Ride or Die Choom
+1x 080 MaxTac AV
+3x 082 MaxTac Squadron
+2x 050 MaxTac Suppression Team
+3x 100 Memory Relapse
+1x 051 Offduty Malfini
+3x 093 Overwatch — Panam's Gift
+2x 094 Riot Shield
+3x 095 Sandevistan
+2x 103 Take Control
+2x 105 Wild in the Streets
+3x 064 Zetatech Faceplate

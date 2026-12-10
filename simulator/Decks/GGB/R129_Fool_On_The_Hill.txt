@@ -1,0 +1,27 @@
+# Name: R129 Fool On The Hill
+# Source: recent
+
+# Legends
+1x 073 Jackie Welles — Mama's Favorite
+1x 074 Padre — Man of the Cross
+1x 012 V — Corporate Exile
+
+# Main Deck
+3x 098 (Don't Fear) The Reaper
+2x 076 Corpo Security
+3x 128 Dying Night — V's Pistol
+1x 078 Field Operator
+2x 099 Fool on the Hill
+2x 080 MaxTac AV
+3x 129 NetWatch Netdriver
+3x 134 Nocturne OP55 N1
+1x 093 Overwatch — Panam's Gift
+2x 085 Panam Palmer — Strength Through Family
+3x 101 Peace Offering
+3x 086 Pepe Najarro — Working Doubles
+2x 124 Psycho Squad
+2x 094 Riot Shield
+1x 126 Rogue Amendiares — Queen of the Afterlife
+2x 095 Sandevistan
+2x 089 Saul Bright — Stormrider
+3x 102 Synapse Burnout

@@ -1,0 +1,25 @@
+# Name: R193 PANAM [GYR]
+# Source: recent
+
+# Legends
+1x 001 Adam Smasher — Ender of Legends
+1x 075 Panam Palmer — Nomad Cavalry
+1x 039 River Ward — Detective on the Hunt
+
+# Main Deck
+3x 097 Corporate Surveillance
+2x 031 Detonate
+2x 002 Dexter DeShawn — One Last Chance
+1x 048 Jackie Welles — Ride or Die Choom
+2x 011 Johnny Silverhand — Never Stop Fighting
+2x 062 Mandibular Upgrade
+3x 025 Mantis Blades
+3x 080 MaxTac AV
+3x 100 Memory Relapse
+3x 014 Meredith Stout — Stone Cold Corpo
+3x 086 Pepe Najarro — Working Doubles
+3x 094 Riot Shield
+2x 026 Satori — Sword of Saburo
+2x 089 Saul Bright — Stormrider
+3x 102 Synapse Burnout
+3x 064 Zetatech Faceplate

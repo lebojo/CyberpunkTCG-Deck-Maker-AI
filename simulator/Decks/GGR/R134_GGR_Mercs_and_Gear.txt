@@ -1,0 +1,26 @@
+# Name: R134 GGR Mercs and Gear
+# Source: recent
+
+# Legends
+1x 002 Dexter DeShawn — Off the Grid
+1x 073 Jackie Welles — Mama's Favorite
+1x 075 Panam Palmer — Nomad Cavalry
+
+# Main Deck
+3x 098 (Don't Fear) The Reaper
+1x 076 Corpo Security
+3x 025 Mantis Blades
+3x 080 MaxTac AV
+3x 082 MaxTac Squadron
+2x 100 Memory Relapse
+1x 014 Meredith Stout — Stone Cold Corpo
+1x 083 Nadia — Fighting Through Grief
+3x 093 Overwatch — Panam's Gift
+3x 101 Peace Offering
+3x 086 Pepe Najarro — Working Doubles
+2x 094 Riot Shield
+2x 088 Sandayu Oda — Hanako's Guardian
+3x 095 Sandevistan
+2x 026 Satori — Sword of Saburo
+3x 102 Synapse Burnout
+2x 105 Wild in the Streets

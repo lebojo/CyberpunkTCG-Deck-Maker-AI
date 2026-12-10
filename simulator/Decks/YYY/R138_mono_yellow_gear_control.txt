@@ -1,0 +1,26 @@
+# Name: R138 mono yellow gear control
+# Source: recent
+
+# Legends
+1x 038 Muamar Reyes — El Capitán
+1x 039 River Ward — Detective on the Hunt
+1x 040 Rogue Amendiares — Preem Solo
+
+# Main Deck
+2x 041 Adam Smasher — Metal Over Meat
+3x 059 Adrenaline Converter
+1x 042 Alt Cunningham — Mother of Daemons
+3x 043 Augmented Negotiators
+3x 066 Bootleg Black Sapphire Show
+1x 067 Cyberpsychosis
+2x 060 Gorilla Arms
+3x 068 Live with the Aftermath
+3x 062 Mandibular Upgrade
+2x 050 MaxTac Suppression Team
+3x 052 Rockn' Rockerboy
+3x 053 Secondhand Bombus
+2x 054 Sketchy Ripper
+2x 063 The Relic — Experimental Biochip
+2x 057 Viktor Vektor — Drop Your Illusions
+2x 058 Viktor Vektor — You Might Feel a Little Pinch
+3x 064 Zetatech Faceplate

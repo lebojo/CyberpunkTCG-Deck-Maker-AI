@@ -1,0 +1,29 @@
+# Name: R188 Quick Chrome
+# Source: recent
+
+# Legends
+1x 039 River Ward — Detective on the Hunt
+1x 004 Royce — Psycho on the Edge
+1x 001 Viktor Vektor — Sit Down and Relax
+
+# Main Deck
+3x 006 6th Street Recruits
+3x 059 Adrenaline Converter
+3x 043 Augmented Negotiators
+2x 045 Gilded Matón
+1x 060 Gorilla Arms
+3x 011 Johnny Silverhand — Never Stop Fighting
+3x 062 Mandibular Upgrade
+3x 025 Mantis Blades
+2x 014 Meredith Stout — Stone Cold Corpo
+1x 003 Minotaur
+1x 034 Over the Edge
+2x 017 Ruthless Lowlife
+3x 069 Safety Override
+3x 026 Satori — Sword of Saburo
+2x 053 Secondhand Bombus
+2x 054 Sketchy Ripper
+3x 019 Swordwise Huscle
+1x 063 The Relic — Experimental Biochip
+1x 058 Viktor Vektor — You Might Feel a Little Pinch
+2x 064 Zetatech Faceplate

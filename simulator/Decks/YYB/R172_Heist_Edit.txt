@@ -1,0 +1,34 @@
+# Name: R172 Heist Edit
+# Source: recent
+
+# Legends
+1x 039 River Ward — Detective on the Hunt
+1x 012 V — Corporate Exile
+1x 001 Viktor Vektor — Sit Down and Relax
+
+# Main Deck
+1x 059 Adrenaline Converter
+2x 065 Afterparty at Lizzie's
+1x 042 Alt Cunningham — Mother of Daemons
+1x 043 Augmented Negotiators
+2x 128 Dying Night — V's Pistol
+2x 060 Gorilla Arms
+3x 047 Heywood Ripperdoc
+2x 061 Kiroshi Optics
+1x 068 Live with the Aftermath
+1x 117 Lizzy Wizzy — Delicate Weapon
+1x 049 Maelstrom Goons
+1x 062 Mandibular Upgrade
+1x 050 MaxTac Suppression Team
+1x 122 Mox Inciters
+2x 051 Offduty Malfini
+3x 124 Psycho Squad
+2x 136 Reboot Optics
+1x 125 Rita Wheeler — No Stupid Questions
+1x 069 Safety Override
+3x 053 Secondhand Bombus
+1x 054 Sketchy Ripper
+2x 130 Tetratronic Rippler
+1x 056 Trauma Team Operatives
+1x 058 Viktor Vektor — You Might Feel a Little Pinch
+3x 064 Zetatech Faceplate

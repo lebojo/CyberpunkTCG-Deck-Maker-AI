@@ -2,23 +2,23 @@
 # Source: community
 
 # Legends
-1x 000 Panam Palmer — Nomad Cavalry
-1x 000 River Ward — Detective on the Hunt
-1x 000 Rogue Amendiares — Preem Solo
+1x 075 Panam Palmer — Nomad Cavalry
+1x 039 River Ward — Detective on the Hunt
+1x 040 Rogue Amendiares — Preem Solo
 
 # Main Deck
-3x 000 Augmented Negotiators
-3x 000 Dexter DeShawn — One Last Chance
-3x 000 Valentino Street Racer
-2x 000 Viktor Vektor — You Might Feel a Little Pinch
-2x 000 Alt Cunningham — Mother of Daemons
-2x 000 Saul Bright — Stormrider
-3x 000 Adrenaline Converter
-3x 000 Riot Shield
-3x 000 Zetatech Faceplate
-2x 000 Safety Override
-3x 000 The Heist
-3x 000 Live with the Aftermath
-2x 000 Memory Relapse
-3x 000 Bootleg Black Sapphire Show
-3x 000 We Gotta Live Together
+3x 059 Adrenaline Converter
+3x 043 Augmented Negotiators
+3x 066 Bootleg Black Sapphire Show
+2x 002 Dexter DeShawn — One Last Chance
+3x 068 Live with the Aftermath
+2x 100 Memory Relapse
+3x 086 Pepe Najarro — Working Doubles
+3x 094 Riot Shield
+2x 069 Safety Override
+3x 089 Saul Bright — Stormrider
+3x 070 The Heist
+3x 091 Valentino Street Racer
+2x 058 Viktor Vektor — You Might Feel a Little Pinch
+3x 104 We Gotta Live Together
+3x 064 Zetatech Faceplate

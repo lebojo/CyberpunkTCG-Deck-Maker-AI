@@ -2,24 +2,24 @@
 # Source: community
 
 # Legends
-1x 000 Panam Palmer — Nomad Cavalry
-1x 000 Sasha Yakovleva — Won't Let You Down
-1x 000 Jackie Welles — Mama's Favorite
+1x 074 Padre — Man of the Cross
+1x 075 Panam Palmer — Nomad Cavalry
+1x 109 Sasha Yakovleva — Won't Let You Down
 
 # Main Deck
-3x 000 MaxTac Squadron
-2x 000 Valentino Street Racer
-3x 000 Pepe Najarro — Working Doubles
-3x 000 MaxTac AV
-2x 000 MaxTac Heavy
-2x 000 Sandayu Oda — Hanako's Guardian
-3x 000 Tetratronic Rippler
-2x 000 NetWatch Netdriver
-3x 000 Sandevistan
-3x 000 Overwatch — Panam's Gift
-2x 000 Corporate Surveillance
-3x 000 Reboot Optics
-2x 000 Nocturne OP55 N1
-2x 000 Memory Relapse
-3x 000 Wild in the Streets
-2x 000 (Don't Fear) The Reaper
+2x 098 (Don't Fear) The Reaper
+2x 097 Corporate Surveillance
+3x 080 MaxTac AV
+2x 081 MaxTac Heavy
+3x 082 MaxTac Squadron
+2x 100 Memory Relapse
+2x 129 NetWatch Netdriver
+2x 134 Nocturne OP55 N1
+3x 093 Overwatch — Panam's Gift
+3x 086 Pepe Najarro — Working Doubles
+3x 136 Reboot Optics
+2x 088 Sandayu Oda — Hanako's Guardian
+3x 095 Sandevistan
+3x 130 Tetratronic Rippler
+2x 091 Valentino Street Racer
+3x 105 Wild in the Streets

@@ -1,0 +1,26 @@
+# Name: R186 Azul Amarillo descartes
+# Source: recent
+
+# Legends
+1x 038 Muamar Reyes — El Capitán
+1x 040 Rogue Amendiares — Preem Solo
+1x 012 V — Corporate Exile
+
+# Main Deck
+3x 059 Adrenaline Converter
+3x 043 Augmented Negotiators
+2x 066 Bootleg Black Sapphire Show
+2x 044 Caliber — Totentanz's Top Dog
+2x 002 Dexter DeShawn — One Last Chance
+2x 060 Gorilla Arms
+1x 047 Heywood Ripperdoc
+3x 068 Live with the Aftermath
+2x 117 Lizzy Wizzy — Delicate Weapon
+3x 049 Maelstrom Goons
+2x 062 Mandibular Upgrade
+3x 129 NetWatch Netdriver
+3x 134 Nocturne OP55 N1
+1x 051 Offduty Malfini
+2x 136 Reboot Optics
+3x 069 Safety Override
+3x 064 Zetatech Faceplate
