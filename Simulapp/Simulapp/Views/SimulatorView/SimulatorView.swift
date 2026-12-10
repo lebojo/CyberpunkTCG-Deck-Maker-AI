@@ -1,9 +1,15 @@
 import SwiftUI
 
 struct SimulatorView: View {
+    @Environment(SimulationModel.self) private var simulation
+
     var body: some View {
         Form {
-            DeckSelectionSection()
+            if simulation.mode == .improve {
+                TestedDeckSection()
+            } else {
+                DeckSelectionSection()
+            }
             ModeSection()
         }
         .formStyle(.grouped)

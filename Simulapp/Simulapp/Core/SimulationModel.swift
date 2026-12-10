@@ -16,6 +16,8 @@ final class SimulationModel {
     var deckIds: [DeckEntry.ID] = []
     var mode = RunMode.standard
     var tournamentCount = 1000
+    var testedDeckId: DeckEntry.ID?
+    var improveGames = SimulationOptions.improveGames
     private(set) var status = Status.idle
     private(set) var progress: ProgressSnapshot?
     private var runTask: Task<Void, Never>?
@@ -30,15 +32,24 @@ final class SimulationModel {
         return nil
     }
 
-    var summary: String {
+    func summary(deckCount: Int) -> String {
+        if mode == .improve { return "\(max(0, deckCount - 1)) adversaires · \(improveGames) parties par adversaire" }
         let games = mode == .tournament ? "\(tournamentCount) tournois BO\(options.bestOf)" : mode == .trace ? "1 partie détaillée" : "\(options.games) parties par duel"
-        return "\(deckIds.count) decks · \(games)"
+        return "\(deckCount) decks · \(games)"
+    }
+
+    func decks(in library: DeckLibrary) -> [DeckEntry] {
+        guard mode == .improve else { return deckIds.compactMap(library.entry) }
+        guard let tested = testedDeckId.flatMap(library.entry) else { return [] }
+        return [tested] + library.entries.filter { $0.isValid && $0.id != tested.id }
     }
 
     var effectiveOptions: SimulationOptions {
         var result = options
         result.trace = mode == .trace
         result.gauntlet = mode == .gauntlet
+        result.improve = mode == .improve
+        if mode == .improve { result.games = improveGames }
         result.tournaments = mode == .tournament ? tournamentCount : 0
         result.cardStats = options.cardStats && (mode == .standard || mode == .gauntlet)
         result.live = false
@@ -46,7 +57,8 @@ final class SimulationModel {
     }
 
     func validationMessage(decks: [DeckEntry]) -> String? {
-        guard decks.count >= 2 else { return "Choisir au moins 2 decks." }
+        if mode == .improve && decks.isEmpty { return "Choisir le deck à tester." }
+        guard decks.count >= 2 else { return mode == .improve ? "Aucun adversaire valide dans la bibliothèque." : "Choisir au moins 2 decks." }
         if let invalid = DeckList.validationError(for: decks.map(\.deck)) { return invalid }
         do {
             try OptionParser.validateCombinations(effectiveOptions, deckCount: decks.count)
