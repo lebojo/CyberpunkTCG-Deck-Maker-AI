@@ -86,9 +86,10 @@ public struct DeckCheckup: Sendable, Codable {
         }
         self.opponents = rows.sorted { $0.score < $1.score }
         colorGroups = Self.groups(rows: rows, duels: duels)
-        cards = Self.cards(deck: deck, stats: stats, catalog: catalog)
+        let effects = WithinOpponentEffects(strata: duels.map(\.cardsA))
+        cards = Self.cards(deck: deck, stats: stats, effects: effects, catalog: catalog)
         legends = Self.legends(deck: deck, stats: stats, catalog: catalog)
-        let pairs = Self.combos(deck: deck, stats: stats, catalog: catalog)
+        let pairs = Self.combos(deck: deck, stats: stats, effects: effects, catalog: catalog)
         combos = Array(pairs.filter { $0.synergy - $0.margin > 0 }.sorted { $0.synergy - $0.margin > $1.synergy - $1.margin }.prefix(Self.comboCount))
         antiCombos = Array(pairs.filter { $0.synergy + $0.margin < 0 }.sorted { $0.synergy + $0.margin < $1.synergy + $1.margin }.prefix(Self.comboCount))
     }
@@ -119,7 +120,7 @@ public struct DeckCheckup: Sendable, Codable {
         whole == 0 ? nil : Double(part) / Double(whole)
     }
 
-    static func cards(deck: DeckList, stats: CardUsageStats, catalog: CardCatalog) -> [Card] {
+    static func cards(deck: DeckList, stats: CardUsageStats, effects: WithinOpponentEffects, catalog: CardCatalog) -> [Card] {
         CardUsageReport.mainRows(deck: deck, stats: stats, catalog: catalog).map { row in
             let line = row.line
             return Card(id: row.cardId, key: catalog.data[row.cardId].key, name: row.name, copies: row.copies,
@@ -127,7 +128,7 @@ public struct DeckCheckup: Sendable, Codable {
                         playedRate: share(line.played.games, line.seen.games),
                         soldRate: share(line.sold.games, line.seen.games),
                         stuckRate: share(line.stuck.games, line.seen.games),
-                        delta: CardUsageReport.difference(line.early.winRate, stats.withoutRate(line.early)))
+                        delta: effects.cardEffect(row.cardId))
         }
         .sorted { ($0.delta ?? -.infinity, $1.name) > ($1.delta ?? -.infinity, $0.name) }
     }
@@ -148,15 +149,7 @@ public struct DeckCheckup: Sendable, Codable {
         }
     }
 
-    struct Cell {
-        let games: Int
-        let score: Double
-
-        var rate: Double { score / Double(games) }
-        var variance: Double { rate * (1 - rate) / Double(games) }
-    }
-
-    static func combos(deck: DeckList, stats: CardUsageStats, catalog: CardCatalog) -> [Combo] {
+    static func combos(deck: DeckList, stats: CardUsageStats, effects: WithinOpponentEffects, catalog: CardCatalog) -> [Combo] {
         let ids = Array(Set(deck.main)).sorted()
         var result: [Combo] = []
         for (offset, first) in ids.enumerated() {
@@ -164,16 +157,9 @@ public struct DeckCheckup: Sendable, Codable {
                 let both = stats.pair(first, second)
                 let a = stats.line(first).early
                 let b = stats.line(second).early
-                let cells = [
-                    Cell(games: both.games, score: both.score),
-                    Cell(games: a.games - both.games, score: a.score - both.score),
-                    Cell(games: b.games - both.games, score: b.score - both.score),
-                    Cell(games: stats.all.games - a.games - b.games + both.games, score: stats.all.score - a.score - b.score + both.score),
-                ]
-                guard cells.allSatisfy({ $0.games >= minimumComboCell }) else { continue }
-                let synergy = cells[0].rate - cells[1].rate - cells[2].rate + cells[3].rate
-                let margin = 1.96 * cells.reduce(0) { $0 + $1.variance }.squareRoot()
-                result.append(Combo(first: first, second: second, firstKey: catalog.data[first].key, secondKey: catalog.data[second].key, firstName: catalog.data[first].name, secondName: catalog.data[second].name, synergy: synergy, margin: margin, gamesTogether: both.games))
+                let cells = [both.games, a.games - both.games, b.games - both.games, stats.all.games - a.games - b.games + both.games]
+                guard cells.allSatisfy({ $0 >= minimumComboCell }), let estimate = effects.interaction(first, second) else { continue }
+                result.append(Combo(first: first, second: second, firstKey: catalog.data[first].key, secondKey: catalog.data[second].key, firstName: catalog.data[first].name, secondName: catalog.data[second].name, synergy: estimate.effect, margin: estimate.margin, gamesTogether: both.games))
             }
         }
         return result

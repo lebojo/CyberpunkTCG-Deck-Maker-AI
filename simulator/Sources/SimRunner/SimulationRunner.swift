@@ -117,7 +117,7 @@ public struct SimulationRunner: Sendable {
             try Task.checkCancellation()
             tracker?.beginDuel(a: i, b: j)
             let progress = tracker.map { DuelProgress(tracker: $0, a: i, b: j) }
-            let stats = await Simulator.duel(catalog: catalog, a: decks[i], b: decks[j], games: options.games, seed: options.seed, workers: options.workers, policy: options.policy, policyB: options.policyB, progress: progress)
+            let stats = await Simulator.duel(catalog: catalog, a: decks[i], b: decks[j], games: options.games, seed: duelSeed(j), workers: options.workers, policy: options.policy, policyB: options.policyB, progress: progress)
             tracker?.finishDuel(a: i, b: j, scoreA: stats.scoreA)
             scores[i][j] = stats.scoreA
             scores[j][i] = 1 - stats.scoreA
@@ -136,6 +136,10 @@ public struct SimulationRunner: Sendable {
             return report(text: Report.gauntlet(decks: decks, duels: duels), markdown: Report.gauntletMarkdown(decks: decks, duels: duels), result: .gauntlet(duels: duels), cards: cardStats)
         }
         return report(text: Report.matrix(decks: decks, scores: scores), markdown: Report.matrixMarkdown(decks: decks, scores: scores), result: .matrix(scores: scores), cards: cardStats)
+    }
+
+    func duelSeed(_ opponent: Int) -> UInt64 {
+        kind == .improve || kind == .gauntlet ? options.seed &+ UInt64(opponent) &* 0xD1B5_4A32_D192_ED03 : options.seed
     }
 
     func report(text: String, markdown: String, result: SimulationResult, cards: [DeckCardStats]) -> SimulationReport {
