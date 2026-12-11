@@ -1,4 +1,4 @@
-# optimize.py <deck.txt> [--rounds N] [--field N] [--out file.txt]
+# optimize.py <deck.txt> [--rounds N] [--pool N] [--field N] [--out file.txt]
 # Automatic deck improvement with the current AI:
 #  1. checkup of the base deck (DeckSim --improve --json) -> weak cards, anti-combos
 #  2. candidates: swap 2 copies of a weak card for a popular card of the deck's colors, swap two weak cards for a
@@ -13,7 +13,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 SIM = os.path.abspath(os.path.join(TOOLS, '../..'))
 HISTORY = os.path.join(SIM, 'Optimization/history.jsonl')
 DECKSIM = os.path.join(SIM, '.build/release/DeckSim')
-STAGES = [(10, 101, 24), (20, 202, 8), (40, 303, 3)]
+POOL = 24
 CONFIRM_GAMES = 20
 ACCEPT_MARGIN = 0.01
 
@@ -89,28 +89,57 @@ def popularity(leg, lists):
     return cards, pairs, legends
 
 
-def candidates(leg, main, report, lists, tried):
+def signature(legend, lists):
+    """Cards that decks running this Legend play more often than other decks of its color."""
+    color = K[legend]['color']
+    mains = [(set(m), legend in l) for _, l, m in lists if color in {K[k]['color'] for k in l}]
+    with_it = [m for m, has in mains if has]
+    if len(with_it) < 2: return []
+    count = lambda group, k: sum(k in m for m in group) / len(group)
+    keys = {k for m in with_it for k in m}
+    lift = {k: count(with_it, k) - count([m for m, _ in mains], k) for k in keys}
+    return [k for k in sorted(lift, key=lambda k: -lift[k]) if lift[k] > 0.1]
+
+
+def stages(pool):
+    return [(10, 101, pool), (20, 202, max(8, pool // 4)), (40, 303, 3)]
+
+
+def candidates(leg, main, report, lists, tried, pool):
     cards, pairs, legends = popularity(leg, lists)
     rows = {c['key']: c for c in report['cards']}
     weak = sorted(rows, key=lambda k: (rows[k].get('delta') if rows[k].get('delta') is not None else 0) - 0.1 * (rows[k].get('stuckRate') or 0))
     for combo in report.get('antiCombos', [])[:3]:
         for k in (combo['firstKey'], combo['secondKey']):
             if k not in weak[:6]: weak.append(k)
-    weak = weak[:7]
+    weak = weak[:9]
     strong = [k for k in sorted(rows, key=lambda k: -(rows[k].get('delta') or 0)) if main.get(k, 0) < 3][:3]
-    adds = [k for k in sorted(cards, key=lambda k: -cards[k]) if k not in main][:8]
-    chunks = [p for p in sorted(pairs, key=lambda p: -pairs[p]) if p[0] not in main and p[1] not in main and pairs[p] >= 3][:5]
+    adds = [k for k in sorted(cards, key=lambda k: -cards[k]) if k not in main][:12]
+    chunks = [p for p in sorted(pairs, key=lambda p: -pairs[p]) if p[0] not in main and p[1] not in main and pairs[p] >= 3][:8]
     moves = []
-    for cut in weak[:5]:
-        for add in adds[:6] + strong:
+    for cut in weak[:7]:
+        for add in adds[:10] + strong:
             n = min(2, main.get(cut, 0), 3 - main.get(add, 0))
             if n > 0 and cut != add: moves.append((f'-{n} {cut} +{n} {add}', {cut: -n, add: n}, None))
-    for (a, b), (x, y) in itertools.product(itertools.combinations(weak[:4], 2), chunks):
+    for (a, b), (x, y) in itertools.product(itertools.combinations(weak[:5], 2), chunks):
         na, nb = min(2, main.get(a, 0)), min(2, main.get(b, 0))
         moves.append((f'-{na} {a} -{nb} {b} +{na} {x} +{nb} {y}', {a: -na, b: -nb, x: na, y: nb}, None))
     for slot, old in enumerate(leg):
         options = [k for k in sorted(legends, key=lambda k: -legends[k]) if k not in leg and K[k]['color'] == K[old]['color']][:2]
-        for new in options: moves.append((f'Légende {old} -> {new}', {}, (slot, new)))
+        for new in options:
+            new_leg = leg[:slot] + [new] + leg[slot + 1:]
+            moves.append((f'Légende {old} -> {new}', {}, (slot, new)))
+            cuts = [k for k in signature(old, lists) if main.get(k, 0)] + [k for k in weak if k not in signature(old, lists)]
+            fits = [k for k in signature(new, lists) if k in legal_pool(new_leg) and main.get(k, 0) < 3]
+            for size in (1, 2):
+                delta, parts = {}, []
+                for cut, add in zip(cuts, fits[:size]):
+                    n = min(2, main.get(cut, 0), 3 - main.get(add, 0))
+                    if n <= 0: continue
+                    delta[cut] = delta.get(cut, 0) - n
+                    delta[add] = delta.get(add, 0) + n
+                    parts.append(f'-{n} {cut} +{n} {add}')
+                if len(parts) == size: moves.append((f'Légende {old} -> {new} ' + ' '.join(parts), delta, (slot, new)))
     result, seen = [], set()
     for label, delta, legend_swap in moves:
         new_leg = list(leg)
@@ -126,13 +155,16 @@ def candidates(leg, main, report, lists, tried):
     random.Random(7).shuffle(result)
     singles = [c for c in result if c[0].count('+') == 1 and not c[0].startswith('Légende')]
     others = [c for c in result if c not in singles]
-    return (singles[:14] + others[:10])[:STAGES[0][2]]
+    legends = [c for c in others if c[0].startswith('Légende')]
+    others = [c for c in others if c not in legends]
+    return (legends + singles[:pool * 3 // 5] + others)[:pool]
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('deck')
     parser.add_argument('--rounds', type=int, default=3)
+    parser.add_argument('--pool', type=int, default=POOL, help='pistes testées par tour')
     parser.add_argument('--field', type=int, default=60)
     parser.add_argument('--out')
     args = parser.parse_args()
@@ -160,7 +192,7 @@ def main():
         base_score = report['score']
         if fresh: remember({'hash': base_h, 'ai': ai, 'deck': name, 'change': 'base', 'stage': 'full', 'games': report['games'], 'score': base_score, 'date': time.strftime('%Y-%m-%d')})
         tried.add(base_h)
-        pool = candidates(leg, main, report, lists, tried)
+        pool = candidates(leg, main, report, lists, tried, args.pool)
         print(f'base {base_score:.1%} · {len(pool)} pistes nouvelles', flush=True)
         if not pool: print('plus aucune piste nouvelle : plafond'); break
         files = {}
@@ -170,7 +202,8 @@ def main():
             files[h] = path
         alive = pool
         scores = {}
-        for stage, (games, seed, keep) in enumerate(STAGES):
+        plan = stages(args.pool)
+        for stage, (games, seed, keep) in enumerate(plan):
             base_stage = gauntlet(base_file, field, games, seed)
             for label, _, _, h in alive:
                 score = gauntlet(files[h], field, games, seed) - base_stage
@@ -178,7 +211,7 @@ def main():
                 remember({'hash': h, 'ai': ai, 'deck': name, 'change': label, 'base': base_h, 'stage': stage, 'games': games * len(field), 'delta': score, 'date': time.strftime('%Y-%m-%d')})
                 tried.add(h)
                 print(f'  [{stage}] {score * 100:+5.1f}  {label}', flush=True)
-            alive = sorted(alive, key=lambda c: -scores[c[3]])[:STAGES[stage + 1][2] if stage + 1 < len(STAGES) else 1]
+            alive = sorted(alive, key=lambda c: -scores[c[3]])[:plan[stage + 1][2] if stage + 1 < len(plan) else 1]
         label, new_leg, new_main, h = alive[0]
         print(f'\nconfirmation sur le gauntlet complet : {label}', flush=True)
         confirm = gauntlet(files[h], full_field, CONFIRM_GAMES, 404)
