@@ -1,0 +1,24 @@
+# Name: C44 Afterlife
+# Source: community
+# Url: https://cyberpunktcg.com/decks/a1ebdd02-523b-4fc0-9abd-3eecc9d488e4
+
+# Legends
+1x 000 Goro Takemura — Vengeful Bodyguard
+1x 000 Panam Palmer — Nomad Cavalry
+1x 000 V — Corporate Exile
+
+# Main Deck
+3x 000 (Don't Fear) The Reaper
+2x 000 Corpo Security
+3x 000 Dying Night — V's Pistol
+2x 000 Maelstrom Zealots
+3x 000 MaxTac Squadron
+3x 000 Memory Relapse
+3x 000 NetWatch Netdriver
+3x 000 Nocturne OP55 N1
+3x 000 Overwatch — Panam's Gift
+3x 000 Panam Palmer — Strength Through Family
+3x 000 Pepe Najarro — Working Doubles
+3x 000 Rogue Amendiares — Queen of the Afterlife
+3x 000 Sandevistan
+3x 000 Synapse Burnout

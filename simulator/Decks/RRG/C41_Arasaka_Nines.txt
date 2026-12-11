@@ -1,0 +1,25 @@
+# Name: C41 Arasaka Nines
+# Source: community
+# Url: https://cyberpunktcg.com/decks/f9ba193d-5904-4a1c-a418-ba40b2b52365
+
+# Legends
+1x 000 Adam Smasher — Ender of Legends
+1x 000 Saburo Arasaka — Stubborn Patriarch
+1x 000 V — Streetkid
+
+# Main Deck
+2x 000 6th Street Recruits
+3x 000 Animals Wrecker
+3x 000 Bonnie and Clyde
+3x 000 Carnage at the Colosseum
+3x 000 Industrial Assembly
+2x 000 Maelstrom Zealots
+3x 000 Mantis Blades
+3x 000 Memory Relapse
+3x 000 Meredith Stout — Stone Cold Corpo
+3x 000 Peace Offering
+3x 000 Pepe Najarro — Working Doubles
+2x 000 Riot Shield
+2x 000 Satori — Sword of Saburo
+2x 000 Synapse Burnout
+3x 000 Yorinobu Arasaka — Steel Dragon

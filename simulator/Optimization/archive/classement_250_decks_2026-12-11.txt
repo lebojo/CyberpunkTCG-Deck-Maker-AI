@@ -1,0 +1,250 @@
+  1 garde titres  10.0%  matchs  77.9%  parties  69.6%  GGR/Rogue_AI.txt
+  2 garde titres   8.0%  matchs  77.5%  parties  71.4%  GGB/R155_GGB_Sniper.txt
+  3 garde titres   7.0%  matchs  77.1%  parties  70.1%  GGR/R175_GGR_Showdown_Champ.txt
+  4 garde titres   7.0%  matchs  73.8%  parties  66.1%  GGR/R134_GGR_Mercs_and_Gear.txt
+  5 garde titres   6.0%  matchs  75.4%  parties  67.7%  GGR/R78_GGR_Aggro.txt
+  6 garde titres   6.0%  matchs  74.5%  parties  68.1%  GGB/R157_GGB.txt
+  7 garde titres   5.0%  matchs  73.1%  parties  67.1%  GGB/R160_Jackie_V_Hanako.txt
+  8 garde titres   4.0%  matchs  75.5%  parties  68.7%  GGR/R28_Why_are_you_Green.txt
+  9 garde titres   4.0%  matchs  67.2%  parties  62.9%  GGB/C17_Force_Playing_Sasha.txt
+ 10 garde titres   4.0%  matchs  67.0%  parties  62.4%  GGR/R120_X0_GGR_Showdown_Winner.txt
+ 11 garde titres   3.0%  matchs  70.2%  parties  64.2%  GGR/R190_Overwatch_novo.txt
+ 12 garde titres   3.0%  matchs  69.3%  parties  64.6%  GGR/R174_GGR_Turbo_Aggro_res.txt
+ 13 garde titres   3.0%  matchs  62.1%  parties  56.4%  YYR/R76_RareTotem_s_YYR_Deck_Updated_12_03_26.txt
+ 14 garde titres   2.0%  matchs  71.5%  parties  65.2%  GGR/C06_Panam_Panam_Panam.txt
+ 15 garde titres   2.0%  matchs  67.8%  parties  62.4%  GGB/R136_GGB_Sasha.txt
+ 16 garde titres   2.0%  matchs  66.9%  parties  60.9%  GGR/C22_Arasaka_Domination_Adam_Smasher.txt
+ 17 garde titres   2.0%  matchs  66.7%  parties  60.5%  GGR/R46_Riders_on_the_Storm_V2.txt
+ 18 garde titres   2.0%  matchs  66.0%  parties  60.9%  GGR/R135_Ride_or_Die.txt
+ 19 garde titres   2.0%  matchs  65.0%  parties  60.2%  RRG/R166_New_Deck.txt
+ 20 garde titres   2.0%  matchs  64.2%  parties  60.6%  BBG/R89_BBG_Tempo_Control.txt
+ 21 garde titres   1.0%  matchs  73.2%  parties  66.0%  GGY/R161_GGY_Aggro.txt
+ 22 garde titres   1.0%  matchs  69.9%  parties  64.1%  RRY/R77_Jackie_Carnage.txt
+ 23 garde titres   1.0%  matchs  68.1%  parties  61.6%  GGR/Hanako_Jackie_Dexter.txt
+ 24 garde titres   1.0%  matchs  66.7%  parties  61.6%  GGB/R129_Fool_On_The_Hill.txt
+ 25 garde titres   1.0%  matchs  63.3%  parties  59.2%  RRY/R22_R_R_Y_ShowDown.txt
+ 26 garde titres   1.0%  matchs  63.2%  parties  59.5%  BBG/R189_Hanako_Control.txt
+ 27 garde titres   1.0%  matchs  61.6%  parties  58.0%  RRY/C15_V_and_his_two_boyfriends.txt
+ 28 garde titres   1.0%  matchs  60.2%  parties  57.5%  BBG/R91_BBG_BABY.txt
+ 29 garde titres   1.0%  matchs  59.9%  parties  56.7%  GGR/R132_Weirdco_David_GGR_Showdown_Winner.txt
+ 30 garde titres   1.0%  matchs  59.6%  parties  56.3%  RRG/C04_Red_Green_Tempo.txt
+ 31 garde titres   1.0%  matchs  58.9%  parties  56.3%  YYR/R109_Peli_YYR_0_7.txt
+ 32 garde titres   1.0%  matchs  58.8%  parties  56.9%  BBG/C01_Hanako_Control.txt
+ 33 garde titres   1.0%  matchs  58.1%  parties  56.7%  GGY/R183_GGY_Sniper_Time.txt
+ 34 garde titres   1.0%  matchs  57.5%  parties  55.9%  BBG/R139_Coupon_Control.txt
+ 35 garde titres   1.0%  matchs  54.8%  parties  53.2%  YYR/R167_YYR_RRR_2ND_NCS.txt
+ 36 garde titres   1.0%  matchs  48.7%  parties  49.7%  BBG/R72_bbg_hybrid.txt
+ 37 garde titres   0.0%  matchs  65.9%  parties  61.7%  YYR/Best_Gear_DumDum_Royce_3Meredith_2Bombus.txt
+ 38 garde titres   0.0%  matchs  65.9%  parties  60.4%  GGR/R105_Hack_GGR.txt
+ 39 garde titres   0.0%  matchs  64.4%  parties  60.5%  RRY/R17_V_and_his_two_boyfriends.txt
+ 40 garde titres   0.0%  matchs  63.5%  parties  58.8%  BBG/R165_New_Deck.txt
+ 41 garde titres   0.0%  matchs  63.2%  parties  59.5%  RRY/R125_The_DMV.txt
+ 42 garde titres   0.0%  matchs  63.0%  parties  58.8%  GGY/R86_Panam_Overwatch.txt
+ 43 garde titres   0.0%  matchs  62.5%  parties  58.0%  YYR/R20_Under_Pressure_Like_the_song.txt
+ 44 garde titres   0.0%  matchs  62.1%  parties  58.3%  BBG/R180_On_Board_Showdown.txt
+ 45 garde titres   0.0%  matchs  62.0%  parties  57.9%  YYR/Best_Gear_DumDum_Royce_3Meredith.txt
+ 46 garde titres   0.0%  matchs  61.7%  parties  57.3%  BBG/R21_BBG_Alt.txt
+ 47 garde titres   0.0%  matchs  61.2%  parties  57.5%  BBG/C09_Ctrl_ALT_Del_v_9.txt
+ 48 garde titres   0.0%  matchs  60.3%  parties  58.1%  BBR/C36_BBRaindance_Snapquester_FIXED.txt
+ 49 garde titres   0.0%  matchs  60.3%  parties  57.1%  GGY/R146_Night_City_s_Bravest.txt
+ 50 garde titres   0.0%  matchs  60.2%  parties  55.8%  GGR/R127_GGR.txt
+ 51 garde titres   0.0%  matchs  59.8%  parties  57.3%  BBG/C40_Gonk_to_Riches.txt
+ 52 garde titres   0.0%  matchs  59.7%  parties  56.0%  YYR/C07_Chrome_Dome.txt
+ 53 garde titres   0.0%  matchs  59.7%  parties  55.4%  YYR/R104_YYR_Showdown.txt
+ 54 garde titres   0.0%  matchs  59.5%  parties  57.0%  YYR/R171_Rojo_amarillo_de_palos.txt
+ 55 garde titres   0.0%  matchs  59.5%  parties  55.6%  RRY/R67_Chrome_Junkie.txt
+ 56 garde titres   0.0%  matchs  59.2%  parties  56.7%  YYR/Maelstrom_Gear_ADV_DumDum.txt
+ 57 garde titres   0.0%  matchs  59.0%  parties  55.9%  YYR/C11_River_s_Closet.txt
+ 58 garde titres   0.0%  matchs  58.7%  parties  55.2%  YYR/C05_RareTotem_s_YYR_Deck_11_13_26_Showdown_W.txt
+ 59 garde titres   0.0%  matchs  58.2%  parties  56.9%  BBG/R30_BBG_Control_Alt_Canc.txt
+ 60 garde titres   0.0%  matchs  57.4%  parties  55.0%  BBG/R29_Control.txt
+ 61 garde titres   0.0%  matchs  57.4%  parties  54.8%  RRY/C16_Chrome_Armageddon_Sapiens_modded.txt
+ 62 garde titres   0.0%  matchs  57.1%  parties  54.6%  RRY/R83_Adam_Smash_You.txt
+ 63 garde titres   0.0%  matchs  56.9%  parties  55.4%  YYR/R147_Royce_gear.txt
+ 64 garde titres   0.0%  matchs  56.9%  parties  55.3%  GGR/R87_R_G_G_Voltron.txt
+ 65 garde titres   0.0%  matchs  56.9%  parties  55.0%  RRG/R16_3mp3r0r_s_n3w_gr00v3.txt
+ 66 garde titres   0.0%  matchs  56.7%  parties  55.1%  YYR/C26_YYR.txt
+ 67 garde titres   0.0%  matchs  56.5%  parties  56.4%  RRG/C02_Braindancing_on_the_Ceiling.txt
+ 68 garde titres   0.0%  matchs  56.5%  parties  55.5%  GGR/R38_R_G_Assault.txt
+ 69 garde titres   0.0%  matchs  56.3%  parties  56.1%  YYR/R15_h333r3_s_j0hnny.txt
+ 70 garde titres   0.0%  matchs  56.3%  parties  55.8%  RRY/C24_TTO_Turbo.txt
+ 71 garde titres   0.0%  matchs  56.1%  parties  54.6%  YYR/R143_red_yellow_smasher_gear.txt
+ 72 garde titres   0.0%  matchs  56.1%  parties  54.4%  BBG/R178_New_Deck.txt
+ 73 garde titres   0.0%  matchs  56.1%  parties  54.3%  YYR/Pro_Adam_River_Viktor_Lodz.txt
+ 74 garde titres   0.0%  matchs  56.1%  parties  54.0%  BBG/R01_BBG_Ver_1_3.txt
+ 75 garde titres   0.0%  matchs  55.8%  parties  55.2%  YYR/R98_The_Lone_Rangers.txt
+ 76 garde titres   0.0%  matchs  55.8%  parties  54.2%  RRG/R81_X0TCG_RRG.txt
+ 77 garde titres   0.0%  matchs  55.8%  parties  53.4%  YYR/C31_X0TCG.txt
+ 78 garde titres   0.0%  matchs  54.8%  parties  52.9%  YYG/R141_TR4UM4_T34M.txt
+ 79 garde titres   0.0%  matchs  54.5%  parties  52.8%  BBR/R142_Streetkid_Program_2_0.txt
+ 80 garde titres   0.0%  matchs  54.3%  parties  52.9%  YYR/R185_YYR_Royce_Go_Solo_YEAH.txt
+ 81 garde titres   0.0%  matchs  54.3%  parties  51.8%  RRB/R93_RRB_V_s_Fixers.txt
+ 82 garde titres   0.0%  matchs  53.5%  parties  51.6%  YRB/R110_RYB_Rocker.txt
+ 83 garde titres   0.0%  matchs  53.3%  parties  53.4%  RRY/R162_New_Deck.txt
+ 84 garde titres   0.0%  matchs  52.8%  parties  52.2%  YYR/R82_Smasher_Ramp.txt
+ 85 garde titres   0.0%  matchs  52.8%  parties  52.1%  YYR/R90_YYR_List.txt
+ 86 garde titres   0.0%  matchs  52.8%  parties  51.8%  YYR/C03_Heeeere_s_Johnny.txt
+ 87 garde titres   0.0%  matchs  52.6%  parties  53.3%  YYR/C27_The_Grand_Finale.txt
+ 88 garde titres   0.0%  matchs  52.6%  parties  52.3%  RRG/R126_Red_Green_Beatdown.txt
+ 89 garde titres   0.0%  matchs  52.6%  parties  51.1%  YYG/R88_New_Deck.txt
+ 90 garde titres   0.0%  matchs  52.4%  parties  52.5%  BBG/Meta2_Alt_Hanako_Jackie.txt
+ 91 garde titres   0.0%  matchs  52.4%  parties  52.3%  RBG/C20_RGB_1.txt
+ 92 garde titres   0.0%  matchs  52.4%  parties  51.8%  GGB/C44_Afterlife.txt
+ 93 garde titres   0.0%  matchs  52.4%  parties  50.8%  GGB/R50_Chooms_To_The_End.txt
+ 94 garde titres   0.0%  matchs  51.9%  parties  52.9%  GGR/C10_Some_Decks_are_more_equal_than_others.txt
+ 95 garde titres   0.0%  matchs  51.9%  parties  51.7%  RRB/R128_B_raindance_Rampagers.txt
+ 96 garde titres   0.0%  matchs  51.5%  parties  51.1%  RRG/R123_RRG_Midrange.txt
+ 97 garde titres   0.0%  matchs  51.5%  parties  50.0%  YYB/R95_YYB_Rogue_Discard.txt
+ 98 garde titres   0.0%  matchs  51.5%  parties  49.7%  RRG/R23_New_Deck.txt
+ 99 garde titres   0.0%  matchs  51.2%  parties  52.0%  YYB/C23_YYB_Solos_and_Gear.txt
+100 garde titres   0.0%  matchs  51.2%  parties  51.5%  BBG/R101_12_unit_BBG_SIde_Gig.txt
+101 garde titres   0.0%  matchs  51.2%  parties  51.0%  YYB/C45_YYB_Solos_and_Gear.txt
+102 garde titres   0.0%  matchs  51.0%  parties  50.5%  YYR/R96_YYR_BEAT_DOWN.txt
+103 garde titres   0.0%  matchs  51.0%  parties  49.6%  BBY/R191_Leading_Ladies.txt
+104 garde titres   0.0%  matchs  50.7%  parties  51.2%  RRB/R111_RRB_Fixers.txt
+105 garde titres   0.0%  matchs  50.5%  parties  50.5%  YYB/R186_Azul_Amarillo_descartes.txt
+106 garde titres   0.0%  matchs  50.5%  parties  50.1%  RRG/R170_Steal_Rocker_Run.txt
+107 garde titres   0.0%  matchs  50.2%  parties  50.8%  YYR/R188_Quick_Chrome.txt
+108 garde titres   0.0%  matchs  50.0%  parties  50.4%  YYR/R27_RRV.txt
+109 garde titres   0.0%  matchs  49.7%  parties  50.4%  RRG/R115_Saburo_RRG.txt
+110 garde titres   0.0%  matchs  49.7%  parties  49.8%  YYR/R58_Gordon_Maelstrom.txt
+111 garde titres   0.0%  matchs  49.5%  parties  49.7%  YYG/R54_Pair_Together.txt
+112 garde titres   0.0%  matchs  49.5%  parties  49.2%  YYG/R148_One_last_ride.txt
+113 garde titres   0.0%  matchs  49.2%  parties  49.2%  YYR/R176_YYR_Rockerpile.txt
+114 garde titres   0.0%  matchs  49.0%  parties  49.7%  YYR/R19_New_Deck.txt
+115 garde titres   0.0%  matchs  49.0%  parties  49.3%  YYB/R117_YYB_Hand_Hate.txt
+116 garde titres   0.0%  matchs  49.0%  parties  47.9%  BBY/C37_Queens_of_the_Afterlife.txt
+117 garde titres   0.0%  matchs  48.7%  parties  51.4%  RRG/C41_Arasaka_Nines.txt
+118 garde titres   0.0%  matchs  48.7%  parties  48.4%  YYY/R168_MONO_Y_Gear_Discard.txt
+119 garde titres   0.0%  matchs  48.5%  parties  50.5%  GGR/R09_Johnny_Goes_Wild.txt
+120 garde titres   0.0%  matchs  48.5%  parties  48.4%  YYB/R172_Heist_Edit.txt
+121 garde titres   0.0%  matchs  48.2%  parties  49.2%  GGR/R192_Duck_Duck_Goose.txt
+122 garde titres   0.0%  matchs  47.9%  parties  48.5%  RRG/R75_Arasaka_Nines.txt
+123 garde titres   0.0%  matchs  47.9%  parties  48.2%  BBG/R70_BBG_Corpo_Tempo.txt
+124 garde titres   0.0%  matchs  47.6%  parties  49.1%  YYR/C28_Never_fade_away.txt
+125 garde titres   0.0%  matchs  47.4%  parties  48.3%  GGR/R107_The_Coiled_Snake.txt
+126 SUPPR titres   0.0%  matchs  47.4%  parties  47.1%  YYB/R14_YYB_TEMPO_ON_GEARS.txt
+127 SUPPR titres   0.0%  matchs  47.1%  parties  47.3%  RRG/R32_RRG_Padre_n_Friends.txt
+128 SUPPR titres   0.0%  matchs  47.1%  parties  47.3%  GGB/C14_Afterlife.txt
+129 SUPPR titres   0.0%  matchs  47.1%  parties  46.1%  YYB/R182_AFTERLIFE_YYB.txt
+130 SUPPR titres   0.0%  matchs  46.8%  parties  47.9%  YYB/R194_God_of_War_saw.txt
+131 SUPPR titres   0.0%  matchs  46.5%  parties  48.7%  GGR/C38_Arasaka_Daemon.txt
+132 SUPPR titres   0.0%  matchs  46.5%  parties  46.9%  BBG/R102_Ghost_in_the_Machine.txt
+133 SUPPR titres   0.0%  matchs  46.2%  parties  48.9%  RRG/R80_RRG_Arasaka_V.txt
+134 SUPPR titres   0.0%  matchs  46.2%  parties  47.8%  YYB/R37_YYB_Go_Solo_V_Rogue.txt
+135 SUPPR titres   0.0%  matchs  46.2%  parties  47.0%  BBG/R52_New_Deck.txt
+136 SUPPR titres   0.0%  matchs  45.9%  parties  46.8%  BBR/R100_blue_red_cantrips.txt
+137 SUPPR titres   0.0%  matchs  45.7%  parties  48.4%  RRB/R94_Afterlife_Dreams.txt
+138 SUPPR titres   0.0%  matchs  45.7%  parties  47.2%  RRB/R08_RRB_Aggro_Stall.txt
+139 SUPPR titres   0.0%  matchs  45.7%  parties  46.3%  BBG/R130_Corporate_V_my_BBG.txt
+140 SUPPR titres   0.0%  matchs  45.4%  parties  45.5%  YYR/Maelstrom_Gear_Rush_Meredith_C.txt
+141 SUPPR titres   0.0%  matchs  45.1%  parties  46.1%  YYR/R59_YYR_I_am_not_allowed_to_play_with_V.txt
+142 SUPPR titres   0.0%  matchs  44.8%  parties  47.1%  BBR/R74_Blue_smasher.txt
+143 SUPPR titres   0.0%  matchs  44.8%  parties  47.0%  GGR/R62_GGR_Saka_Ninjas.txt
+144 SUPPR titres   0.0%  matchs  44.4%  parties  47.0%  YYB/R116_YBE_Arlecc_YYB_Showdown_Winner.txt
+145 SUPPR titres   0.0%  matchs  43.5%  parties  45.5%  YYR/R154_Chrome_Requiem.txt
+146 SUPPR titres   0.0%  matchs  43.5%  parties  44.6%  GGR/R26_Arasaka_Kamikazes.txt
+147 SUPPR titres   0.0%  matchs  42.9%  parties  45.0%  YYR/C39_YYR_TTO.txt
+148 SUPPR titres   0.0%  matchs  42.9%  parties  44.2%  RBG/R04_RGB_Evelyn.txt
+149 SUPPR titres   0.0%  matchs  42.9%  parties  43.7%  BBB/R103_Ladies_of_the_Blackwall.txt
+150 SUPPR titres   0.0%  matchs  42.5%  parties  46.0%  YRB/R106_X0TCG_Fixer.txt
+151 SUPPR titres   0.0%  matchs  42.5%  parties  45.2%  BBG/R92_BBG_Control.txt
+152 SUPPR titres   0.0%  matchs  42.5%  parties  44.8%  GGG/R10_Mono_Green.txt
+153 SUPPR titres   0.0%  matchs  41.9%  parties  44.9%  BBR/R144_blue_red_program_control.txt
+154 SUPPR titres   0.0%  matchs  41.9%  parties  44.3%  YYY/C42_Relic_Smasher.txt
+155 SUPPR titres   0.0%  matchs  41.5%  parties  46.1%  BBR/C43_BRAINDANCE_BRUTALITY_FORMA_FINALIS.txt
+156 SUPPR titres   0.0%  matchs  41.5%  parties  45.1%  YRG/R193_PANAM_GYR.txt
+157 SUPPR titres   0.0%  matchs  41.5%  parties  43.9%  YYB/R63_YYB_Hand_Control_GO_Solo.txt
+158 SUPPR titres   0.0%  matchs  41.5%  parties  43.7%  YYR/R60_Gear.txt
+159 SUPPR titres   0.0%  matchs  41.5%  parties  43.7%  GGY/R187_BBG_Destroyer.txt
+160 SUPPR titres   0.0%  matchs  41.2%  parties  43.5%  RRG/R153_arasaka.txt
+161 SUPPR titres   0.0%  matchs  40.5%  parties  44.0%  BBR/C19_BBR_Braindancing.txt
+162 SUPPR titres   0.0%  matchs  40.5%  parties  43.9%  YYY/R184_yellow.txt
+163 SUPPR titres   0.0%  matchs  40.1%  parties  43.0%  RBG/C33_RareTotem_s.txt
+164 SUPPR titres   0.0%  matchs  40.1%  parties  42.5%  RRB/C34_RRBraindance.txt
+165 SUPPR titres   0.0%  matchs  39.8%  parties  43.2%  GGR/Meta3_Goro_Saburo_Yorinobu.txt
+166 SUPPR titres   0.0%  matchs  39.4%  parties  42.2%  YYR/R41_YYR_swingin_fo_gigs.txt
+167 SUPPR titres   0.0%  matchs  39.0%  parties  43.7%  YYR/R152_VikVek_Deck.txt
+168 SUPPR titres   0.0%  matchs  39.0%  parties  43.0%  BBG/R40_Blocker_Program_Spam.txt
+169 SUPPR titres   0.0%  matchs  39.0%  parties  41.4%  YYY/R131_JustinWrynn_YYY_Showdown_Winner.txt
+170 SUPPR titres   0.0%  matchs  38.7%  parties  42.5%  RRY/R97_Going_Out_Big.txt
+171 SUPPR titres   0.0%  matchs  38.3%  parties  41.9%  YYR/R61_YYR_Maelstrom_Cyberpsychos.txt
+172 SUPPR titres   0.0%  matchs  38.3%  parties  41.7%  BBR/R24_New_Deck.txt
+173 SUPPR titres   0.0%  matchs  37.9%  parties  40.7%  GGB/R140_GGB_Money_for_Nothing_and_the_Gigs_are_Free.txt
+174 SUPPR titres   0.0%  matchs  37.5%  parties  41.5%  YYB/R55_V_s_Last_Score.txt
+175 SUPPR titres   0.0%  matchs  37.5%  parties  41.2%  YYY/R34_Smasher_2_0.txt
+176 SUPPR titres   0.0%  matchs  37.5%  parties  40.0%  BBG/R163_BBG_Judy_Adrenaline.txt
+177 SUPPR titres   0.0%  matchs  37.1%  parties  41.7%  BBR/C08_BRAINDANCE_BRUTALITY_RECONSTRUCTED.txt
+178 SUPPR titres   0.0%  matchs  36.3%  parties  41.8%  RRG/R113_XBD_s_RRG.txt
+179 SUPPR titres   0.0%  matchs  35.9%  parties  41.5%  YYR/R137_ROCKN_HARD.txt
+180 SUPPR titres   0.0%  matchs  35.9%  parties  39.5%  RRG/R47_New_Deck.txt
+181 SUPPR titres   0.0%  matchs  35.5%  parties  41.6%  GGR/R56_New_Deck.txt
+182 SUPPR titres   0.0%  matchs  34.6%  parties  40.6%  BBR/R173_BBG_Trash_Recycle_Repeat.txt
+183 SUPPR titres   0.0%  matchs  34.6%  parties  39.0%  BBR/R112_BBR_Braindancer.txt
+184 SUPPR titres   0.0%  matchs  34.6%  parties  38.4%  BBG/R108_Blocked_Programs.txt
+185 SUPPR titres   0.0%  matchs  33.8%  parties  39.2%  YRB/R43_New_Deck.txt
+186 SUPPR titres   0.0%  matchs  33.8%  parties  39.2%  YYR/R119_Silverhand_special.txt
+187 SUPPR titres   0.0%  matchs  33.3%  parties  38.9%  YRG/R121_RYG_Trauma_team.txt
+188 SUPPR titres   0.0%  matchs  33.3%  parties  38.8%  YYY/R195_Relic_Smasher.txt
+189 SUPPR titres   0.0%  matchs  33.3%  parties  37.5%  RRY/R03_RRY_Gear_Head.txt
+190 SUPPR titres   0.0%  matchs  32.9%  parties  37.3%  YYR/R149_Gonna_Rock_Your_World.txt
+191 SUPPR titres   0.0%  matchs  32.4%  parties  37.1%  YRG/R31_Rock_A_Combo.txt
+192 SUPPR titres   0.0%  matchs  32.0%  parties  38.6%  YYB/C30_Relic_Bomb.txt
+193 SUPPR titres   0.0%  matchs  32.0%  parties  36.9%  YYB/C13_Placide_Ramp.txt
+194 SUPPR titres   0.0%  matchs  31.5%  parties  36.6%  GGB/R44_GGB_Evelyn_Scam.txt
+195 SUPPR titres   0.0%  matchs  31.5%  parties  36.5%  YYY/R66_Smashin_Smasher.txt
+196 SUPPR titres   0.0%  matchs  31.5%  parties  34.7%  GGB/R35_Tarot_Reading_Tuesdays.txt
+197 SUPPR titres   0.0%  matchs  31.0%  parties  36.1%  YYY/R138_mono_yellow_gear_control.txt
+198 SUPPR titres   0.0%  matchs  30.6%  parties  37.2%  YYY/R156_Yiktor_y_Yektor.txt
+199 SUPPR titres   0.0%  matchs  30.6%  parties  35.4%  YYR/Meta1_DumDum_RiverWard_Royce.txt
+200 SUPPR titres   0.0%  matchs  30.6%  parties  35.1%  YYR/R53_YYR_Rogue_Showcase.txt
+201 SUPPR titres   0.0%  matchs  29.6%  parties  37.0%  YYY/R164_Cut_of_Meat.txt
+202 SUPPR titres   0.0%  matchs  29.1%  parties  35.7%  BBY/R85_Heist_Upgrade.txt
+203 SUPPR titres   0.0%  matchs  29.1%  parties  35.4%  GGB/R36_s1m1c_valu3.txt
+204 SUPPR titres   0.0%  matchs  29.1%  parties  34.3%  YYY/R12_New_Deck.txt
+205 SUPPR titres   0.0%  matchs  29.1%  parties  33.4%  YYG/R99_Vengeful_Discard.txt
+206 SUPPR titres   0.0%  matchs  28.6%  parties  36.2%  BBR/R181_OLA_BBR.txt
+207 SUPPR titres   0.0%  matchs  28.6%  parties  34.2%  YYY/R25_Mono_Yellow.txt
+208 SUPPR titres   0.0%  matchs  28.6%  parties  33.9%  YYG/R42_YYG_YOLO_Value.txt
+209 SUPPR titres   0.0%  matchs  28.1%  parties  34.3%  BBB/C32_Mono_Blue_Control.txt
+210 SUPPR titres   0.0%  matchs  27.5%  parties  34.9%  YYY/R114_Triple_Y_Smash_m.txt
+211 SUPPR titres   0.0%  matchs  27.5%  parties  33.7%  YYY/R64_FALSE_IDOL.txt
+212 SUPPR titres   0.0%  matchs  27.5%  parties  33.7%  YYB/R39_New_Deck.txt
+213 SUPPR titres   0.0%  matchs  27.0%  parties  35.0%  RRG/R02_New_Deck.txt
+214 SUPPR titres   0.0%  matchs  27.0%  parties  34.2%  YYY/R158_YYY.txt
+215 SUPPR titres   0.0%  matchs  27.0%  parties  31.9%  YYY/C18_YYY_Relic.txt
+216 SUPPR titres   0.0%  matchs  27.0%  parties  30.5%  BBB/R145_Ladies_of_the_Blackwall.txt
+217 SUPPR titres   0.0%  matchs  25.9%  parties  32.9%  BBB/R51_Ghost_in_the_Shell.txt
+218 SUPPR titres   0.0%  matchs  25.9%  parties  32.8%  YYY/R57_New_Deck.txt
+219 SUPPR titres   0.0%  matchs  25.9%  parties  32.5%  YYY/R11_m3tal_ov3r_m3at.txt
+220 SUPPR titres   0.0%  matchs  25.9%  parties  32.4%  RRY/R45_First_Time.txt
+221 SUPPR titres   0.0%  matchs  25.9%  parties  32.4%  RRG/R18_RRG_Midrange_Tempo.txt
+222 SUPPR titres   0.0%  matchs  25.4%  parties  34.2%  YYR/R124_Maelstrom_and_the_Quest_for_the_Relic.txt
+223 SUPPR titres   0.0%  matchs  25.4%  parties  32.4%  YBG/R68_Lets_drive.txt
+224 SUPPR titres   0.0%  matchs  25.4%  parties  32.2%  BBB/R159_mono_blue_brew.txt
+225 SUPPR titres   0.0%  matchs  24.8%  parties  32.0%  GGR/R151_Embracing_Power.txt
+226 SUPPR titres   0.0%  matchs  24.8%  parties  31.6%  BBG/R69_UUG.txt
+227 SUPPR titres   0.0%  matchs  24.8%  parties  31.0%  YYY/R133_Lore_Accurate_Adam.txt
+228 SUPPR titres   0.0%  matchs  24.8%  parties  29.9%  YYB/C35_Sasha_s_Promise.txt
+229 SUPPR titres   0.0%  matchs  24.8%  parties  28.8%  YRG/R150_Maelstromboli.txt
+230 SUPPR titres   0.0%  matchs  24.2%  parties  29.9%  YYG/R71.txt
+231 SUPPR titres   0.0%  matchs  24.2%  parties  29.6%  BBB/C12_Triple_B_Mox_Runners.txt
+232 SUPPR titres   0.0%  matchs  23.7%  parties  31.9%  YYG/R05_Medic.txt
+233 SUPPR titres   0.0%  matchs  23.7%  parties  31.0%  YYY/R07_New_Deck.txt
+234 SUPPR titres   0.0%  matchs  23.7%  parties  30.2%  YYY/R122_Mono_Yellow_Powerhouse.txt
+235 SUPPR titres   0.0%  matchs  23.1%  parties  30.1%  YYG/C29_From_the_ashes.txt
+236 SUPPR titres   0.0%  matchs  23.1%  parties  29.6%  GGR/R79_Embracing_Power_Starter_Deck.txt
+237 SUPPR titres   0.0%  matchs  21.9%  parties  29.4%  YYY/C21_m3tal_ov3r_m3at.txt
+238 SUPPR titres   0.0%  matchs  21.3%  parties  29.5%  RBG/R33_RGB_LED_RAM_Deck.txt
+239 SUPPR titres   0.0%  matchs  21.3%  parties  26.9%  RBG/R48_Street_Gang_Hustle.txt
+240 SUPPR titres   0.0%  matchs  20.6%  parties  29.3%  BBB/R169_MonoBlue_Programs.txt
+241 SUPPR titres   0.0%  matchs  20.6%  parties  29.0%  BBB/R13_villain_manifesto_pdf.txt
+242 SUPPR titres   0.0%  matchs  17.4%  parties  24.7%  YYB/R73_YBY_Edge_Runner_Vol_1.txt
+243 SUPPR titres   0.0%  matchs  16.0%  parties  25.0%  BBB/R177_MONO_BLUE_MIN_GIGS.txt
+244 SUPPR titres   0.0%  matchs  13.8%  parties  22.5%  YRB/C25_Rainbow_TT_Turbo.txt
+245 SUPPR titres   0.0%  matchs  13.8%  parties  19.8%  YRB/R84_Trauma_Team_Turbo.txt
+246 SUPPR titres   0.0%  matchs  13.0%  parties  22.5%  RBG/R65.txt
+247 SUPPR titres   0.0%  matchs  12.3%  parties  23.2%  YYY/R179_New_Deck.txt
+248 SUPPR titres   0.0%  matchs  11.5%  parties  19.7%  BBR/R118_BBR_Underworld_Baddies.txt
+249 SUPPR titres   0.0%  matchs   9.1%  parties  18.3%  BBY/R49_Alt_Judy_cycle_deck.txt
+250 SUPPR titres   0.0%  matchs   7.4%  parties  13.7%  YYG/R06_Sals_Pals.txt
