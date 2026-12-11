@@ -3,12 +3,12 @@ struct TakeControl: GameCard {
     let listens: EventMask = []
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Take Control", timing: .rivalAttacksGigs, spendsSource: false)]
+        [ActivatedAbility(index: 0, name: "Take Control", speed: .quick, spendsSource: false)]
     }
 
     func abilityOptions(_ ability: ActivatedAbility, in query: EffectQuery) -> [AbilityOption] {
         let cost = query.effectiveCost(query.cardId)
-        guard cost <= query.availableMana else { return [] }
+        guard case .attack(let attacker, _) = query.subject, attacker == query.rival, cost <= query.availableMana else { return [] }
         return [AbilityOption(ability: 0, eddieCost: cost, stealReduction: 1)]
     }
 

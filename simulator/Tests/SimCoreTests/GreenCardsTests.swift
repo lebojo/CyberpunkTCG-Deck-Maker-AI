@@ -160,6 +160,32 @@ final class GreenCardsTests: XCTestCase {
         XCTAssertTrue(game.abilityUses(0, timing: .mainAction).isEmpty)
     }
 
+    func testOverwatchDefeatsTheAttackerWhenTheRivalDeclaresAnAttack() {
+        var game = Fixtures.game()
+        game.place("swordwise-huscle", for: 0, gears: ["overwatch-panam-s-gift"])
+        let attacker = game.place("swordwise-huscle", for: 1)
+        game.players[0].hand = [id("minotaur"), id("psycho-squad")]
+        game.players[0].eddiesReady = 1
+        game.setGigs([(6, 3), (8, 5)], for: 0)
+        game.performAttack(1, attackerUid: attacker, target: .gigs)
+        XCTAssertNil(game.unit(1, attacker))
+        XCTAssertEqual(game.players[0].gigs.count, 2)
+        XCTAssertEqual(game.players[0].trash.count, 1)
+    }
+
+    func testOverwatchIsOfferedInEveryQuickWindowButNotBeforeItsOwnersAttack() {
+        var game = Fixtures.game()
+        let own = game.place("swordwise-huscle", for: 0, gears: ["overwatch-panam-s-gift"])
+        let rival = game.place("swordwise-huscle", for: 1)
+        game.spendUnit(1, uid: rival)
+        game.players[0].hand = [id("minotaur")]
+        game.players[0].eddiesReady = 1
+        XCTAssertTrue(game.isQuick(id("overwatch-panam-s-gift")))
+        XCTAssertFalse(game.abilityUses(0, timing: .rivalAttacks, subject: .attack(owner: 1, uid: rival)).isEmpty)
+        XCTAssertFalse(game.abilityUses(0, timing: .fight, subject: .fight(ownUid: own, otherUid: rival)).isEmpty)
+        XCTAssertTrue(game.abilityUses(0, timing: .beforeAttack, subject: .attack(owner: 0, uid: own)).isEmpty)
+    }
+
     func testPacificaLocksARivalUnitOnEvenStreetCred() {
         var game = Fixtures.game()
         game.setGigs([(4, 2)], for: 0)

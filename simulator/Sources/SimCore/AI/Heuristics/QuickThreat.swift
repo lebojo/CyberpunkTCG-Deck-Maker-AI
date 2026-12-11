@@ -15,13 +15,12 @@ extension Game {
     static let swingWindow = 3
 
     func isQuick(_ id: Int) -> Bool {
-        let timings = profile(id).abilityTimings
-        return timings.contains(.fight) || timings.contains(.rivalAttacksGigs)
+        catalog.abilities[id].contains(where: \.isQuick)
     }
 
     func quickCost(_ id: Int) -> Int {
         var abilityCost: Int?
-        for ability in catalog.abilities[id] where ability.timing == .fight || ability.timing == .rivalAttacksGigs {
+        for ability in catalog.abilities[id] where ability.isQuick {
             abilityCost = min(abilityCost ?? ability.eddieCost, ability.eddieCost)
         }
         return max(abilityCost ?? 0, stats(id).costValue)

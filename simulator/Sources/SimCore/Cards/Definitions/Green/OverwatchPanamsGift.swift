@@ -4,16 +4,29 @@ struct OverwatchPanamsGift: GameCard {
     var hints: AIHints { .with { $0.gearRemovalPriority = 5 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Overwatch : discard to defeat a spent Unit", timing: .mainAction, eddieCost: 1)]
+        [ActivatedAbility(index: 0, name: "Overwatch : discard to defeat a spent Unit", speed: .quick, eddieCost: 1)]
     }
 
     func abilityOptions(_ ability: ActivatedAbility, in query: EffectQuery) -> [AbilityOption] {
         guard query.availableMana >= 1 else { return [] }
         let rival = query.rival
-        return query.field(of: rival).compactMap { target in
+        return targets(in: query).compactMap { target in
             guard target.spent, let discard = cheapestDiscard(for: target, in: query) else { return nil }
             let value = 20 + query.unitThreat(target, owner: rival) - query.keepValue(discard) * 0.5
             return AbilityOption(ability: 0, target: .unit(owner: rival, uid: target.uid), value: value, eddieCost: 1)
+        }
+    }
+
+    private func targets(in query: EffectQuery) -> [FieldUnit] {
+        switch query.subject {
+        case .none:
+            return query.field(of: query.rival)
+        case .attack(let attacker, _) where attacker == query.rival:
+            return query.subjectUnit.map { [$0.unit] } ?? []
+        case .fight:
+            return query.fightOpponent.map { [$0] } ?? []
+        default:
+            return []
         }
     }
 

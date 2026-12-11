@@ -33,7 +33,7 @@ struct CardProfile: Sendable {
         keywords = card.keywords
         scopes = card.modifierScopes
         hints = card.hints
-        abilityTimings = AbilityTimings(card.abilities.map(\.timing))
+        abilityTimings = card.abilities.reduce(into: AbilityTimings()) { $0.formUnion($1.timings) }
         isDedicated = !(card is VanillaCard)
     }
 }

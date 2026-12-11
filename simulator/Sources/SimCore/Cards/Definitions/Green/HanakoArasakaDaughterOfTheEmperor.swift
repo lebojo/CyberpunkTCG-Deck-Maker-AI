@@ -4,7 +4,7 @@ struct HanakoArasakaDaughterOfTheEmperor: GameCard {
     var hints: AIHints { .with { $0.manaReluctance = 6 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Hanako : échanger un Gig", timing: .beforeAttacks)]
+        [ActivatedAbility(index: 0, name: "Hanako : échanger un Gig", speed: .main(.beforeAttacks))]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

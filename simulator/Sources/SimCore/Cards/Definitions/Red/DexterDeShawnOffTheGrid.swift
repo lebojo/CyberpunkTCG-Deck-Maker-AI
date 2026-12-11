@@ -4,7 +4,7 @@ struct DexterDeShawnOffTheGrid: GameCard {
     var hints: AIHints { .with { $0.manaReluctance = 6 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Dexter : augmenter un Gig", timing: .mainAction)]
+        [ActivatedAbility(index: 0, name: "Dexter : augmenter un Gig", speed: .main(.mainAction))]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

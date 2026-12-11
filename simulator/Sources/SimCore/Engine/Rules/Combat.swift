@@ -40,6 +40,8 @@ extension Game {
             guard unit(attacker, attackerUid) != nil, !isOver else { return }
             if case .gigs = target, blocker == nil, stealPenalty > 0, stealCount(forPower: attackPower) - stealPenalty <= 0 { return }
         } else {
+            if case .policy = block { useDeclaredAttackReaction(defender: defender, attacker: attacker, attackerUid: attackerUid) }
+            guard unit(attacker, attackerUid) != nil, !isOver else { return }
             if !isUnblockable(attackingUnit, owner: attacker) {
                 switch block {
                 case .policy:

@@ -4,7 +4,7 @@ struct RogueAmendiaresQueenOfTheAfterlife: GameCard {
     var hints: AIHints { .with { $0.threatBonus = 3 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Rogue : affaiblir un Unit adverse", timing: .fight, eddieCost: 2)]
+        [ActivatedAbility(index: 0, name: "Rogue : affaiblir un Unit adverse", speed: .quick, eddieCost: 2)]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

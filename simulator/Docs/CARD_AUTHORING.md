@@ -129,22 +129,27 @@ Champs de `CardModifiers` : `power`, `keywords` (`.blocker`, `.adrenaline`, `.ca
 
 ## 8. Capacités activées (`abilities`)
 
-Pour `{Quick}`, `{Spend}`, « 1 €$, {Spend} », pouvoirs de Légende et réactions, déclarez des `ActivatedAbility(index:name:timing:eddieCost:spendsSource:)` et implémentez :
+Pour `{Quick}`, `{Spend}`, « 1 €$, {Spend} », pouvoirs de Légende et réactions, déclarez des `ActivatedAbility(index:name:speed:eddieCost:spendsSource:)` et implémentez :
 
 - `abilityOptions(_:in:)` : les façons de l'utiliser maintenant (`[]` = inutilisable). Chaque `AbilityOption` porte `target` (`.card`, `.unit`, `.gig`, `.mode`), `value` (pour `.mainAction`, comparée aux autres coups ; 5 = seuil minimum), `eddieCost`, `fight` (`FightPreview` pour les combats) ou `stealReduction`.
 - `activate(_:in:)` : applique l'effet **et paie** (`payEddies`, `spendSelf`/`spendLegend`, `playQuickFromHand`) ; renvoie `true` si quelque chose s'est produit.
 
 Le moteur ne vérifie que la disponibilité de la source (Légende face visible, et prête si `spendsSource`; Unit prêt ; Gear dont l'hôte est prêt ; carte en main).
 
-| `timing` | Utilisée par l'IA |
+`speed` dit **quand** la capacité est légale :
+
+- `.quick` : toute capacité marquée `{Quick}` sur la carte. Le moteur la propose automatiquement dans **toutes** les fenêtres Quick : phase principale (`.mainAction`, sujet `.none`), avant une attaque alliée (`.beforeAttack`, sujet `.attack` allié), dès qu'un Unit adverse déclare une attaque (`.rivalAttacks`, sujet `.attack` adverse ; l'IA en défense y joue l'option de plus grande `value` si elle est positive), attaque adverse sur vos Gigs (`.rivalAttacksGigs`) et combat (`.fight`). `abilityOptions` regarde `query.subject` (ou `fightOwnUnit`, `fightOpponent`, `subjectUnit`) et renvoie `[]` dans les fenêtres où l'effet n'a pas de sens. Exemple : Overwatch (`Green/OverwatchPanamsGift.swift`) vise n'importe quel Unit adverse épuisé en phase principale, et seulement l'attaquant quand l'adversaire attaque.
+- `.main(timing)` : capacité sans `{Quick}`, utilisée seulement pendant votre tour, au moment indiqué ci-dessous.
+
+| `timing` de `.main` | Utilisée par l'IA |
 |---|---|
 | `.mainAction` | comme un coup de la phase principale, au mieux de `value` (River Ward, `{Spend}` d'un Unit ou d'une Légende) |
 | `.beforeAttacks` | une fois, avant les attaques (Hanako) |
 | `.endOfMainPhase` | une fois, à la fin de la phase principale (Alt Soulkiller : rejouer un Program) |
 | `.beforePlayingCard` | juste avant de jouer une carte, sujet `.card(id)` (Alt Soulkiller : réduction) |
-| `.beforeAttack` | juste avant qu'un allié attaque, sujet `.attack(owner:uid:)` (Dum Dum, Cyberpsychosis) |
-| `.fight` | pendant un combat, chaque camp à tour de rôle tant que cela change l'issue ; donnez `fight: .power(own:other:)` ou `.retaliation` |
-| `.rivalAttacksGigs` | en réaction à une attaque adverse sur vos Gigs, sujet `.attack` ; donnez `stealReduction` (Take Control) |
+| `.beforeAttack` | juste avant qu'un allié attaque, sujet `.attack(owner:uid:)` |
+
+Dans un combat (`.fight`), chaque camp joue à tour de rôle tant que cela change l'issue : donnez `fight: .power(own:other:)` ou `.retaliation`. Sur une attaque adverse contre vos Gigs (`.rivalAttacksGigs`), donnez `stealReduction` (Take Control).
 
 ## 9. Valeurs pour l'IA
 
@@ -219,7 +224,7 @@ struct FloorIt: GameCard {
     let listens: EventMask = .programResolves
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Floor It", timing: .fight, spendsSource: false)]
+        [ActivatedAbility(index: 0, name: "Floor It", speed: .quick, spendsSource: false)]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {
@@ -260,14 +265,8 @@ struct DumDumMaelstromTriggerman: GameCard {
     let listens: EventMask = .calledAsLegend
     var hints: AIHints { .with { $0.manaReluctance = 6 } }
 
-    static let pumpBeforeAttack = 0
-    static let pumpInFight = 1
-
     var abilities: [ActivatedAbility] {
-        [
-            ActivatedAbility(index: Self.pumpBeforeAttack, name: "Dum Dum : +1 par Gear avant l'attaque", timing: .beforeAttack, eddieCost: 1),
-            ActivatedAbility(index: Self.pumpInFight, name: "Dum Dum : +1 par Gear en combat", timing: .fight, eddieCost: 1),
-        ]
+        [ActivatedAbility(index: 0, name: "Dum Dum : +1 par Gear", speed: .quick, eddieCost: 1)]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {
@@ -279,7 +278,7 @@ struct DumDumMaelstromTriggerman: GameCard {
         guard case .unit(let unitOwner, let uid) = option.target, let target = context.unit(unitOwner, uid), let slot = context.selfLegendSlot else { return false }
         let bonus = target.gears.count
         guard context.payEddies(1) else { return false }
-        if option.ability == Self.pumpBeforeAttack || !context.legends()[slot].spent {
+        if option.fight == nil || !context.legends()[slot].spent {
             context.spendLegend(slot: slot)
         }
         context.addPower(unitOwner, uid: uid, bonus)
@@ -288,7 +287,7 @@ struct DumDumMaelstromTriggerman: GameCard {
 }
 ```
 
-(`defeatLowGear` et `abilityOptions` sont dans le fichier complet.) Pour un pouvoir `{Spend}` de phase principale, voir River Ward (`timing: .mainAction`, une option par Gear jouable avec `value`).
+(`defeatLowGear` et `abilityOptions` sont dans le fichier complet : en combat, une option avec `fight` ; avant une attaque alliée, une option si le bonus change le vol ou bat un Blocker ; ailleurs `[]`.) River Ward est aussi `.quick` : une option par Gear jouable avec `value` en phase principale, une option `fight` en combat.
 
 ### Effet continu : Saburo Arasaka (`Green/SaburoArasakaStubbornPatriarch.swift`)
 
@@ -316,7 +315,7 @@ struct SafetyOverride: GameCard {
     let listens: EventMask = .programResolves
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Safety Override", timing: .fight, spendsSource: false)]
+        [ActivatedAbility(index: 0, name: "Safety Override", speed: .quick, spendsSource: false)]
     }
 
     func abilityOptions(_ ability: ActivatedAbility, in query: EffectQuery) -> [AbilityOption] {

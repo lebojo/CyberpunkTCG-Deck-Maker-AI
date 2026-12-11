@@ -4,7 +4,7 @@ struct EvelynParkerBeautifulEnigma: GameCard {
     var hints: AIHints { .with { $0.manaReluctance = 4 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Evelyn : attaque forcée", timing: .mainAction, eddieCost: 1)]
+        [ActivatedAbility(index: 0, name: "Evelyn : attaque forcée", speed: .main(.mainAction), eddieCost: 1)]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

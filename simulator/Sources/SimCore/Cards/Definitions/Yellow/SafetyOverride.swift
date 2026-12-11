@@ -3,12 +3,12 @@ struct SafetyOverride: GameCard {
     let listens: EventMask = .programResolves
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Safety Override", timing: .fight, spendsSource: false)]
+        [ActivatedAbility(index: 0, name: "Safety Override", speed: .quick, spendsSource: false)]
     }
 
     func abilityOptions(_ ability: ActivatedAbility, in query: EffectQuery) -> [AbilityOption] {
         let cost = query.effectiveCost(query.cardId)
-        guard cost <= query.availableMana, !query.hasDelayedTrigger() else { return [] }
+        guard cost <= query.availableMana, query.fightOwnUnit != nil, !query.hasDelayedTrigger() else { return [] }
         return [AbilityOption(ability: 0, eddieCost: cost, fight: .retaliation)]
     }
 

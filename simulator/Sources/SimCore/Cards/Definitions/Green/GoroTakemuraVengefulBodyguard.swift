@@ -7,7 +7,7 @@ struct GoroTakemuraVengefulBodyguard: GameCard {
     static let discardThreshold = 14.0
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Goro Takemura : +1 power en combat", timing: .fight, eddieCost: 1)]
+        [ActivatedAbility(index: 0, name: "Goro Takemura : +1 power en combat", speed: .quick, eddieCost: 1)]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

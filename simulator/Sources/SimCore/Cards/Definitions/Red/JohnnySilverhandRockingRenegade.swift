@@ -4,7 +4,7 @@ struct JohnnySilverhandRockingRenegade: GameCard {
     var hints: AIHints { .with { $0.manaReluctance = 6 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Johnny : attaquer dès l'entrée en jeu", timing: .mainAction)]
+        [ActivatedAbility(index: 0, name: "Johnny : attaquer dès l'entrée en jeu", speed: .main(.mainAction))]
     }
 
     private func price(_ reading: some GameReading) -> Int {

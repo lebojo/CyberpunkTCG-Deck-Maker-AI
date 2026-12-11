@@ -3,7 +3,7 @@ struct FloorIt: GameCard {
     let listens: EventMask = .programResolves
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Floor It", timing: .fight, spendsSource: false)]
+        [ActivatedAbility(index: 0, name: "Floor It", speed: .quick, spendsSource: false)]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

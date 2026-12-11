@@ -4,7 +4,7 @@ struct PadreManOfTheCross: GameCard {
     var hints: AIHints { .with { $0.manaReluctance = 5 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Padre : match a Gig", timing: .beforeAttacks)]
+        [ActivatedAbility(index: 0, name: "Padre : match a Gig", speed: .main(.beforeAttacks))]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

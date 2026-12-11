@@ -4,7 +4,7 @@ struct MuamarReyesElCapitan: GameCard {
     var hints: AIHints { .with { $0.manaReluctance = 3 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Muamar Reyes : ajuster un Gig de 1", timing: .mainAction)]
+        [ActivatedAbility(index: 0, name: "Muamar Reyes : ajuster un Gig de 1", speed: .main(.mainAction))]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

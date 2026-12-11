@@ -4,7 +4,7 @@ struct WakakoOkadaPeaceAndHarmony: GameCard {
     var hints: AIHints { .with { $0.manaReluctance = 5 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Wakako : diminuer un Gig", timing: .mainAction)]
+        [ActivatedAbility(index: 0, name: "Wakako : diminuer un Gig", speed: .main(.mainAction))]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

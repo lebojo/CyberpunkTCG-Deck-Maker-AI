@@ -3,7 +3,7 @@ struct SynapseBurnout: GameCard {
     let listens: EventMask = .programResolves
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Synapse Burnout", timing: .fight, spendsSource: false)]
+        [ActivatedAbility(index: 0, name: "Synapse Burnout", speed: .quick, spendsSource: false)]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

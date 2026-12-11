@@ -6,6 +6,21 @@ public enum AbilityTiming: Int, Sendable, Hashable, CaseIterable {
     case beforeAttack
     case fight
     case rivalAttacksGigs
+    case rivalAttacks
+
+    static let quickWindows: [AbilityTiming] = [.mainAction, .beforeAttack, .rivalAttacks, .rivalAttacksGigs, .fight]
+}
+
+public enum AbilitySpeed: Sendable, Hashable {
+    case quick
+    case main(AbilityTiming)
+
+    public var timings: AbilityTimings {
+        switch self {
+        case .quick: return AbilityTimings(AbilityTiming.quickWindows)
+        case .main(let timing): return AbilityTimings([timing])
+        }
+    }
 }
 
 public struct AbilityTimings: OptionSet, Sendable, Hashable {
@@ -27,14 +42,17 @@ public struct AbilityTimings: OptionSet, Sendable, Hashable {
 public struct ActivatedAbility: Sendable, Hashable {
     public let index: Int
     public let name: String
-    public let timing: AbilityTiming
+    public let speed: AbilitySpeed
     public let eddieCost: Int
     public let spendsSource: Bool
 
-    public init(index: Int, name: String, timing: AbilityTiming, eddieCost: Int = 0, spendsSource: Bool = true) {
+    public var timings: AbilityTimings { speed.timings }
+    public var isQuick: Bool { speed == .quick }
+
+    public init(index: Int, name: String, speed: AbilitySpeed, eddieCost: Int = 0, spendsSource: Bool = true) {
         self.index = index
         self.name = name
-        self.timing = timing
+        self.speed = speed
         self.eddieCost = eddieCost
         self.spendsSource = spendsSource
     }

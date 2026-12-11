@@ -3,7 +3,7 @@ struct KerryEurodyneTheLastRockerboy: GameCard {
     let listens: EventMask = []
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Kerry : piocher 2", timing: .mainAction)]
+        [ActivatedAbility(index: 0, name: "Kerry : piocher 2", speed: .main(.mainAction))]
     }
 
     func abilityOptions(_ ability: ActivatedAbility, in query: EffectQuery) -> [AbilityOption] {

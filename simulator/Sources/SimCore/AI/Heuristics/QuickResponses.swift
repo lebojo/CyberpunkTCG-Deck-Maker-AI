@@ -1,9 +1,16 @@
 extension Game {
     mutating func useStealReaction(defender: Int, attacker: Int, attackerUid: Int) -> Int {
         let subject = QuerySubject.attack(owner: attacker, uid: attackerUid)
-        guard let use = firstAbilityUse(defender, timing: .rivalAttacksGigs, subject: subject) else { return 0 }
+        guard let use = abilityUses(defender, timing: .rivalAttacksGigs, subject: subject).first(where: { $0.option.stealReduction > 0 }) else { return 0 }
         guard activate(defender, use, subject: subject) else { return 0 }
         return use.option.stealReduction
+    }
+
+    mutating func useDeclaredAttackReaction(defender: Int, attacker: Int, attackerUid: Int) {
+        let subject = QuerySubject.attack(owner: attacker, uid: attackerUid)
+        let uses = abilityUses(defender, timing: .rivalAttacks, subject: subject).filter { $0.option.value > 0 }
+        guard let best = uses.max(by: { $0.option.value < $1.option.value }) else { return }
+        activate(defender, best, subject: subject)
     }
 
     mutating func useFightTricks(defender: Int, attacker: Int, attackerUid: Int, defenderUid: Int) {

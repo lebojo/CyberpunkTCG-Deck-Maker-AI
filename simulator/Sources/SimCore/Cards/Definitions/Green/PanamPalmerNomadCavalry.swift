@@ -6,7 +6,7 @@ struct PanamPalmerNomadCavalry: GameCard {
     static let equippedThreshold = 5
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Panam : move a Gear", timing: .mainAction, eddieCost: 2)]
+        [ActivatedAbility(index: 0, name: "Panam : move a Gear", speed: .main(.mainAction), eddieCost: 2)]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

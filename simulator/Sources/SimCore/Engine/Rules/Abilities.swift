@@ -34,7 +34,7 @@ extension Game {
 
     func zones(for timing: AbilityTiming) -> [AbilityZone] {
         switch timing {
-        case .fight, .rivalAttacksGigs: return Game.quickZones
+        case .fight, .rivalAttacksGigs, .rivalAttacks: return Game.quickZones
         case .beforeAttack: return Game.attackZones
         default: return Game.defaultZones
         }
@@ -47,27 +47,27 @@ extension Game {
             switch zone {
             case .legends:
                 for (slot, legend) in players[p].legends.enumerated() where legend.faceUp && profile(legend.cardId).abilityTimings.contains(timing) {
-                    for ability in catalog.abilities[legend.cardId] where ability.timing == timing && (!ability.spendsSource || !legend.spent) {
+                    for ability in catalog.abilities[legend.cardId] where ability.timings.contains(timing) && (!ability.spendsSource || !legend.spent) {
                         holders.append((.legend(slot: slot), legend.cardId, ability))
                     }
                 }
             case .field:
                 for unit in players[p].field where profile(unit.cardId).abilityTimings.contains(timing) {
-                    for ability in catalog.abilities[unit.cardId] where ability.timing == timing && (!ability.spendsSource || !unit.spent) {
+                    for ability in catalog.abilities[unit.cardId] where ability.timings.contains(timing) && (!ability.spendsSource || !unit.spent) {
                         holders.append((.field(uid: unit.uid), unit.cardId, ability))
                     }
                 }
             case .gears:
                 for unit in players[p].field where !unit.gears.isEmpty {
                     for gear in unit.gears where profile(gear).abilityTimings.contains(timing) {
-                        for ability in catalog.abilities[gear] where ability.timing == timing && (!ability.spendsSource || !unit.spent) {
+                        for ability in catalog.abilities[gear] where ability.timings.contains(timing) && (!ability.spendsSource || !unit.spent) {
                             holders.append((.gear(host: .unit(unit.uid), cardId: gear), gear, ability))
                         }
                     }
                 }
                 for (slot, legend) in players[p].legends.enumerated() where legend.faceUp && !legend.gears.isEmpty {
                     for gear in legend.gears where profile(gear).abilityTimings.contains(timing) {
-                        for ability in catalog.abilities[gear] where ability.timing == timing && (!ability.spendsSource || !legend.spent) {
+                        for ability in catalog.abilities[gear] where ability.timings.contains(timing) && (!ability.spendsSource || !legend.spent) {
                             holders.append((.gear(host: .legend(slot), cardId: gear), gear, ability))
                         }
                     }
@@ -76,7 +76,7 @@ extension Game {
                 var seen: [Int] = []
                 for id in players[p].hand where profile(id).abilityTimings.contains(timing) && !seen.contains(id) {
                     seen.append(id)
-                    for ability in catalog.abilities[id] where ability.timing == timing {
+                    for ability in catalog.abilities[id] where ability.timings.contains(timing) {
                         holders.append((.hand(cardId: id), id, ability))
                     }
                 }

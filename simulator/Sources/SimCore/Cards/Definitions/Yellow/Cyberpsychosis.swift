@@ -5,7 +5,7 @@ struct Cyberpsychosis: GameCard {
     private static let triggers: EventMask = [.stoleGigs, .wonFight, .lostFight]
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Cyberpsychosis", timing: .beforeAttack, spendsSource: false)]
+        [ActivatedAbility(index: 0, name: "Cyberpsychosis", speed: .quick, spendsSource: false)]
     }
 
     func action(_ event: GameEvent, in context: inout EffectContext) {

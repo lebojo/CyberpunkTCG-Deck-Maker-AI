@@ -8,8 +8,8 @@ struct AltCunninghamSoulkillerArchitect: GameCard {
 
     var abilities: [ActivatedAbility] {
         [
-            ActivatedAbility(index: Self.discountNextProgram, name: "Alt : réduction du prochain Program", timing: .beforePlayingCard),
-            ActivatedAbility(index: Self.replayFromTrash, name: "Alt : rejouer un Program de la défausse", timing: .endOfMainPhase, eddieCost: 1),
+            ActivatedAbility(index: Self.discountNextProgram, name: "Alt : réduction du prochain Program", speed: .main(.beforePlayingCard)),
+            ActivatedAbility(index: Self.replayFromTrash, name: "Alt : rejouer un Program de la défausse", speed: .main(.endOfMainPhase), eddieCost: 1),
         ]
     }
 

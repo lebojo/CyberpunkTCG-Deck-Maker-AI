@@ -4,7 +4,7 @@ struct JudyAlvarezNothingToDoubt: GameCard {
     var hints: AIHints { .with { $0.threatBonus = 2 } }
 
     var abilities: [ActivatedAbility] {
-        [ActivatedAbility(index: 0, name: "Judy : révéler et jouer le dessus du deck", timing: .mainAction, eddieCost: 1)]
+        [ActivatedAbility(index: 0, name: "Judy : révéler et jouer le dessus du deck", speed: .main(.mainAction), eddieCost: 1)]
     }
 
     func abilityOptions(_ ability: ActivatedAbility, in query: EffectQuery) -> [AbilityOption] {
